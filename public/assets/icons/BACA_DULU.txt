@@ -1,0 +1,13 @@
+FOLDER: public/assets/icons/
+================================
+Letakkan ikon pendukung (SVG atau PNG) di folder ini bila diperlukan.
+
+Catatan:
+- Seluruh ikon pada sidebar, tombol, dan kartu saat ini sudah berupa
+  ikon SVG inline di dalam welcome.blade.php, sehingga website tetap
+  berfungsi tanpa file eksternal.
+- Folder ini disediakan apabila Anda ingin menambahkan ikon khusus
+  (misalnya logo jurusan, badge kompetensi keahlian, atau ikon lampiran).
+
+Cara memakai ikon eksternal:
+  <img src="{{ asset('assets/icons/nama-ikon.svg') }}" alt="Ikon" width="20" height="20">

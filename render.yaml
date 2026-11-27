@@ -1,0 +1,32 @@
+# Konfigurasi hosting gratis di Render untuk web presentasi.
+services:
+  - type: web
+    runtime: docker          # Laravel adalah PHP; Render memakai Dockerfile
+    name: web-presentasi
+    region: singapore        # wilayah paling dekat dengan Indonesia
+    plan: free               # 0.1 CPU / 512 MB — tanpa kartu kredit
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up     # route health check bawaan Laravel
+    envVars:
+      # nginx pada Dockerfile mendengarkan port 80
+      - key: PORT
+        value: "80"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      # Diminta saat pemasangan Blueprint — isi dengan kunci di README
+      - key: APP_KEY
+        sync: false
+      # Presentasi tidak butuh login, jadi session/cache/queue tanpa database
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: DB_CONNECTION
+        value: sqlite

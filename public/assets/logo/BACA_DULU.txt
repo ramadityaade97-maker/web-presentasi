@@ -1,0 +1,15 @@
+FOLDER: public/assets/logo/
+================================
+Letakkan logo sekolah dan logo perusahaan/instansi di folder ini.
+
+Cara pemakaian:
+1. Simpan logo, misalnya "logo-sekolah.png".
+2. Buka resources/views/welcome.blade.php.
+3. Cari placeholder [LOGO SEKOLAH] pada bagian Cover.
+4. Ganti elemen kotak placeholder tersebut dengan:
+
+   <img src="{{ asset('assets/logo/logo-sekolah.png') }}" alt="Logo sekolah">
+
+Saran:
+- Format PNG dengan latar transparan, ukuran minimal 300x300 px.
+- Buat satu file untuk logo sekolah dan satu file untuk logo instansi.
