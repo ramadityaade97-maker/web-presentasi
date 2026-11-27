@@ -15,7 +15,7 @@ Klik tombol di atas → login GitHub → klik **Apply** → isi 1 nilai yang dim
 
 | Variabel | Nilai |
 | --- | --- |
-| `APP_KEY` | `base64:zGckJbCRvwlHXDtqXv04gpOuFIWsPT7lODMcrt1LaYI=` |
+| `APP_KEY` | Salin baris `APP_KEY=...` dari file `.env` project (atau jalankan `php artisan key:generate --show`) |
 
 Tunggu build ±3–5 menit, lalu salin URL `https://web-presentasi-xxxx.onrender.com`
 yang muncul. Setelah itu link permanen tinggal ditulis di section *Akses Website*
