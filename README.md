@@ -7,6 +7,20 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Hosting Gratis (Render — permanen)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ramadityaade97-maker/web-presentasi)
+
+Klik tombol di atas → login GitHub → klik **Apply** → isi 1 nilai yang diminta:
+
+| Variabel | Nilai |
+| --- | --- |
+| `APP_KEY` | `base64:zGckJbCRvwlHXDtqXv04gpOuFIWsPT7lODMcrt1LaYI=` |
+
+Tunggu build ±3–5 menit, lalu salin URL `https://web-presentasi-xxxx.onrender.com`
+yang muncul. Setelah itu link permanen tinggal ditulis di section *Akses Website*
+di bawah ini.
+
 ## Akses Website
 
 Website study ini bisa langsung dibuka lewat link berikut:
