@@ -25,7 +25,7 @@ di bawah ini.
 
 Website study ini bisa langsung dibuka lewat link berikut:
 
-**https://acer-til-converter-papers.trycloudflare.com**
+**https://where-brussels-usb-livecam.trycloudflare.com**
 
 > **Catatan:**
 > - Link bersifat **sementara** (Cloudflare Quick Tunnel), hanya aktif selama server lokal (`php artisan serve`) dan tunnel sedang berjalan, yaitu selama komputer menyala.
