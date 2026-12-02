@@ -13,7 +13,7 @@ Website ini adalah halaman statis, jadi versi siap-hosting disimpan di folder [`
 
 **Link:** https://ramadityaade97-maker.github.io/web-presentasi/
 
-Aktifkan sekali di GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/docs` → Save**. Tunggu ±1–2 menit.
+**Status:** aktif — setiap push ke `main` otomatis di-deploy ke GitHub Pages lewat workflow `.github/workflows/pages.yml`.
 
 ### Memperbarui situs setelah presentasi diubah
 
