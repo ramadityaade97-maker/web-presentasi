@@ -23,17 +23,19 @@ di bawah ini.
 
 ## Akses Website
 
-Website study ini bisa langsung dibuka lewat link berikut:
+**Link permanen (Render):** _isikan setelah deploy selesai, misalnya `https://web-presentasi-xxxx.onrender.com`_
 
-**https://where-brussels-usb-livecam.trycloudflare.com**
+Cara deploy:
+
+1. Pastikan perubahan terbaru sudah ter-push ke cabang `main` (sudah dilakukan).
+2. Buka https://render.com/deploy?repo=https://github.com/ramadityaade97-maker/web-presentasi
+3. Login dengan GitHub → klik **Apply** → isi `APP_KEY` (lihat bagian *Hosting Gratis* di atas).
+4. Tunggu build selesai, lalu salin URL `https://...onrender.com` ke baris **Link permanen** di atas.
 
 > **Catatan:**
-> - Link bersifat **sementara** (Cloudflare Quick Tunnel), hanya aktif selama server lokal (`php artisan serve`) dan tunnel sedang berjalan, yaitu selama komputer menyala.
-> - Untuk menjalankannya kembali:
->   1. `php artisan serve --host=127.0.0.1 --port=8000`
->   2. `cloudflared tunnel --url http://127.0.0.1:8000 --no-autoupdate`
->   3. Link baru akan muncul di log tunnel (berbeda setiap kali restart).
-> - Akses lokal: [http://localhost:8000](http://localhost:8000)
+> - Paket gratis Render akan menidurikan service setelah ±15 menit tanpa pengunjung, sehingga bukaan pertama bisa memakan waktu ±30–50 detik.
+> - Link tunnel lama bersifat sementara dan sudah tidak aktif.
+> - Akses dari HP di WiFi yang sama (tanpa deploy): jalankan `php artisan serve --host=0.0.0.0 --port=8000`, lalu buka `http://192.168.1.12:8000`.
 
 ## About Laravel
 
