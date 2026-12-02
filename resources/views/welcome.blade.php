@@ -1720,11 +1720,11 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <tr><th>Teknologi</th><td>Laravel (PHP), SQLite, Blade</td></tr>
         <tr><th>Periode</th><td>Juli 2026 &ndash; Desember 2026</td></tr>
         <tr><th>Status</th><td>Selesai &mdash; online di GitHub Pages</td></tr>
-        <tr><th>Link Website</th><td><a href="https://ramadityaade97-maker.github.io/pengembangan-sdm/" target="_blank" rel="noopener" title="Buka website Laravelstudy (Denpasar Institute)">ramadityaade97-maker.github.io/pengembangan-sdm &#8599;</a></td></tr>
+        <tr><th>Link Website</th><td><a href="https://ramadityaade97-maker.github.io/pengembangan-sdm/?v=3" target="_blank" rel="noopener" title="Buka website Laravelstudy (Denpasar Institute)">ramadityaade97-maker.github.io/pengembangan-sdm &#8599;</a></td></tr>
       </table>
 
       <p style="margin-top:18px">
-        <a class="btn btn--primary" href="https://ramadityaade97-maker.github.io/pengembangan-sdm/" target="_blank" rel="noopener" title="Buka website Laravelstudy (Denpasar Institute)">
+        <a class="btn btn--primary" href="https://ramadityaade97-maker.github.io/pengembangan-sdm/?v=3" target="_blank" rel="noopener" title="Buka website Laravelstudy (Denpasar Institute)">
           <span class="btn__label">Buka Website Laravelstudy</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
         </a>
