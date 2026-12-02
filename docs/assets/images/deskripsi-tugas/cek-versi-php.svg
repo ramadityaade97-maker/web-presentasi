@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Ilustrasi terminal Windows saat memeriksa versi PHP">
+<title>Ilustrasi terminal Windows saat memeriksa versi PHP</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF6FF"/><stop offset="1" stop-color="#D8EDFB"/></linearGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F7FBFF"/></linearGradient>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#173B5E" flood-opacity="0.14"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="110" cy="80" r="150" fill="#FFFFFF" opacity="0.35"/>
+<circle cx="1090" cy="620" r="190" fill="#8CCCF2" opacity="0.18"/>
+<g transform="translate(70,60)">
+  <rect width="1060" height="535" rx="18" fill="url(#win)" stroke="#C7DDEE" filter="url(#sh)"/>
+  <rect width="1060" height="54" rx="18" fill="#E9F4FC"/>
+  <rect y="36" width="1060" height="18" fill="#E9F4FC"/>
+  <circle cx="28" cy="27" r="6" fill="#F87171"/>
+  <circle cx="50" cy="27" r="6" fill="#FBBF24"/>
+  <circle cx="72" cy="27" r="6" fill="#34D399"/>
+  <rect x="880" y="14" width="152" height="27" rx="13.5" fill="#DDF2FF" stroke="#8CCCF2"/>
+  <text x="956" y="32" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#173B5E" letter-spacing="1">ILUSTRASI</text>
+  <text x="100" y="34" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#334155">Terminal - Pemeriksaan Versi PHP</text>
+<rect x="30" y="76" width="1000" height="410" rx="12" fill="#0F172A" filter="url(#sh)"/>
+<rect x="30" y="76" width="1000" height="40" rx="12" fill="#1E293B"/>
+<rect x="30" y="104" width="1000" height="12" fill="#1E293B"/>
+<circle cx="56" cy="96" r="6" fill="#F87171"/>
+<circle cx="78" cy="96" r="6" fill="#FBBF24"/>
+<circle cx="100" cy="96" r="6" fill="#34D399"/>
+<text x="130" y="102" font-family="Inter,Segoe UI,sans-serif" font-size="14" fill="#94A3B8">Terminal - Pemeriksaan Versi PHP</text>
+<text x="60" y="162" font-family="Consolas,Menlo,monospace" font-size="19" fill="#7DD3FC">C:\Users\Siswa&gt;php -v</text>
+<text x="60" y="214" font-family="Consolas,Menlo,monospace" font-size="19" fill="#CBD5E1">PHP 8.2.12 (cli) (built: Oct 24 2023)</text>
+<text x="60" y="266" font-family="Consolas,Menlo,monospace" font-size="19" fill="#CBD5E1">Copyright (c) The PHP Group</text>
+<text x="60" y="318" font-family="Consolas,Menlo,monospace" font-size="19" fill="#CBD5E1">Zend Engine v4.2.12, Copyright (c) Zend Technologies</text>
+<text x="60" y="370" font-family="Consolas,Menlo,monospace" font-size="19" fill="#7DD3FC">C:\Users\Siswa&gt;</text>
+</g>
+<text x="600" y="646" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" fill="#64748B">Ilustrasi representatif - bukan tangkapan layar asli</text>
+</svg>

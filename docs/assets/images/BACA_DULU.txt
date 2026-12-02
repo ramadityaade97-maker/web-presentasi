@@ -1,0 +1,40 @@
+FOLDER: public/assets/images/
+================================
+Letakkan seluruh foto laporan PKL di folder ini.
+
+FOTO PROFIL PESERTA (pojok kiri atas sidebar + kartu profil)
+-----------------------------------------------------------
+Berkas yang dipakai (ada 2 tempat: sidebar dan kartu profil):
+
+     src="assets/images/foto-siswa.jpg"
+
+Isi folder ini:
+  foto-siswa.jpg           -> foto profil yang sedang aktif (potongan persegi
+                              700x700, fokus ke wajah, dipakai avatar lingkaran)
+  foto-siswa-portrait.jpg  -> foto potret penuh 800x1200, untuk keperluan cetak
+  foto-siswa.svg           -> gambar cadangan bila foto tidak ditemukan
+
+Untuk mengganti foto:
+1. Simpan foto baru di folder ini, misalnya "foto-baru.jpg".
+2. Buka resources/views/welcome.blade.php.
+3. Ganti SEMUA kemunculan berikut (ada 2 tempat):
+
+     src="assets/images/foto-siswa.jpg"   ->   src="assets/images/foto-baru.jpg"
+
+Saran foto: potret wajah, rasio 1:1 (dipotong otomatis), lebar minimal 400 px.
+Bila berkas tidak ditemukan, tampilan otomatis memakai ikon bawaan.
+
+Cara memakai foto lain:
+1. Simpan foto, misalnya "gedung-kantor.jpg".
+2. Buka resources/views/welcome.blade.php.
+3. Cari kotak placeholder berlabel [FOTO ...].
+4. Ganti isi kotak tersebut dengan:
+
+   <img src="{{ asset('assets/images/gedung-kantor.jpg') }}" alt="Foto gedung kantor">
+
+Saran ukuran:
+- Foto besar / ilustrasi cover : lebar minimal 1200 px
+- Foto dokumentasi kegiatan    : lebar minimal 800 px
+- Rasio yang nyaman            : 4:3 atau 16:9
+
+Catatan: jangan menamai file dengan spasi. Gunakan tanda hubung (-).

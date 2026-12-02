@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Ilustrasi pengujian localhost melalui browser web">
+<title>Ilustrasi pengujian localhost melalui browser web</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF6FF"/><stop offset="1" stop-color="#D8EDFB"/></linearGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F7FBFF"/></linearGradient>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#173B5E" flood-opacity="0.14"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="110" cy="80" r="150" fill="#FFFFFF" opacity="0.35"/>
+<circle cx="1090" cy="620" r="190" fill="#8CCCF2" opacity="0.18"/>
+<g transform="translate(70,60)">
+  <rect width="1060" height="535" rx="18" fill="url(#win)" stroke="#C7DDEE" filter="url(#sh)"/>
+  <rect width="1060" height="54" rx="18" fill="#E9F4FC"/>
+  <rect y="36" width="1060" height="18" fill="#E9F4FC"/>
+  <circle cx="28" cy="27" r="6" fill="#F87171"/>
+  <circle cx="50" cy="27" r="6" fill="#FBBF24"/>
+  <circle cx="72" cy="27" r="6" fill="#34D399"/>
+  <rect x="880" y="14" width="152" height="27" rx="13.5" fill="#DDF2FF" stroke="#8CCCF2"/>
+  <text x="956" y="32" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#173B5E" letter-spacing="1">ILUSTRASI</text>
+  <text x="100" y="34" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#334155">Browser - http://localhost/</text>
+<rect x="30" y="76" width="1000" height="46" rx="10" fill="#FFFFFF" stroke="#CBDDEE"/>
+<circle cx="54" cy="99" r="6" fill="#94A3B8"/>
+<rect x="70" y="90" width="930" height="18" rx="9" fill="#F1F7FC"/>
+<text x="84" y="104" font-family="Consolas,Menlo,monospace" font-size="14" fill="#334155">http://localhost/</text>
+<rect x="30" y="140" width="1000" height="366" rx="10" fill="#F9FCFF" stroke="#E2EDF5"/>
+<rect x="30" y="140" width="1000" height="8" rx="4" fill="#8CCCF2"/>
+<text x="66" y="200" font-family="Inter,Segoe UI,sans-serif" font-size="30" font-weight="700" fill="#173B5E">XAMPP Dashboard</text>
+<circle cx="73" cy="243" r="4" fill="#4DA8DA"/>
+<text x="90" y="249" font-family="Inter,Segoe UI,sans-serif" font-size="18" fill="#475569">Halaman selamat datang XAMPP berhasil ditampilkan.</text>
+<circle cx="73" cy="283" r="4" fill="#4DA8DA"/>
+<text x="90" y="289" font-family="Inter,Segoe UI,sans-serif" font-size="18" fill="#475569">Menu Status, Docs, dan phpMyAdmin tersedia.</text>
+<circle cx="73" cy="323" r="4" fill="#4DA8DA"/>
+<text x="90" y="329" font-family="Inter,Segoe UI,sans-serif" font-size="18" fill="#475569">Ini menandakan web server Apache telah berjalan.</text>
+<rect x="66" y="404" width="290" height="54" rx="10" fill="#4DA8DA"/>
+<text x="211" y="438" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">BUKA PHPMYADMIN</text>
+<path d="M392 484 L392 436 L406 450 L415 429 L429 436 L420 456 L436 456 Z" fill="#173B5E" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="640" y="190" width="340" height="270" rx="12" fill="#FFFFFF" stroke="#E2EDF5"/>
+<rect x="664" y="216" width="150" height="14" rx="7" fill="#DDF2FF"/>
+<rect x="664" y="252" width="292" height="12" rx="6" fill="#E8F1F8"/>
+<rect x="664" y="280" width="260" height="12" rx="6" fill="#E8F1F8"/>
+<rect x="664" y="308" width="284" height="12" rx="6" fill="#E8F1F8"/>
+<rect x="664" y="348" width="130" height="34" rx="8" fill="#EAF6FF" stroke="#8CCCF2"/>
+<rect x="810" y="348" width="130" height="34" rx="8" fill="#EAF6FF" stroke="#8CCCF2"/>
+</g>
+<text x="600" y="646" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" fill="#64748B">Ilustrasi representatif - bukan tangkapan layar asli</text>
+</svg>

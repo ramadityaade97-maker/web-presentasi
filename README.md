@@ -7,35 +7,41 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## Hosting Gratis (Render — permanen)
+## Hosting Gratis (GitHub Pages — tanpa kartu)
+
+Website ini adalah halaman statis, jadi versi siap-hosting disimpan di folder [`docs/`](docs).
+
+**Link:** https://ramadityaade97-maker.github.io/web-presentasi/
+
+Aktifkan sekali di GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/docs` → Save**. Tunggu ±1–2 menit.
+
+### Memperbarui situs setelah presentasi diubah
+
+```powershell
+# Terminal 1: biarkan server lokal berjalan
+php artisan serve
+
+# Terminal 2: ekspor ulang HTML + aset ke folder docs/
+powershell -ExecutionPolicy Bypass -File scripts\export-static.ps1
+
+git add docs
+git commit -m "Perbarui situs statis"
+git push
+```
+
+## Alternatif: Render
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ramadityaade97-maker/web-presentasi)
 
-Klik tombol di atas → login GitHub → klik **Apply** → isi 1 nilai yang diminta:
+Render punya free plan, tetapi sebagian akun diminta menambahkan kartu untuk verifikasi pembayaran. Jika tidak ingin menambahkan kartu, gunakan GitHub Pages di atas.
 
-| Variabel | Nilai |
-| --- | --- |
-| `APP_KEY` | Salin baris `APP_KEY=...` dari file `.env` project (atau jalankan `php artisan key:generate --show`) |
+Jika tetap memakai Render: klik tombol → login GitHub → **Apply** → isi `APP_KEY` (salin dari `.env` atau jalankan `php artisan key:generate --show`).
 
-Tunggu build ±3–5 menit, lalu salin URL `https://web-presentasi-xxxx.onrender.com`
-yang muncul. Setelah itu link permanen tinggal ditulis di section *Akses Website*
-di bawah ini.
+> **Catatan:** service gratis Render tidur setelah ±15 menit tanpa pengunjung, sehingga bukaan pertama bisa memakan waktu ±30–50 detik.
 
-## Akses Website
+## Akses Lokal (WiFi yang sama)
 
-**Link permanen (Render):** _isikan setelah deploy selesai, misalnya `https://web-presentasi-xxxx.onrender.com`_
-
-Cara deploy:
-
-1. Pastikan perubahan terbaru sudah ter-push ke cabang `main` (sudah dilakukan).
-2. Buka https://render.com/deploy?repo=https://github.com/ramadityaade97-maker/web-presentasi
-3. Login dengan GitHub → klik **Apply** → isi `APP_KEY` (lihat bagian *Hosting Gratis* di atas).
-4. Tunggu build selesai, lalu salin URL `https://...onrender.com` ke baris **Link permanen** di atas.
-
-> **Catatan:**
-> - Paket gratis Render akan menidurikan service setelah ±15 menit tanpa pengunjung, sehingga bukaan pertama bisa memakan waktu ±30–50 detik.
-> - Link tunnel lama bersifat sementara dan sudah tidak aktif.
-> - Akses dari HP di WiFi yang sama (tanpa deploy): jalankan `php artisan serve --host=0.0.0.0 --port=8000`, lalu buka `http://192.168.1.12:8000`.
+Jalankan `php artisan serve --host=0.0.0.0 --port=8000`, lalu buka `http://192.168.1.12:8000` dari HP yang terhubung ke WiFi yang sama.
 
 ## About Laravel
 
