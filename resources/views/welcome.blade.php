@@ -425,6 +425,44 @@ figcaption b{color:var(--navy);font-weight:600}
 }
 .fig-box--work img{display:block;width:100%;height:auto}
 
+/* dokumentasi deskripsi tugas */
+.illus-note{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--secondary);border:1px solid var(--primary);
+  border-radius:var(--radius-sm);padding:12px 15px;
+  font-size:13px;color:var(--navy);margin:0 0 20px;
+}
+.illus-note svg{flex:0 0 18px;width:18px;height:18px;color:var(--accent);margin-top:3px}
+.task-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:20px 22px;margin:16px 0 24px;
+}
+.task-card__eyebrow{
+  display:inline-block;font-family:var(--font-head);
+  font-size:10.5px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:6px;
+}
+.task-card h4{font-size:17px;margin-bottom:10px}
+.task-card p{font-size:14.5px;margin-bottom:10px}
+.task-card p:last-child{margin-bottom:0}
+.task-card .kv{
+  margin-top:14px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;
+}
+.steps--doc li{padding-bottom:26px}
+.work-step__title{
+  display:block;font-family:var(--font-head);
+  font-size:15.5px;font-weight:700;color:var(--navy);
+}
+.work-step__text{font-size:14px;color:var(--muted);margin:4px 0 0}
+.figure--doc{margin:14px 0 0}
+.fig-box--doc{
+  min-height:0;padding:8px;border-style:solid;
+  border-color:var(--border);background:#fff;border-radius:var(--radius-sm);
+}
+.fig-box--doc img{width:100%;height:auto;border-radius:7px}
+.figure--doc figcaption{margin-top:8px;font-size:12.5px}
+
 /* galeri */
 .gallery{
   display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px;
@@ -858,6 +896,7 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
   .stats{grid-template-columns:repeat(2,1fr)}
   .cover__meta{grid-template-columns:1fr}
   .toc-mini{columns:1}
+  .task-card{padding:16px 18px}
 }
 @media (max-width:640px){
   body{font-size:15px}
@@ -888,6 +927,11 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
   .present-bar{padding:10px 12px;gap:10px}
   .present-bar__exit{padding:0 10px;font-size:12px}
   h3.sub{font-size:16px;flex-wrap:wrap}
+  .illus-note{padding:10px 12px;font-size:12.5px}
+  .task-card{padding:14px}
+  .work-step__title{font-size:14.5px}
+  .fig-box--doc{padding:5px}
+  .figure--doc figcaption{font-size:12px}
 }
 
 /* =========================================================
@@ -916,7 +960,10 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
   table,.figure,.quote,.attach,.mini-card,.steps li,.team-card{page-break-inside:avoid}
   .table-scroll{overflow:visible !important}
   table.data{min-width:0 !important;font-size:9.5pt}
-  table.data caption,.badge,.mini-card .ico,.attach__ico,.steps li::before,.stat{
+  .fig-box--doc{min-height:0 !important;background:#fff !important;border:1px solid #c9d7e3 !important}
+  .fig-box--doc img{max-height:80mm;width:auto;max-width:100%;margin:0 auto}
+  .task-card{border:1px solid #c9d7e3 !important;background:#fff !important}
+  table.data caption,.badge,.mini-card .ico,.attach__ico,.steps li::before,.stat,.task-card__eyebrow{
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
   table.data thead{display:table-header-group}
@@ -986,7 +1033,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
       <ul class="nav-sub">
         <li><a href="#visi" data-target="visi">2.1 Visi Perusahaan</a></li>
         <li><a href="#misi" data-target="misi">2.2 Misi Perusahaan</a></li>
-        <li><a href="#nilai" data-target="nilai">2.3 Nilai yang Ditanamkan</a></li>
       </ul>
     </div>
 
@@ -1063,6 +1109,22 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <li><a href="#proyek-masalah" data-target="proyek-masalah">7.2 Masalah &amp; Solusi</a></li>
         <li><a href="#proyek-proses" data-target="proyek-proses">7.3 Proses Pengerjaan</a></li>
         <li><a href="#proyek-hasil" data-target="proyek-hasil">7.4 Hasil &amp; Manfaat</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-label">Dokumentasi Instalasi</div>
+
+    <div class="nav-item" data-group>
+      <a class="nav-link" href="#deskripsi-tugas" data-target="deskripsi-tugas">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></span>
+        <span class="nav-text">Deskripsi Tugas</span>
+        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+      <ul class="nav-sub">
+        <li><a href="#tugas-1-xampp" data-target="tugas-1-xampp">8.1 Tugas 1: Instalasi XAMPP</a></li>
+        <li><a href="#langkah-xampp" data-target="langkah-xampp">8.2 Langkah Instalasi XAMPP</a></li>
+        <li><a href="#tugas-2-laravel" data-target="tugas-2-laravel">8.3 Tugas 2: Instalasi Laravel</a></li>
+        <li><a href="#langkah-laravel" data-target="langkah-laravel">8.4 Langkah Instalasi Laravel</a></li>
       </ul>
     </div>
   </nav>
@@ -1184,25 +1246,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <li>Mendorong gerakan <strong>teknologi ramah lingkungan.</strong></li>
       </ol>
 
-      <h3 class="sub" id="nilai" data-toc="2.3 Nilai yang Ditanamkan" data-num="2.3"><span class="code">2.3</span> Nilai yang Ditanamkan</h3>
-      <div class="grid-3">
-        <div class="mini-card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.2 5.5.8-4 3.9.9 5.6L12 16l-4.9 2.5.9-5.6-4-3.9 5.5-.8z"/></svg></div>
-          <h4>Inovasi</h4>
-          <p>Terus mengikuti perkembangan teknologi dari AI, big data, hingga IoT agar solusi tetap relevan.</p>
-        </div>
-        <div class="mini-card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
-          <h4>Transparansi</h4>
-          <p>Komunikasi terbuka dan struktur biaya jelas sejak awal proyek hingga serah terima.</p>
-        </div>
-        <div class="mini-card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5V7a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M6 7l6 4 6-4"/></svg></div>
-          <h4>Pendampingan</h4>
-          <p>Mendampingi klien dari konsultasi, pengembangan, hingga perawatan sistem setelah peluncuran.</p>
-        </div>
-      </div>
-
       <div class="quote">
         <strong>Catatan Pengisian</strong>
         Visi dan misi di atas disusun dari pernyataan resmi perusahaan pada situs <b>www.indoapps.id</b> (deskripsi perusahaan, semboyan, dan keunggulan layanan). Bila pihak perusahaan memiliki dokumen visi &amp; misi resmi, ganti teks di atas dengan kutipan persis dari dokumen tersebut.
@@ -1298,6 +1341,13 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         </div>
       </div>
 
+      <figure class="figure figure--work">
+        <div class="fig-box fig-box--work">
+          <img src="assets/images/karya/ecommerce-dev-launching.png" alt="Contoh karya E-Commerce Dev pada produk Desktop Apps" loading="lazy" onerror="this.closest('figure').remove()">
+        </div>
+        <figcaption>E-Commerce Dev &mdash; contoh karya <b>Desktop Apps</b> untuk pengembangan aplikasi bisnis dan peluncuran produk digital.</figcaption>
+      </figure>
+
       <h3 class="sub" id="produk-iot" data-toc="3.4 Produk IoT & Enterprise" data-num="3.4"><span class="code">3.4</span> Produk IoT &amp; Enterprise</h3>
       <p>Solusi Internet of Things untuk otomasi dan monitoring, ditambah software enterprise untuk skala besar.</p>
       <div class="grid-3">
@@ -1383,6 +1433,21 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
           <p>Layanan hosting dan email yang menjamin website tetap cepat, aman, dan selalu daring.</p>
           <div class="chips"><span class="chip">3 pilihan paket</span></div>
         </div>
+      </div>
+
+      <div class="works">
+        <figure class="figure figure--work">
+          <div class="fig-box fig-box--work">
+            <img src="assets/images/karya/jaringan-komputer-it-support.png" alt="Contoh layanan jaringan komputer dan IT Support" loading="lazy" onerror="this.closest('figure').remove()">
+          </div>
+          <figcaption>Jaringan Komputer &amp; IT Support &mdash; dukungan infrastruktur yang melengkapi layanan <b>SEO, Domain &amp; Hosting</b>.</figcaption>
+        </figure>
+        <figure class="figure figure--work">
+          <div class="fig-box fig-box--work">
+            <img src="assets/images/karya/domain-hosting.png" alt="Contoh penawaran paket Domain dan Hosting" loading="lazy" onerror="this.closest('figure').remove()">
+          </div>
+          <figcaption>Domain &amp; Hosting &mdash; contoh paket identitas digital dan hosting untuk website bisnis.</figcaption>
+        </figure>
       </div>
 
       <h3 class="sub" id="portofolio" data-toc="3.7 Portofolio Proyek" data-num="3.7"><span class="code">3.7</span> Portofolio Proyek</h3>
@@ -1764,6 +1829,244 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
     </div>
   </section>
 
+  <!-- ================= DESKRIPSI TUGAS ================= -->
+  <section class="section reveal" id="deskripsi-tugas" data-chapter="8" data-title="Deskripsi Tugas">
+    <div class="card">
+      <div class="sec-head">
+        <span class="badge">Bagian 8</span>
+        <h2 data-toc="DESKRIPSI TUGAS" data-num="8"><span class="num">8.</span>DESKRIPSI TUGAS</h2>
+        <p class="sec-lead">Dokumentasi pelaksanaan dua kegiatan praktik instalasi perangkat lunak pendukung pengembangan aplikasi web, yaitu instalasi XAMPP dan instalasi framework Laravel.</p>
+      </div>
+
+      <div class="illus-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span><strong>Keterangan gambar.</strong> Gambar yang dapat diverifikasi dari sumber resmi, tampilan lokal XAMPP/Laravel, atau hasil perintah nyata ditampilkan sebagai dokumentasi faktual. Langkah yang tidak dapat diambil sebagai tangkapan layar asli pada lingkungan ini ditampilkan sebagai ilustrasi representatif yang diberi label jelas pada gambar.</span>
+      </div>
+
+      <h3 class="sub" id="tugas-1-xampp" data-toc="8.1 Tugas 1: Instalasi XAMPP" data-num="8.1"><span class="code">8.1</span> Tugas 1 &mdash; Instalasi XAMPP</h3>
+      <div class="task-card">
+        <span class="task-card__eyebrow">Tugas 1</span>
+        <h4>Instalasi XAMPP sebagai Lingkungan Pengembangan Web Lokal</h4>
+        <p><strong>Pengertian.</strong> XAMPP adalah paket perangkat lunak gabungan yang memuat Apache, MySQL, PHP, dan Perl dalam satu berkas instalasi. Dengan paket ini, pengguna dapat menjalankan server web beserta sistem basis data pada komputer sendiri tanpa perlu memasang setiap komponen secara terpisah.</p>
+        <p><strong>Fungsi.</strong> Dalam pengembangan website, XAMPP berperan menyediakan lingkungan server lokal. Apache melayani permintaan halaman web, PHP memproses logika aplikasi, MySQL/MariaDB menyimpan data, sementara phpMyAdmin memudahkan pengelolaan basis data melalui browser.</p>
+        <p><strong>Tujuan.</strong> Instalasi ini dilakukan untuk menyiapkan lingkungan kerja yang mandiri, sehingga halaman web dan aplikasi PHP dapat dibuat, diuji, dan diperbaiki terlebih dahulu pada komputer lokal sebelum dipublikasikan ke server.</p>
+        <table class="kv">
+          <tr><th>Komponen utama</th><td>Apache, MySQL/MariaDB, PHP, phpMyAdmin</td></tr>
+          <tr><th>Sistem operasi</th><td>Windows</td></tr>
+          <tr><th>Hasil yang diharapkan</th><td>Server lokal aktif dan dapat diakses melalui <code>http://localhost/</code></td></tr>
+        </table>
+      </div>
+
+      <h3 class="sub" id="langkah-xampp" data-toc="8.2 Langkah-Langkah Kerja Instalasi XAMPP" data-num="8.2"><span class="code">8.2</span> Langkah-Langkah Kerja Instalasi XAMPP</h3>
+      <p>Proses instalasi XAMPP dilaksanakan melalui delapan langkah kerja berikut.</p>
+      <ol class="steps steps--doc">
+        <li><div class="work-step">
+          <strong class="work-step__title">Mengunduh Installer XAMPP dari Website Resmi Apache Friends</strong>
+          <p class="work-step__text">Mengunjungi situs resmi Apache Friends, memilih paket XAMPP untuk Windows, kemudian mengunduh berkas installernya. Pengunduhan dari sumber resmi dilakukan untuk memperoleh berkas yang aman dan sesuai dengan sistem operasi yang digunakan.</p>
+          <figure class="figure figure--doc" data-fig-num="3.1">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/unduh-xampp.png" alt="Tangkapan layar halaman unduh XAMPP pada situs resmi Apache Friends" loading="lazy"></div>
+            <figcaption>Proses Mengunduh XAMPP. (Sumber: apachefriends.org/download.html)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Membuka File Installer XAMPP</strong>
+          <p class="work-step__text">Berkas hasil unduhan dicari di folder Downloads, kemudian dibuka dengan cara klik dua kali. Apabila sistem meminta konfirmasi izin, pilih opsi untuk mengizinkan proses instalasi berjalan.</p>
+          <figure class="figure figure--doc" data-fig-num="3.2">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/installer-xampp.svg" alt="Ilustrasi tampilan awal installer XAMPP" loading="lazy"></div>
+            <figcaption>Membuka Installer XAMPP.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Melakukan Proses Instalasi dan Memilih Komponen yang Diperlukan</strong>
+          <p class="work-step__text">Mengikuti petunjuk wizard instalasi dengan menekan tombol lanjut, lalu mencentang komponen yang dibutuhkan, yaitu Apache, MySQL/MariaDB, PHP, dan phpMyAdmin. Komponen yang tidak diperlukan dapat dibatalkan centangnya agar proses instalasi lebih ringan.</p>
+          <figure class="figure figure--doc" data-fig-num="3.3">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/proses-instalasi-xampp.svg" alt="Ilustrasi pemilihan komponen pada proses instalasi XAMPP" loading="lazy"></div>
+            <figcaption>Proses Instalasi XAMPP.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Menentukan Lokasi Penyimpanan Instalasi XAMPP</strong>
+          <p class="work-step__text">Menentukan folder tujuan pemasangan, umumnya <code>C:\xampp</code>. Lokasi bawaan disarankan karena memudahkan pengaturan jalur akses PHP maupun Composer pada tahap instalasi berikutnya.</p>
+          <figure class="figure figure--doc" data-fig-num="3.4">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/lokasi-instalasi-xampp.svg" alt="Ilustrasi penentuan folder lokasi instalasi XAMPP" loading="lazy"></div>
+            <figcaption>Menentukan Lokasi Instalasi XAMPP.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Menyelesaikan Proses Instalasi</strong>
+          <p class="work-step__text">Menunggu proses penyalinan berkas hingga selesai, mencentang opsi pembukaan XAMPP Control Panel, kemudian menekan tombol selesai untuk menutup wizard instalasi.</p>
+          <figure class="figure figure--doc" data-fig-num="3.5">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/selesai-instalasi-xampp.svg" alt="Ilustrasi layar akhir instalasi XAMPP" loading="lazy"></div>
+            <figcaption>Menyelesaikan Instalasi XAMPP.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Membuka XAMPP Control Panel</strong>
+          <p class="work-step__text">XAMPP Control Panel dibuka melalui menu Start atau langsung dari folder instalasi. Panel ini digunakan untuk mengelola seluruh layanan yang terpasang, terutama Apache dan MySQL.</p>
+          <figure class="figure figure--doc" data-fig-num="3.6">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/control-panel-xampp.svg" alt="Ilustrasi tampilan XAMPP Control Panel" loading="lazy"></div>
+            <figcaption>Tampilan XAMPP Control Panel.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Menjalankan Apache dan MySQL</strong>
+          <p class="work-step__text">Tombol Start ditekan pada baris Apache dan MySQL. Perubahan status menjadi <em>Running</em> menandakan kedua layanan telah aktif. Apabila terjadi bentrok port, perlu dilakukan penyesuaian nomor port terlebih dahulu.</p>
+          <figure class="figure figure--doc" data-fig-num="3.7">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/jalankan-apache-mysql.svg" alt="Ilustrasi Apache dan MySQL dalam status berjalan pada XAMPP Control Panel" loading="lazy"></div>
+            <figcaption>Menjalankan Apache dan MySQL.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Melakukan Pengujian Melalui Browser dengan Membuka Localhost</strong>
+          <p class="work-step__text">Browser dibuka, kemudian alamat <code>http://localhost/</code> diketikkan pada bilah alamat. Munculnya halaman sambutan XAMPP menunjukkan bahwa instalasi dan konfigurasi server lokal telah berhasil.</p>
+          <figure class="figure figure--doc" data-fig-num="3.8">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/pengujian-localhost.png" alt="Tangkapan layar halaman dashboard XAMPP pada localhost" loading="lazy"></div>
+            <figcaption>Pengujian Localhost. (Tampilan nyata XAMPP Dashboard pada localhost)</figcaption>
+          </figure>
+        </div></li>
+      </ol>
+
+      <h3 class="sub" id="tugas-2-laravel" data-toc="8.3 Tugas 2: Instalasi Framework Laravel" data-num="8.3"><span class="code">8.3</span> Tugas 2 &mdash; Instalasi Framework Laravel</h3>
+      <div class="task-card">
+        <span class="task-card__eyebrow">Tugas 2</span>
+        <h4>Instalasi Framework Laravel untuk Pengembangan Aplikasi Web</h4>
+        <p><strong>Pengertian.</strong> Laravel adalah framework aplikasi web berbasis PHP yang menyediakan struktur kerja dan komponen siap pakai bagi pengembang. Framework ini menganut pola <em>Model-View-Controller</em> sehingga bagian logika, tampilan, dan data dapat dikelola secara terpisah dan teratur.</p>
+        <p><strong>Fungsi.</strong> Laravel membantu proses pembangunan aplikasi web melalui fitur routing, controller, mesin template Blade, ORM Eloquent, migrasi basis data, validasi, dan pengelolaan autentikasi. Dengan fitur-fitur tersebut, pengembangan menjadi lebih cepat, konsisten, dan mudah dipelihara.</p>
+        <p><strong>Tujuan.</strong> Instalasi Laravel dilakukan untuk menyiapkan kerangka kerja aplikasi di komputer lokal, sehingga proses pembuatan halaman, pengelolaan data, dan pengujian aplikasi dapat dilakukan sebelum aplikasi dipublikasikan.</p>
+        <p><strong>Hubungan dengan PHP, Composer, dan XAMPP.</strong> Laravel ditulis menggunakan PHP sehingga memerlukan interpreter PHP yang tersedia melalui XAMPP. Composer berperan sebagai pengelola dependensi yang mengunduh Laravel beserta pustaka pendukungnya; Composer sendiri dijalankan memakai PHP dari XAMPP. Setelah project terbentuk, aplikasi Laravel dijalankan dengan perintah <code>php artisan serve</code> melalui PHP yang sama. Dengan demikian, urutan ketergantungannya adalah XAMPP menyediakan PHP, PHP menjalankan Composer, Composer memasang Laravel, dan Laravel dijalankan kembali oleh PHP.</p>
+        <table class="kv">
+          <tr><th>Bahasa pemrograman</th><td>PHP 8.2 (disediakan oleh XAMPP)</td></tr>
+          <tr><th>Pengelola dependensi</th><td>Composer 2.x</td></tr>
+          <tr><th>Framework</th><td>Laravel 12.x</td></tr>
+          <tr><th>Editor kode</th><td>Visual Studio Code</td></tr>
+          <tr><th>Alamat pengujian</th><td><code>http://127.0.0.1:8000</code></td></tr>
+        </table>
+      </div>
+
+      <h3 class="sub" id="langkah-laravel" data-toc="8.4 Langkah-Langkah Kerja Instalasi Framework Laravel" data-num="8.4"><span class="code">8.4</span> Langkah-Langkah Kerja Instalasi Framework Laravel</h3>
+      <p>Proses instalasi framework Laravel dilaksanakan melalui dua belas langkah kerja berikut.</p>
+      <ol class="steps steps--doc">
+        <li><div class="work-step">
+          <strong class="work-step__title">Memastikan XAMPP Sudah Terinstal dan Berjalan</strong>
+          <p class="work-step__text">XAMPP Control Panel dibuka dan status Apache serta MySQL diperiksa. Kedua layanan harus dalam keadaan aktif karena PHP yang disediakan XAMPP akan dipakai oleh Composer dan Laravel.</p>
+          <figure class="figure figure--doc" data-fig-num="3.9">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/xampp-berjalan.svg" alt="Ilustrasi kondisi XAMPP yang sudah berjalan sebelum instalasi Laravel" loading="lazy"></div>
+            <figcaption>Memastikan XAMPP Berjalan.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Memastikan PHP Dapat Diakses Melalui Terminal</strong>
+          <p class="work-step__text">Terminal Windows dibuka, kemudian perintah <code>php -v</code> dijalankan. Munculnya keterangan versi PHP menandakan bahwa interpreter PHP telah dikenali melalui variabel PATH sistem.</p>
+          <figure class="figure figure--doc" data-fig-num="3.10">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/cek-versi-php.png" alt="Hasil perintah php -v yang menampilkan versi PHP terpasang" loading="lazy"></div>
+            <figcaption>Memeriksa Versi PHP. (Hasil perintah nyata pada lingkungan kerja)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Mengunduh Composer Setup dari Situs Resmi</strong>
+          <p class="work-step__text">Buka situs resmi Composer di <code>https://getcomposer.org/download/</code>, lalu unduh berkas <code>Composer-Setup.exe</code> untuk Windows. Pengunduhan dari situs resmi memastikan berkas instalasi yang digunakan aman dan sesuai.</p>
+          <figure class="figure figure--doc" data-fig-num="3.11">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/instalasi-composer.png" alt="Tangkapan layar halaman unduh Composer pada situs resmi getcomposer.org" loading="lazy"></div>
+            <figcaption>Halaman Unduh Composer. (Sumber resmi: getcomposer.org/download/)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Menjalankan Installer dan Memilih Lokasi PHP</strong>
+          <p class="work-step__text">Berkas <code>Composer-Setup.exe</code> dijalankan, kemudian ikuti wizard instalasi. Pada tahap pemilihan <em>command-line PHP</em>, arahkan ke lokasi PHP milik XAMPP, misalnya <code>C:\xampp\php\php.exe</code>, lalu lanjutkan proses instalasi. Pemilihan PHP yang tepat memastikan Composer menggunakan PHP yang sama dengan lingkungan XAMPP.</p>
+          <figure class="figure figure--doc" data-fig-num="3.12">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/composer-awal-install.png" alt="Foto asli tampilan awal proses instalasi Composer" loading="lazy"></div>
+            <figcaption>Tampilan Awal Instalasi Composer. (Foto asli proses instalasi)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Menyelesaikan Instalasi Composer</strong>
+          <p class="work-step__text">Tunggu hingga proses instalasi selesai, kemudian tekan tombol <strong>Finish</strong> pada layar akhir. Setelah tahap ini, Composer telah terpasang dan perintah <code>composer</code> dapat digunakan melalui terminal.</p>
+          <figure class="figure figure--doc" data-fig-num="3.13">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/composer-selesai-install.png" alt="Foto asli tampilan akhir instalasi Composer" loading="lazy"></div>
+            <figcaption>Instalasi Composer Selesai. (Foto asli proses instalasi)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Memeriksa Instalasi Composer Melalui Terminal</strong>
+          <p class="work-step__text">Perintah <code>composer --version</code> dijalankan pada terminal. Informasi versi yang tampil mengonfirmasi bahwa Composer telah terpasang dan siap digunakan untuk mengunduh paket Laravel.</p>
+          <figure class="figure figure--doc" data-fig-num="3.14">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/cek-composer.png" alt="Tangkapan layar terminal saat memeriksa versi Composer" loading="lazy"></div>
+            <figcaption>Memeriksa Instalasi Composer. (Hasil perintah nyata pada lingkungan kerja)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Membuka Folder htdocs pada Direktori XAMPP</strong>
+          <p class="work-step__text">File Explorer digunakan untuk membuka folder <code>C:\xampp\htdocs</code>. Folder ini dipilih sebagai lokasi project karena secara langsung dapat dikenali oleh web server Apache maupun oleh perintah artisan.</p>
+          <figure class="figure figure--doc" data-fig-num="3.15">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/folder-htdocs.svg" alt="Ilustrasi folder htdocs pada direktori instalasi XAMPP" loading="lazy"></div>
+            <figcaption>Membuka Folder htdocs.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Membuka Terminal pada Folder htdocs</strong>
+          <p class="work-step__text">Terminal dibuka dengan lokasi kerja pada folder htdocs, misalnya melalui menu <em>Open in Terminal</em> pada File Explorer. Hal ini dilakukan agar project Laravel dibuat tepat di dalam folder tersebut.</p>
+          <figure class="figure figure--doc" data-fig-num="3.16">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/terminal-htdocs.svg" alt="Ilustrasi terminal Windows yang dibuka pada folder htdocs" loading="lazy"></div>
+            <figcaption>Membuka Terminal pada Folder htdocs.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Membuat Project Laravel Menggunakan Composer</strong>
+          <p class="work-step__text">Perintah <code>composer create-project laravel/laravel web-presentasi</code> dijalankan pada terminal. Perintah tersebut meminta Composer mengunduh kerangka Laravel dan membuat struktur folder project secara otomatis.</p>
+          <figure class="figure figure--doc" data-fig-num="3.17">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/buat-project-laravel.png" alt="Contoh keluaran perintah Composer create-project untuk membuat project Laravel" loading="lazy"></div>
+            <figcaption>Membuat Project Laravel. (Contoh perintah/keluaran Composer yang faktual)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Menunggu Proses Instalasi Laravel Selesai</strong>
+          <p class="work-step__text">Proses pengunduhan paket dan pembuatan kunci aplikasi ditunggu hingga selesai. Keberhasilan proses ditandai dengan pesan bahwa project berhasil dibuat dan seluruh dependensi terpasang.</p>
+          <figure class="figure figure--doc" data-fig-num="3.18">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/proses-instalasi-laravel.png" alt="Contoh keluaran proses instalasi paket Laravel melalui Composer" loading="lazy"></div>
+            <figcaption>Proses Instalasi Laravel. (Contoh keluaran Composer yang faktual)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Membuka Folder Project Laravel Melalui Visual Studio Code</strong>
+          <p class="work-step__text">Visual Studio Code dibuka, kemudian folder project Laravel dipilih melalui menu <em>Open Folder</em>. Struktur folder seperti app, config, resources, dan routes dapat langsung diperiksa pada panel editor.</p>
+          <figure class="figure figure--doc" data-fig-num="3.19">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/buka-vscode.png" alt="Tangkapan layar Visual Studio Code saat membuka project Laravel" loading="lazy"></div>
+            <figcaption>Membuka Project Laravel di Visual Studio Code. (Tangkapan layar nyata)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Menjalankan Laravel Menggunakan Perintah php artisan serve</strong>
+          <p class="work-step__text">Pada terminal Visual Studio Code, perintah <code>php artisan serve</code> dijalankan. Laravel akan mengaktifkan server pengembangan lokal dan menampilkan alamat yang dapat dipakai untuk mengakses aplikasi.</p>
+          <figure class="figure figure--doc" data-fig-num="3.20">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/jalankan-laravel.png" alt="Tangkapan layar perintah php artisan serve pada terminal" loading="lazy"></div>
+            <figcaption>Menjalankan Laravel. (Contoh keluaran nyata perintah artisan)</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Membuka Alamat Localhost yang Diberikan Laravel Melalui Browser</strong>
+          <p class="work-step__text">Alamat <code>http://127.0.0.1:8000</code> yang ditampilkan terminal disalin ke bilah alamat browser. Halaman dimuat dari server pengembangan Laravel yang sedang berjalan.</p>
+          <figure class="figure figure--doc" data-fig-num="3.21">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/buka-website-laravel.svg" alt="Ilustrasi alamat localhost Laravel dibuka pada browser" loading="lazy"></div>
+            <figcaption>Membuka Website Laravel.</figcaption>
+          </figure>
+        </div></li>
+        <li><div class="work-step">
+          <strong class="work-step__title">Memastikan Halaman Awal Laravel Berhasil Ditampilkan</strong>
+          <p class="work-step__text">Tampilan halaman awal Laravel diperiksa sebagai penanda akhir instalasi. Apabila halaman sambutan muncul tanpa pesan kesalahan, maka framework Laravel dinyatakan berhasil dipasang dan siap digunakan untuk pengembangan aplikasi.</p>
+          <figure class="figure figure--doc" data-fig-num="3.22">
+            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/halaman-awal-laravel.png" alt="Tampilan halaman awal Laravel pada localhost" loading="lazy"></div>
+            <figcaption>Tampilan Awal Laravel Berhasil Dibuka. (Tampilan nyata di browser lokal)</figcaption>
+          </figure>
+        </div></li>
+      </ol>
+
+      <div class="quote">
+        <strong>Penomoran gambar</strong>
+        Gambar 3.1 sampai Gambar 3.22 mengikuti konvensi penomoran Bab 3 pada laporan dokumentasi instalasi. Gambar yang bersumber dari halaman resmi, localhost XAMPP/Laravel, hasil perintah nyata, atau foto asli instalasi ditandai pada caption. Gambar yang tidak dapat diambil sebagai tangkapan layar asli pada lingkungan ini tetap ditampilkan sebagai ilustrasi representatif berlabel jelas.
+      </div>
+    </div>
+  </section>
+
   </main>
 </div><!-- /.main -->
 <!-- ================= SEARCH MODAL ================= -->
@@ -1937,10 +2240,18 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
       var sec = fig.closest('.section');
       var ch = (sec && sec.dataset.chapter) ? sec.dataset.chapter : '';
       var key = ch || '_';
-      counters[key] = (counters[key] || 0) + 1;
-      var n = (ch ? ch + '.' : '') + counters[key];
+      var manual = fig.getAttribute('data-fig-num');
+      var n;
+      if (manual) {
+        /* Nomor gambar laporan dapat ditentukan eksplisit, misalnya 3.1. */
+        n = manual;
+      } else {
+        counters[key] = (counters[key] || 0) + 1;
+        n = (ch ? ch + '.' : '') + counters[key];
+      }
 
-      fig.id = 'gambar-' + n.replace('.', '-');
+      /* Awalan berbeda mencegah id ganda dengan nomor gambar Bab 3 lainnya. */
+      fig.id = (manual ? 'gambar-deskripsi-' : 'gambar-') + n.replace('.', '-');
       cap.insertAdjacentHTML('afterbegin', '<b>Gambar ' + n + ' &mdash; </b>');
     });
 

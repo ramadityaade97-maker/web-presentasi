@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Ilustrasi tampilan XAMPP Control Panel sebelum modul dijalankan">
+<title>Ilustrasi tampilan XAMPP Control Panel sebelum modul dijalankan</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF6FF"/><stop offset="1" stop-color="#D8EDFB"/></linearGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F7FBFF"/></linearGradient>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#173B5E" flood-opacity="0.14"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="110" cy="80" r="150" fill="#FFFFFF" opacity="0.35"/>
+<circle cx="1090" cy="620" r="190" fill="#8CCCF2" opacity="0.18"/>
+<g transform="translate(70,60)">
+  <rect width="1060" height="535" rx="18" fill="url(#win)" stroke="#C7DDEE" filter="url(#sh)"/>
+  <rect width="1060" height="54" rx="18" fill="#E9F4FC"/>
+  <rect y="36" width="1060" height="18" fill="#E9F4FC"/>
+  <circle cx="28" cy="27" r="6" fill="#F87171"/>
+  <circle cx="50" cy="27" r="6" fill="#FBBF24"/>
+  <circle cx="72" cy="27" r="6" fill="#34D399"/>
+  <rect x="880" y="14" width="152" height="27" rx="13.5" fill="#DDF2FF" stroke="#8CCCF2"/>
+  <text x="956" y="32" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#173B5E" letter-spacing="1">ILUSTRASI</text>
+  <text x="100" y="34" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#334155">XAMPP Control Panel</text>
+<rect x="30" y="76" width="1000" height="410" rx="10" fill="#F8FCFF" stroke="#CBDDEE" filter="url(#sh)"/>
+<rect x="30" y="76" width="1000" height="52" rx="10" fill="#173B5E"/>
+<rect x="30" y="116" width="1000" height="12" fill="#173B5E"/>
+<text x="60" y="110" font-family="Inter,Segoe UI,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">XAMPP Control Panel</text>
+<rect x="60" y="168" width="940" height="86" rx="10" fill="#FFFFFF" stroke="#E2EDF5"/>
+<circle cx="100" cy="211" r="13" fill="#DCFCE7"/>
+<path d="M94 211 l4 4 l8 -9" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="218" font-family="Inter,Segoe UI,sans-serif" font-size="21" font-weight="700" fill="#173B5E">Apache</text>
+<rect x="650" y="193" width="126" height="38" rx="8" fill="#DCFCE7"/>
+<text x="713" y="218" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#15803D">Running</text>
+<rect x="796" y="193" width="88" height="38" rx="8" fill="#EAF6FF" stroke="#8CCCF2"/>
+<text x="840" y="218" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="600" fill="#173B5E">Stop</text>
+<rect x="900" y="193" width="74" height="38" rx="8" fill="#E2E8F0"/>
+<text x="937" y="218" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="14" fill="#475569">Logs</text>
+<rect x="60" y="284" width="940" height="86" rx="10" fill="#FFFFFF" stroke="#E2EDF5"/>
+<circle cx="100" cy="327" r="13" fill="#DCFCE7"/>
+<path d="M94 327 l4 4 l8 -9" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="334" font-family="Inter,Segoe UI,sans-serif" font-size="21" font-weight="700" fill="#173B5E">MySQL</text>
+<rect x="650" y="309" width="126" height="38" rx="8" fill="#DCFCE7"/>
+<text x="713" y="334" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#15803D">Running</text>
+<rect x="796" y="309" width="88" height="38" rx="8" fill="#EAF6FF" stroke="#8CCCF2"/>
+<text x="840" y="334" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="600" fill="#173B5E">Stop</text>
+<rect x="900" y="309" width="74" height="38" rx="8" fill="#E2E8F0"/>
+<text x="937" y="334" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="14" fill="#475569">Logs</text>
+</g>
+<text x="600" y="646" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" fill="#64748B">Ilustrasi representatif - bukan tangkapan layar asli</text>
+</svg>
