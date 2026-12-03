@@ -1246,10 +1246,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <li>Mendorong gerakan <strong>teknologi ramah lingkungan.</strong></li>
       </ol>
 
-      <div class="quote">
-        <strong>Catatan Pengisian</strong>
-        Visi dan misi di atas disusun dari pernyataan resmi perusahaan pada situs <b>www.indoapps.id</b> (deskripsi perusahaan, semboyan, dan keunggulan layanan). Bila pihak perusahaan memiliki dokumen visi &amp; misi resmi, ganti teks di atas dengan kutipan persis dari dokumen tersebut.
-      </div>
     </div>
   </section>
 
@@ -1540,10 +1536,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <li><strong>Konsisten berbagi ilmu.</strong> Blog IndoApps memuat ratusan artikel wawasan teknologi: AI, big data, cybersecurity, low-code, hingga strategi karier digital.</li>
       </ul>
 
-      <div class="quote">
-        <strong>Ringkasan</strong>
-        IndoApps membuktikan bahwa perusahaan teknologi lokal Bali mampu bersaing: layanan lengkap dari website sampai AI, harga transparan, proses kerja rapi, serta komitmen terhadap dunia pendidikan melalui kerjasama kampus dan program PKL.
-      </div>
     </div>
   </section>
 
@@ -1822,10 +1814,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <li><strong>Pelajaran yang saya peroleh.</strong> Praktik langsung membangun rute, kontroler, dan tampilan Blade; menangani validasi serta pembatasan pengiriman; dan mengelola basis data SQLite beserta migrasinya.</li>
       </ul>
 
-      <div class="quote">
-        <strong>Catatan</strong>
-        Tangkapan layar pada 7.1 diambil langsung dari project <code>laravelstudy</code> yang berjalan di localhost. Sisa teks dalam tanda kurung siku <code>[...]</code> &mdash; peran, periode, dan langkah pengerjaan &mdash; tinggal Anda lengkapi sesuai pengalaman pribadi.
-      </div>
     </div>
   </section>
 
@@ -1838,10 +1826,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <p class="sec-lead">Dokumentasi pelaksanaan dua kegiatan praktik instalasi perangkat lunak pendukung pengembangan aplikasi web, yaitu instalasi XAMPP dan instalasi framework Laravel.</p>
       </div>
 
-      <div class="illus-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span><strong>Keterangan gambar.</strong> Gambar yang dapat diverifikasi dari sumber resmi, tampilan lokal XAMPP/Laravel, atau hasil perintah nyata ditampilkan sebagai dokumentasi faktual. Langkah yang tidak dapat diambil sebagai tangkapan layar asli pada lingkungan ini ditampilkan sebagai ilustrasi representatif yang diberi label jelas pada gambar.</span>
-      </div>
 
       <h3 class="sub" id="tugas-1-xampp" data-toc="8.1 Tugas 1: Instalasi XAMPP" data-num="8.1"><span class="code">8.1</span> Tugas 1 &mdash; Instalasi XAMPP</h3>
       <div class="task-card">
@@ -2124,7 +2108,7 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
           <tr><th>Bidang Penempatan</th><td>Front End Developer</td></tr>
           <tr><th>Periode PKL</th><td>24 Juli 2026 &ndash; 15 Desember 2026</td></tr>
           <tr><th>Tahun Pelajaran</th><td>2026 / 2027</td></tr>
-          <tr><th>Pembimbing Industri</th><td>[NAMA PEMBIMBING]</td></tr>
+          <tr><th>Pembimbing Industri</th><td>I Wayan Agus Putra Artha Dana</td></tr>
           <tr><th>Guru Pembimbing Sekolah</th><td>I Wayan Sudarsa S.Kom.</td></tr>
         </table>
       </div>
