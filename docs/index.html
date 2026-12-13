@@ -818,50 +818,75 @@ figcaption b{color:var(--navy);font-weight:600}
 /* =========================================================
    7. PRESENTATION MODE
    ========================================================= */
-.present-bar{
-  position:fixed;left:0;right:0;bottom:0;z-index:1100;
-  background:var(--navy);color:#fff;
-  padding:12px 20px;
-  display:none;align-items:center;gap:16px;
-  box-shadow:0 -6px 24px rgba(23,59,94,.2);
+.present-progress{
+  position:fixed;top:0;left:0;height:4px;width:0;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  z-index:1300;transition:width 320ms var(--ease);
+  opacity:0;pointer-events:none;
 }
-.present-bar__info{min-width:0;flex:1}
-.present-bar__step{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
-.present-bar__title{
-  font-family:var(--font-head);font-weight:700;font-size:14.5px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.present-hud{
+  position:fixed;right:22px;bottom:22px;z-index:1200;
+  display:none;align-items:center;gap:10px;
+  padding:10px 12px 10px 16px;
+  background:rgba(23,59,94,.88);color:#fff;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(23,59,94,.28);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:opacity 260ms var(--ease), transform 260ms var(--ease);
 }
-.present-bar__nav{display:flex;gap:8px;align-items:center}
-.pbtn{
-  width:40px;height:40px;border-radius:10px;
-  border:1px solid rgba(255,255,255,.28);
-  background:rgba(255,255,255,.08);color:#fff;
-  display:grid;place-items:center;
-  transition:background var(--dur) var(--ease);
-}
-.pbtn:hover:not(:disabled){background:rgba(255,255,255,.2)}
+.present-hud.is-idle{opacity:.18;transform:translateY(6px)}
+.present-hud:hover,.present-hud:focus-within{opacity:1;transform:none}
+.present-hud__info{min-width:0;max-width:min(42vw,420px)}
+.present-hud__step{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#B9E3F8;line-height:1.2}
+.present-hud__title{font-family:var(--font-head);font-weight:700;font-size:13.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.present-hud__nav{display:flex;gap:6px;align-items:center;margin-left:4px}
+.pbtn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;transition:background var(--dur) var(--ease), transform var(--dur) var(--ease)}
+.pbtn:hover:not(:disabled){background:rgba(255,255,255,.2);transform:translateY(-1px)}
 .pbtn:disabled{opacity:.35;cursor:not-allowed}
-.pbtn svg{width:17px;height:17px}
-.present-bar__exit{
-  border:1px solid rgba(255,255,255,.28);background:transparent;
-  color:#fff;border-radius:10px;height:40px;padding:0 15px;
-  font-size:13px;font-weight:600;
-}
-.present-bar__exit:hover{background:rgba(255,255,255,.12)}
-.present-hint{
-  position:fixed;left:50%;top:82px;transform:translateX(-50%);
-  z-index:1090;background:var(--navy);color:#fff;
-  font-size:12.5px;padding:8px 16px;border-radius:999px;
-  box-shadow:var(--shadow-sm);display:none;
-}
+.pbtn svg{width:16px;height:16px}
+.present-hud__exit{border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:10px;height:38px;padding:0 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.present-hud__exit:hover{background:rgba(255,255,255,.12)}
+.present-hint{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:1200;background:rgba(23,59,94,.9);color:#fff;font-size:12.5px;padding:9px 18px;border-radius:999px;box-shadow:var(--shadow-sm);display:none;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
-body.presenting .sidebar,
-body.presenting .topbar{display:none}
-body.presenting .main{margin-left:0}
-body.presenting .content{max-width:1100px;padding-bottom:120px}
-body.presenting .present-bar{display:flex}
-body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) forwards}
-@keyframes fadeaway{0%,70%{opacity:1} 100%{opacity:0;visibility:hidden} }
+/* full-frame presentation layout: book/page mode */
+html.presenting, body.presenting{height:100%;overflow:hidden}
+body.presenting{background:radial-gradient(1200px 700px at 50% -10%, #F8FCFF 0%, #EAF4FB 55%, #D7EAF8 100%)}
+body.presenting .sidebar, body.presenting .topbar{display:none !important}
+body.presenting .main{margin-left:0;height:100vh;overflow:hidden}
+body.presenting .content{max-width:none;width:min(1480px,100%);height:100vh;margin:0 auto;padding:0;position:relative;overflow:hidden;perspective:1800px;perspective-origin:50% 50%}
+body.presenting .section{position:absolute;inset:18px 24px 24px 24px;margin:0;padding:52px clamp(22px,4.8vw,76px) 96px;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#FCFEFF 0%,#F4F9FD 100%);border:1px solid rgba(140,204,242,.28);border-radius:18px;box-shadow:0 18px 50px rgba(23,59,94,.14), 0 2px 0 rgba(255,255,255,.9) inset;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;opacity:0;pointer-events:none;visibility:hidden;transform:translate3d(0,0,0) rotateY(0deg) scale(.985);transition:none;will-change:transform,opacity,filter;display:block;scrollbar-width:thin;scroll-behavior:smooth}
+body.presenting .section::before{content:"";position:absolute;top:0;bottom:0;left:0;width:72px;background:linear-gradient(90deg,rgba(23,59,94,.07),rgba(23,59,94,0));pointer-events:none;border-radius:18px 0 0 18px}
+body.presenting .section::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg, transparent 20%, rgba(255,255,255,.55) 45%, rgba(221,242,255,.25) 52%, transparent 72%);opacity:0;pointer-events:none;transform:translateX(-40%);border-radius:18px}
+body.presenting .section.is-active{opacity:1;pointer-events:auto;visibility:visible;z-index:3;transform:translate3d(0,0,0) rotateY(0deg) scale(1)}
+body.presenting .section.page-out-left{visibility:visible;z-index:2;pointer-events:none;transform-origin:left center;animation:pageOutLeft 820ms cubic-bezier(.22,.84,.24,1) both}
+body.presenting .section.page-out-right{visibility:visible;z-index:2;pointer-events:none;transform-origin:right center;animation:pageOutRight 820ms cubic-bezier(.22,.84,.24,1) both}
+body.presenting .section.page-in-right{visibility:visible;z-index:4;pointer-events:auto;transform-origin:right center;animation:pageInRight 820ms cubic-bezier(.22,.84,.24,1) both}
+body.presenting .section.page-in-left{visibility:visible;z-index:4;pointer-events:auto;transform-origin:left center;animation:pageInLeft 820ms cubic-bezier(.22,.84,.24,1) both}
+body.presenting .section.page-in-right::after,body.presenting .section.page-in-left::after{animation:pageSheen 820ms cubic-bezier(.22,.84,.24,1) both}
+@keyframes pageSheen{0%{opacity:0;transform:translateX(-45%) skewX(-8deg)}20%{opacity:.85}100%{opacity:0;transform:translateX(55%) skewX(-8deg)}}
+@keyframes pageInRight{0%{opacity:.15;transform:translate3d(6%,0,0) rotateY(-28deg) scale(.96);box-shadow:-30px 18px 50px rgba(23,59,94,.18);filter:brightness(.98)}55%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);box-shadow:0 18px 50px rgba(23,59,94,.14);filter:brightness(1)}}
+@keyframes pageOutLeft{0%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);box-shadow:0 18px 50px rgba(23,59,94,.14);filter:brightness(1)}100%{opacity:0;transform:translate3d(-5%,0,0) rotateY(-24deg) scale(.965);box-shadow:35px 16px 55px rgba(23,59,94,.16);filter:brightness(.96)}}
+@keyframes pageInLeft{0%{opacity:.15;transform:translate3d(-6%,0,0) rotateY(28deg) scale(.96);box-shadow:30px 18px 50px rgba(23,59,94,.18);filter:brightness(.98)}55%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);box-shadow:0 18px 50px rgba(23,59,94,.14);filter:brightness(1)}}
+@keyframes pageOutRight{0%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);box-shadow:0 18px 50px rgba(23,59,94,.14);filter:brightness(1)}100%{opacity:0;transform:translate3d(5%,0,0) rotateY(24deg) scale(.965);box-shadow:-35px 16px 55px rgba(23,59,94,.16);filter:brightness(.96)}}
+body.presenting .section:last-of-type{border-bottom:1px solid rgba(140,204,242,.28)}
+body.presenting .section__head{margin-bottom:28px}
+body.presenting .section__num{font-size:52px}
+body.presenting .section__title{font-size:clamp(28px,3.6vw,42px)}
+body.presenting .section__desc{font-size:16px;max-width:860px}
+body.presenting .sub{font-size:clamp(18px,2vw,24px);margin-top:28px}
+body.presenting p,body.presenting li,body.presenting td,body.presenting th{font-size:16.5px;line-height:1.85}
+body.presenting .card,body.presenting .table-wrap,body.presenting .work-step,body.presenting .gallery{box-shadow:0 8px 28px rgba(23,59,94,.07)}
+body.presenting .present-progress{opacity:1}
+body.presenting .present-hud{display:none !important}
+body.presenting .present-hint{display:none !important}
+
+/* calm blue cursor trail (presentation only) */
+.cursor-trail{position:fixed;inset:0;width:100%;height:100%;z-index:1155;pointer-events:none;display:none}
+body.presenting .cursor-trail{display:block}
+@media (pointer: coarse), (prefers-reduced-motion: reduce){ body.presenting .cursor-trail{display:none !important} }
+@media (pointer: fine) and (prefers-reduced-motion: no-preference){ body.presenting, body.presenting *{cursor:none !important;} }
+@keyframes fadeaway{0%,72%{opacity:1} 100%{opacity:0;visibility:hidden} }
 
 /* =========================================================
    8. RESPONSIVE
@@ -924,14 +949,184 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
   .sign{flex-direction:column;gap:22px}
   .toc .toc-dots{display:none}
   .toc .toc-num{flex-basis:52px}
-  .present-bar{padding:10px 12px;gap:10px}
-  .present-bar__exit{padding:0 10px;font-size:12px}
+  body.presenting .content{padding:0}
+  body.presenting .section{inset:10px 10px 14px 10px;padding:28px 16px 92px;min-height:auto}
+  body.presenting .section__num{font-size:40px}
+  .present-hud{left:12px;right:12px;bottom:12px;max-width:none;justify-content:space-between}
+  .present-hud__info{max-width:52vw}
+  .present-hud__exit{padding:0 10px}
   h3.sub{font-size:16px;flex-wrap:wrap}
   .illus-note{padding:10px 12px;font-size:12.5px}
   .task-card{padding:14px}
   .work-step__title{font-size:14.5px}
   .fig-box--doc{padding:5px}
   .figure--doc figcaption{font-size:12px}
+}
+
+/* =========================================================
+   8b. HALAMAN TERIMA KASIH
+   ========================================================= */
+.thanks{
+  position:relative;overflow:hidden;isolation:isolate;
+  padding:0;
+  border:1px solid rgba(140,204,242,.35);
+  background:radial-gradient(120% 150% at 12% 0%, #24527D 0%, #173B5E 46%, #0F2A45 100%);
+  color:#EAF6FF;
+  box-shadow:0 22px 50px rgba(23,59,94,.24);
+}
+.thanks::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(140,204,242,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140,204,242,.08) 1px, transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(110% 100% at 50% 0%, #000 28%, transparent 82%);
+  mask-image:radial-gradient(110% 100% at 50% 0%, #000 28%, transparent 82%);
+}
+.thanks__inner{
+  position:relative;z-index:1;
+  padding:clamp(36px,5vw,66px) clamp(22px,4.6vw,62px);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.thanks__glow{
+  position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+  filter:blur(10px);
+}
+.thanks__glow--a{
+  width:min(360px,55vw);height:min(360px,55vw);
+  top:calc(-1 * min(150px,22vw));right:calc(-1 * min(90px,12vw));
+  background:radial-gradient(circle at 32% 32%, rgba(140,204,242,.55), rgba(77,168,218,0) 68%);
+  animation:thanksFloat 9s ease-in-out infinite;
+}
+.thanks__glow--b{
+  width:min(320px,50vw);height:min(320px,50vw);
+  bottom:calc(-1 * min(160px,24vw));left:calc(-1 * min(100px,14vw));
+  background:radial-gradient(circle at 62% 42%, rgba(140,204,242,.34), rgba(77,168,218,0) 70%);
+  animation:thanksFloat 12s ease-in-out infinite reverse;
+}
+@keyframes thanksFloat{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-14px,16px,0) scale(1.06)}
+}
+.thanks__eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(140,204,242,.4);
+  color:#DDF2FF;font-family:var(--font-head);
+  font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+}
+.thanks__eyebrow::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:#8CCCF2;box-shadow:0 0 0 4px rgba(140,204,242,.18);
+}
+.thanks__mark{
+  width:76px;height:76px;margin:24px 0 20px;
+  display:grid;place-items:center;border-radius:24px;
+  background:linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 14px 32px rgba(7,27,45,.4), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.thanks__mark svg{width:36px;height:36px;color:#DDF2FF}
+.thanks__title{
+  margin:0;font-size:clamp(42px,6.8vw,78px);
+  font-weight:800;letter-spacing:-.035em;line-height:1.04;
+  color:#DDF2FF;
+  background:linear-gradient(180deg,#FFFFFF 12%,#DDF2FF 56%,#8CCCF2 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;text-fill-color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(140,204,242,.28));
+}
+.thanks__lead{
+  max-width:660px;margin:18px auto 0;
+  color:#CFE7F7;font-size:15.5px;line-height:1.85;
+}
+.thanks__divider{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  width:100%;max-width:640px;margin:26px auto 0;color:#8CCCF2;
+}
+.thanks__divider::before,.thanks__divider::after{
+  content:"";height:1px;flex:1;
+  background:linear-gradient(90deg, transparent, rgba(140,204,242,.55));
+}
+.thanks__divider::after{background:linear-gradient(90deg, rgba(140,204,242,.55), transparent)}
+.thanks__divider svg{width:16px;height:16px;flex:0 0 16px}
+.thanks__quote{
+  position:relative;max-width:700px;margin:22px auto 0;
+  padding:18px 26px;border-radius:14px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(140,204,242,.28);
+  backdrop-filter:blur(4px);
+  color:#EAF6FF;font-size:15px;line-height:1.8;font-style:italic;
+}
+.thanks__quote strong{color:#fff;font-style:normal}
+.thanks__meta{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  width:100%;max-width:740px;margin:26px auto 0;
+}
+.thanks__who{
+  padding:18px 20px;border-radius:14px;text-align:left;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(140,204,242,.26);
+}
+.thanks__label{
+  display:block;margin-bottom:6px;
+  color:#8CCCF2;font-family:var(--font-head);
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.thanks__who strong{
+  display:block;color:#fff;font-family:var(--font-head);
+  font-size:15px;font-weight:700;line-height:1.45;
+}
+.thanks__who span:not(.thanks__label){
+  display:block;margin-top:4px;color:#B9DCF1;font-size:12.8px;line-height:1.6;
+}
+.thanks__chips{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  width:100%;max-width:740px;margin:14px auto 0;
+}
+.thanks__chips .chip{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(140,204,242,.35);
+  color:#DDF2FF;font-weight:600;
+}
+.thanks__actions{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px;
+}
+.thanks__btn{
+  display:inline-flex;align-items:center;gap:8px;
+  height:42px;padding:0 19px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(255,255,255,.08);
+  color:#fff;font-size:13px;font-weight:600;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.thanks__btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);text-decoration:none;transform:translateY(-1px)}
+.thanks__btn svg{width:16px;height:16px}
+.thanks__btn--primary{
+  background:linear-gradient(135deg,#8CCCF2,#4DA8DA);
+  border-color:transparent;color:#0F2A45;
+  box-shadow:0 12px 26px rgba(77,168,218,.36);
+}
+.thanks__btn--primary:hover{background:linear-gradient(135deg,#A6DAF7,#5FB5E3);color:#0F2A45}
+.thanks__sign{
+  margin:28px 0 0;color:rgba(221,242,255,.62);
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+}
+body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
+
+@media (max-width:640px){
+  .thanks__inner{padding:34px 20px}
+  .thanks__meta{grid-template-columns:1fr}
+  .thanks__who{text-align:center}
+  .thanks__quote{padding:15px 18px;font-size:14px}
+  .thanks__mark{width:64px;height:64px;border-radius:20px;margin:20px 0 16px}
+  .thanks__mark svg{width:30px;height:30px}
+  .thanks__sign{letter-spacing:.1em}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .thanks__glow{animation:none}
 }
 
 /* =========================================================
@@ -944,7 +1139,7 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
     background:#fff;color:#000;font-size:11.5pt;line-height:1.6;
   }
   .sidebar,.topbar,.overlay,.search-modal,.profile-modal,
-  .present-bar,.present-hint,.sidebar__search,.no-print{display:none !important}
+  .present-hud,.present-progress,.present-hint,.cursor-trail,.sidebar__search,.no-print{display:none !important}
   .main{margin-left:0 !important}
   .content{max-width:100% !important;padding:0 !important;margin:0 !important}
   .section{margin-bottom:14pt;opacity:1 !important;transform:none !important;page-break-inside:auto}
@@ -975,6 +1170,25 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
   .fig-box--work img{max-height:95mm;width:auto;max-width:100%;margin:0 auto}
   a{color:#173B5E !important;text-decoration:none}
   .section.reveal{opacity:1 !important;transform:none !important}
+  .thanks{
+    background:#fff !important;color:#173B5E !important;
+    border:1px solid #c9d7e3 !important;box-shadow:none !important;
+  }
+  .thanks::before,.thanks__glow,.thanks__actions{display:none !important}
+  .thanks__inner{padding:18pt 16pt !important}
+  .thanks__title{
+    color:#173B5E !important;
+    background:none !important;
+    -webkit-text-fill-color:#173B5E !important;
+    filter:none !important;
+  }
+  .thanks__eyebrow{background:#EEF6FD !important;border-color:#8CCCF2 !important;color:#173B5E !important}
+  .thanks__lead,.thanks__quote,.thanks__who span:not(.thanks__label),.thanks__sign{color:#334155 !important}
+  .thanks__who,.thanks__quote{border-color:#c9d7e3 !important;background:#F5FAFE !important}
+  .thanks__who strong{color:#173B5E !important}
+  .thanks__label{color:#4DA8DA !important}
+  .thanks__chips .chip{background:#EEF6FD !important;border-color:#8CCCF2 !important;color:#173B5E !important}
+  .thanks__divider{color:#4DA8DA !important}
 }
 </style>
 </head>
@@ -1020,7 +1234,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
       </a>
       <ul class="nav-sub">
         <li><a href="#sejarah-singkat" data-target="sejarah-singkat">1.1 Sekilas Tentang IndoApps</a></li>
-        <li><a href="#sejarah-perkembangan" data-target="sejarah-perkembangan">1.2 Tiga Fase Perkembangan</a></li>
       </ul>
     </div>
 
@@ -1049,7 +1262,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <li><a href="#produk-iot" data-target="produk-iot">3.4 Produk IoT &amp; Enterprise</a></li>
         <li><a href="#produk-marketing" data-target="produk-marketing">3.5 Marketing &amp; Videography</a></li>
         <li><a href="#produk-support" data-target="produk-support">3.6 SEO, Domain &amp; Hosting</a></li>
-        <li><a href="#portofolio" data-target="portofolio">3.7 Portofolio Proyek</a></li>
       </ul>
     </div>
 
@@ -1083,19 +1295,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
       </ul>
     </div>
 
-    <div class="nav-item" data-group>
-      <a class="nav-link" href="#unik" data-target="unik">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.2.9 1.9V16h5.4v-.3c0-.7.3-1.4.9-1.9A6 6 0 0 0 12 3z"/></svg></span>
-        <span class="nav-text">Fakta Unik</span>
-        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-      <ul class="nav-sub">
-        <li><a href="#tahukah-anda" data-target="tahukah-anda">6.1 Tahukah Anda?</a></li>
-        <li><a href="#artikel" data-target="artikel">6.2 Artikel Terbaru Blog</a></li>
-        <li><a href="#fitur-unik" data-target="fitur-unik">6.3 Cara Pesan &amp; Lacak Proyek</a></li>
-      </ul>
-    </div>
-
     <div class="nav-label">Proyek Saya</div>
 
     <div class="nav-item" data-group>
@@ -1105,10 +1304,10 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </a>
       <ul class="nav-sub">
-        <li><a href="#proyek-gambaran" data-target="proyek-gambaran">7.1 Gambaran Umum Proyek</a></li>
-        <li><a href="#proyek-masalah" data-target="proyek-masalah">7.2 Masalah &amp; Solusi</a></li>
-        <li><a href="#proyek-proses" data-target="proyek-proses">7.3 Proses Pengerjaan</a></li>
-        <li><a href="#proyek-hasil" data-target="proyek-hasil">7.4 Hasil &amp; Manfaat</a></li>
+        <li><a href="#proyek-gambaran" data-target="proyek-gambaran">6.1 Gambaran Umum Proyek</a></li>
+        <li><a href="#proyek-masalah" data-target="proyek-masalah">6.2 Masalah &amp; Solusi</a></li>
+        <li><a href="#proyek-proses" data-target="proyek-proses">6.3 Proses Pengerjaan</a></li>
+        <li><a href="#proyek-hasil" data-target="proyek-hasil">6.4 Hasil &amp; Manfaat</a></li>
       </ul>
     </div>
 
@@ -1121,11 +1320,20 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </a>
       <ul class="nav-sub">
-        <li><a href="#tugas-1-xampp" data-target="tugas-1-xampp">8.1 Tugas 1: Instalasi XAMPP</a></li>
-        <li><a href="#langkah-xampp" data-target="langkah-xampp">8.2 Langkah Instalasi XAMPP</a></li>
-        <li><a href="#tugas-2-laravel" data-target="tugas-2-laravel">8.3 Tugas 2: Instalasi Laravel</a></li>
-        <li><a href="#langkah-laravel" data-target="langkah-laravel">8.4 Langkah Instalasi Laravel</a></li>
+        <li><a href="#tugas-1-xampp" data-target="tugas-1-xampp">7.1 Tugas 1: Instalasi XAMPP</a></li>
+        <li><a href="#langkah-xampp" data-target="langkah-xampp">7.2 Langkah Instalasi XAMPP</a></li>
+        <li><a href="#tugas-2-laravel" data-target="tugas-2-laravel">7.3 Tugas 2: Instalasi Laravel</a></li>
+        <li><a href="#langkah-laravel" data-target="langkah-laravel">7.4 Langkah Instalasi Laravel</a></li>
       </ul>
+    </div>
+
+    <div class="nav-label">Penutup</div>
+
+    <div class="nav-item">
+      <a class="nav-link" href="#terima-kasih" data-target="terima-kasih">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 1 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6z"/></svg></span>
+        <span class="nav-text">Terima Kasih</span>
+      </a>
     </div>
   </nav>
 
@@ -1190,25 +1398,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <tr><th>Bidang Usaha</th><td>Pengembangan web, mobile &amp; desktop apps, IoT, digital marketing, videografi, SEO, domain &amp; hosting</td></tr>
         <tr><th>Jumlah Tim</th><td>22 orang profesional</td></tr>
       </table>
-
-      <h3 class="sub" id="sejarah-perkembangan" data-toc="1.2 Tiga Fase Perkembangan Layanan" data-num="1.2"><span class="code">1.2</span> Tiga Fase Perkembangan Layanan</h3>
-      <div class="grid-3">
-        <div class="mini-card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
-          <h4>Fase 1 &mdash; Web First</h4>
-          <p>Awal mula dari layanan landing page, company profile, dan website e-commerce untuk bisnis kecil menengah di Bali.</p>
-        </div>
-        <div class="mini-card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></svg></div>
-          <h4>Fase 2 &mdash; Multi Platform</h4>
-          <p>Menjangkau mobile apps, desktop apps, IoT, dan enterprise software untuk kebutuhan operasional perusahaan berskala besar.</p>
-        </div>
-        <div class="mini-card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-          <h4>Fase 3 &mdash; Growth &amp; AI</h4>
-          <p>Fokus pada pertumbuhan bisnis: digital marketing, SEO, hingga dashboard analitik berbasis kecerdasan buatan.</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1446,30 +1635,6 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         </figure>
       </div>
 
-      <h3 class="sub" id="portofolio" data-toc="3.7 Portofolio Proyek" data-num="3.7"><span class="code">3.7</span> Portofolio Proyek</h3>
-      <p>Sebagian proyek unggulan yang telah dikerjakan IndoApps untuk klien di Bali dan luar Bali:</p>
-      <div class="table-wrap">
-        <div class="table-scroll">
-          <table class="data" data-fig-table>
-            <caption>Portofolio Proyek PT IndoApps Solusindo</caption>
-            <thead>
-              <tr>
-                <th class="center" style="width:52px">No.</th>
-                <th style="width:32%">Nama Proyek</th>
-                <th style="width:22%">Kategori</th>
-                <th>Uraian Singkat</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="center">1</td><td>Business Intelligence &amp; Data Analytics</td><td>Web Apps</td><td>Sistem analitik dengan laporan interaktif, prediksi tren pasar, dan dashboard berbasis AI (September 2026).</td></tr>
-              <tr><td class="center">2</td><td>Kamaniiya Hotel</td><td>Digital Marketing</td><td>Dukungan pemasaran digital untuk jaringan villa dan hotel Kamaniiya di Ubud &amp; Seminyak (Agustus 2026).</td></tr>
-              <tr><td class="center">3</td><td>STP Mataram</td><td>Digital Marketing</td><td>Promosi digital untuk Sekolah Tinggi Pariwisata Mataram, Nusa Tenggara Barat (Agustus 2026).</td></tr>
-              <tr><td class="center">4</td><td>Gili Wanders</td><td>Web Apps</td><td>Website pariwisata dengan informasi destinasi dan sistem booking online yang cepat serta responsif.</td></tr>
-              <tr><td class="center">5</td><td>Website &amp; Sistem Informasi Klien</td><td>Web / Enterprise</td><td>Company profile, jurnal ilmiah, sekolah, kampus, instansi pemerintah, dan UMKM di Bali &mdash; seperti Oditurat Militer III-13 Denpasar, Denpasar Institute, dan Penerbit Yaguwipa.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
       <p style="font-size:13px;color:var(--muted)">Daftar lengkap produk, paket, dan harga tersedia pada laman <b>Layanan</b> di www.indoapps.id.</p>
     </div>
   </section>
@@ -1633,77 +1798,16 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
     </div>
   </section>
 
-  <!-- ================= FAKTA UNIK & AKTIVITAS TERKINI ================= -->
-  <section class="section reveal" id="unik" data-chapter="6" data-title="Fakta Unik &amp; Aktivitas Terkini">
+  <!-- ================= PROYEK MANDIRI & SOLUSI ================= -->
+  <section class="section reveal" id="proyek-mandiri" data-chapter="6" data-title="Proyek Mandiri &amp; Solusi">
     <div class="card">
       <div class="sec-head">
         <span class="badge">Bagian 6</span>
-        <h2 data-toc="FAKTA UNIK &amp; AKTIVITAS TERKINI" data-num="6"><span class="num">6.</span>FAKTA UNIK &amp; AKTIVITAS TERKINI</h2>
-        <p class="sec-lead">Hal-hal yang tidak biasa ditemukan pada profil perusahaan biasa &mdash; mulai dari fitur pelacakan proyek, klien lintas negara, sampai artikel teknologi yang terbit hampir tiap minggu.</p>
-      </div>
-
-      <h3 class="sub" id="tahukah-anda" data-toc="6.1 Tahukah Anda?" data-num="6.1"><span class="code">6.1</span> Tahukah Anda?</h3>
-      <ul class="points">
-        <li><strong>Kliennya sampai ke luar negeri.</strong> Salah satu klien tercatat adalah <em>Topi Inn</em> (topiinn.nl) yang berbasis di Belanda &mdash; bukti bahwa perusahaan lokal Denpasar dipercaya sampai ke Eropa.</li>
-        <li><strong>Proyeknya bisa dilacak seperti paket ekspedisi.</strong> Situs IndoApps menyediakan fitur <strong>Lacak Pesanan</strong>: klien cukup memasukkan ID pesanan untuk melihat perkembangan proyeknya kapan saja.</li>
-        <li><strong>Terbuka untuk siapa saja.</strong> Formulir pendaftaran <strong>mitra</strong> dan <strong>anggota tim</strong> tersedia bebas di situs resmi &mdash; tidak perlu kenalan dulu untuk bisa bekerja sama atau bergabung.</li>
-        <li><strong>Rutin menulis artikel teknologi.</strong> Blog IndoApps membahas topik yang selalu kekinian: neuromorphic chips, big data, cybersecurity, low-code, hingga satellite internet &mdash; dengan tanggal terbit yang teratur.</li>
-        <li><strong>Program PKL-nya melibatkan orang tua.</strong> Pada 11 November 2026 IndoApps menggelar pertemuan bersama orang tua/wali siswa PKL &mdash; langkah yang lazimnya hanya dilakukan oleh sekolah, bukan perusahaan teknologi.</li>
-        <li><strong>Timnya terbuka secara publik.</strong> 22 nama, peran, hingga foto anggota tim ditampilkan di situs &mdash; transparansi yang jarang dilakukan perusahaan sejenis.</li>
-      </ul>
-
-      <h3 class="sub" id="artikel" data-toc="6.2 Artikel Terbaru di Blog" data-num="6.2"><span class="code">6.2</span> Artikel Terbaru di Blog IndoApps</h3>
-      <div class="table-wrap">
-        <div class="table-scroll">
-          <table class="data" data-fig-table>
-            <caption>Artikel Terbaru pada Blog PT IndoApps Solusindo</caption>
-            <thead>
-              <tr>
-                <th class="center" style="width:52px">No.</th>
-                <th>Judul Artikel</th>
-                <th style="width:130px">Tanggal</th>
-                <th style="width:24%">Topik</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="center">1</td><td>Smart Billing System: Mengembangkan Sistem Penagihan Digital yang Terintegrasi</td><td>18 Nov 2026</td><td>Riset &amp; Inovasi IT</td></tr>
-              <tr><td class="center">2</td><td>Edge Functions: Mempercepat Aplikasi Web dengan Pemrosesan di Dekat Pengguna</td><td>17 Nov 2026</td><td>Teknologi</td></tr>
-              <tr><td class="center">3</td><td>Neuromorphic Chips: Prosesor Cerdas yang Terinspirasi dari Otak Manusia</td><td>16 Nov 2026</td><td>Teknologi</td></tr>
-              <tr><td class="center">4</td><td>Cybersecurity Analyst: Menjaga Keamanan Dunia Digital dan Melindungi Aset Bisnis</td><td>13 Nov 2026</td><td>Teknologi</td></tr>
-              <tr><td class="center">5</td><td>Bootstrapping Strategy: Mengembangkan Start-Up Tanpa Bergantung pada Investor</td><td>12 Nov 2026</td><td>Strategi Bisnis</td></tr>
-              <tr><td class="center">6</td><td>IndoApps Gelar Pertemuan Bersama Orang Tua/Wali Siswa PKL</td><td>11 Nov 2026</td><td>Karir</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <h3 class="sub" id="fitur-unik" data-toc="6.3 Cara Pesan & Lacak Proyek" data-num="6.3"><span class="code">6.3</span> Cara Pesan &amp; Lacak Proyek</h3>
-      <p>Alur pemesanan di IndoApps dibuat sederhana dan transparan:</p>
-      <ol class="steps">
-        <li><strong>Pilih layanan &amp; produk</strong><br><span style="color:var(--muted);font-size:14px">Tentukan kategori layanan (misalnya Web Apps), pilih produknya (misalnya Company Profile), lalu ambil salah satu dari tiga paket yang tersedia.</span></li>
-        <li><strong>Order Service</strong><br><span style="color:var(--muted);font-size:14px">Ajukan pesanan langsung melalui tombol <em>Order Service</em> pada situs resmi www.indoapps.id.</span></li>
-        <li><strong>Konsultasi &amp; desain</strong><br><span style="color:var(--muted);font-size:14px">Tim konsultan mendalami kebutuhan bisnis, lalu membuat prototipe UI/UX sebelum pengembangan dimulai.</span></li>
-        <li><strong>Lacak pesanan</strong><br><span style="color:var(--muted);font-size:14px">Cukup masukkan ID pesanan pada fitur <em>Lacak Pesanan</em> untuk memantau progres pekerjaan tanpa harus menunggu laporan manual.</span></li>
-        <li><strong>Peluncuran &amp; pendampingan</strong><br><span style="color:var(--muted);font-size:14px">Produk diluncurkan ke produksi, dilanjutkan dengan dukungan after-sales berupa pemeliharaan dan bantuan teknis.</span></li>
-      </ol>
-
-      <div class="quote">
-        <strong>Kenapa Ini Menarik?</strong>
-        Banyak perusahaan jasa hanya memberi janji &ldquo;selesai tepat waktu&rdquo;, sedangkan IndoApps memberi klien akses untuk melihat sendiri perkembangan proyeknya. Transparansi semacam inilah yang membuat pelanggan kembali dan merekomendasikannya ke pihak lain.
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PROYEK MANDIRI & SOLUSI ================= -->
-  <section class="section reveal" id="proyek-mandiri" data-chapter="7" data-title="Proyek Mandiri &amp; Solusi">
-    <div class="card">
-      <div class="sec-head">
-        <span class="badge">Bagian 7</span>
-        <h2 data-toc="PROYEK MANDIRI &amp; SOLUSI" data-num="7"><span class="num">7.</span>PROYEK MANDIRI &amp; SOLUSI</h2>
+        <h2 data-toc="PROYEK MANDIRI &amp; SOLUSI" data-num="6"><span class="num">6.</span>PROYEK MANDIRI &amp; SOLUSI</h2>
         <p class="sec-lead">Karya yang saya bangun secara mandiri di luar penugasan perusahaan &mdash; mulai dari masalah yang ditemukan, solusi yang dirancang, proses pengerjaan, hingga manfaat yang dihasilkan.</p>
       </div>
 
-      <h3 class="sub" id="proyek-gambaran" data-toc="7.1 Gambaran Umum Proyek" data-num="7.1"><span class="code">7.1</span> Gambaran Umum Proyek</h3>
+      <h3 class="sub" id="proyek-gambaran" data-toc="6.1 Gambaran Umum Proyek" data-num="6.1"><span class="code">6.1</span> Gambaran Umum Proyek</h3>
       <p><strong>Denpasar Institute</strong> adalah situs profil lembaga pusat kajian publik yang saya bangun secara mandiri dengan <strong>Laravel</strong>. Situs ini menyelesaikan masalah <strong>informasi program pelatihan yang tersebar dan sulit dihubungi calon peserta</strong> &mdash; kini delapan program, ketentuan teknis, hingga formulir kerjasama terdapat dalam satu situs yang rapi dan mudah ditemukan.</p>
       <table class="kv">
         <tr><th>Nama Proyek</th><td>Denpasar Institute &mdash; Pusat Kajian Publik</td></tr>
@@ -1756,7 +1860,7 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <figcaption>Section <b>Berita Terkini</b> &mdash; daftar artikel perkembangan SDM dunia yang dapat disaring per kategori.</figcaption>
       </figure>
 
-      <h3 class="sub" id="proyek-masalah" data-toc="7.2 Masalah &amp; Solusi" data-num="7.2"><span class="code">7.2</span> Masalah &amp; Solusi</h3>
+      <h3 class="sub" id="proyek-masalah" data-toc="6.2 Masalah &amp; Solusi" data-num="6.2"><span class="code">6.2</span> Masalah &amp; Solusi</h3>
       <p>Berikut masalah yang saya temukan beserta solusi yang saya bangun untuk mengatasinya:</p>
       <div class="table-wrap">
         <div class="table-scroll">
@@ -1791,7 +1895,7 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         </div>
       </div>
 
-      <h3 class="sub" id="proyek-proses" data-toc="7.3 Proses Pengerjaan" data-num="7.3"><span class="code">7.3</span> Proses Pengerjaan</h3>
+      <h3 class="sub" id="proyek-proses" data-toc="6.3 Proses Pengerjaan" data-num="6.3"><span class="code">6.3</span> Proses Pengerjaan</h3>
       <p>Proyek ini saya kerjakan melalui tahap berikut:</p>
       <ol class="steps">
         <li><strong>Pengamatan</strong><br><span style="color:var(--muted);font-size:14px">Mengamati langsung masalah di lapangan dan mencatat kebutuhan pengguna.</span></li>
@@ -1801,7 +1905,7 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         <li><strong>Pemasaran &amp; Pemeliharaan</strong><br><span style="color:var(--muted);font-size:14px">Menerapkan hasil kepada pengguna sebenarnya dan melakukan perbaikan berkala.</span></li>
       </ol>
 
-      <h3 class="sub" id="proyek-hasil" data-toc="7.4 Hasil &amp; Manfaat" data-num="7.4"><span class="code">7.4</span> Hasil &amp; Manfaat</h3>
+      <h3 class="sub" id="proyek-hasil" data-toc="6.4 Hasil &amp; Manfaat" data-num="6.4"><span class="code">6.4</span> Hasil &amp; Manfaat</h3>
       <div class="stats">
         <div class="stat"><b>8</b><span>Program terhubung</span></div>
         <div class="stat"><b>10</b><span>Rute halaman</span></div>
@@ -1818,16 +1922,16 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
   </section>
 
   <!-- ================= DESKRIPSI TUGAS ================= -->
-  <section class="section reveal" id="deskripsi-tugas" data-chapter="8" data-title="Deskripsi Tugas">
+  <section class="section reveal" id="deskripsi-tugas" data-chapter="7" data-title="Deskripsi Tugas">
     <div class="card">
       <div class="sec-head">
-        <span class="badge">Bagian 8</span>
-        <h2 data-toc="DESKRIPSI TUGAS" data-num="8"><span class="num">8.</span>DESKRIPSI TUGAS</h2>
+        <span class="badge">Bagian 7</span>
+        <h2 data-toc="DESKRIPSI TUGAS" data-num="7"><span class="num">7.</span>DESKRIPSI TUGAS</h2>
         <p class="sec-lead">Dokumentasi pelaksanaan dua kegiatan praktik instalasi perangkat lunak pendukung pengembangan aplikasi web, yaitu instalasi XAMPP dan instalasi framework Laravel.</p>
       </div>
 
 
-      <h3 class="sub" id="tugas-1-xampp" data-toc="8.1 Tugas 1: Instalasi XAMPP" data-num="8.1"><span class="code">8.1</span> Tugas 1 &mdash; Instalasi XAMPP</h3>
+      <h3 class="sub" id="tugas-1-xampp" data-toc="7.1 Tugas 1: Instalasi XAMPP" data-num="7.1"><span class="code">7.1</span> Tugas 1 &mdash; Instalasi XAMPP</h3>
       <div class="task-card">
         <span class="task-card__eyebrow">Tugas 1</span>
         <h4>Instalasi XAMPP sebagai Lingkungan Pengembangan Web Lokal</h4>
@@ -1841,7 +1945,7 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         </table>
       </div>
 
-      <h3 class="sub" id="langkah-xampp" data-toc="8.2 Langkah-Langkah Kerja Instalasi XAMPP" data-num="8.2"><span class="code">8.2</span> Langkah-Langkah Kerja Instalasi XAMPP</h3>
+      <h3 class="sub" id="langkah-xampp" data-toc="7.2 Langkah-Langkah Kerja Instalasi XAMPP" data-num="7.2"><span class="code">7.2</span> Langkah-Langkah Kerja Instalasi XAMPP</h3>
       <p>Proses instalasi XAMPP dilaksanakan melalui delapan langkah kerja berikut.</p>
       <ol class="steps steps--doc">
         <li><div class="work-step">
@@ -1910,7 +2014,7 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         </div></li>
       </ol>
 
-      <h3 class="sub" id="tugas-2-laravel" data-toc="8.3 Tugas 2: Instalasi Framework Laravel" data-num="8.3"><span class="code">8.3</span> Tugas 2 &mdash; Instalasi Framework Laravel</h3>
+      <h3 class="sub" id="tugas-2-laravel" data-toc="7.3 Tugas 2: Instalasi Framework Laravel" data-num="7.3"><span class="code">7.3</span> Tugas 2 &mdash; Instalasi Framework Laravel</h3>
       <div class="task-card">
         <span class="task-card__eyebrow">Tugas 2</span>
         <h4>Instalasi Framework Laravel untuk Pengembangan Aplikasi Web</h4>
@@ -1927,7 +2031,7 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
         </table>
       </div>
 
-      <h3 class="sub" id="langkah-laravel" data-toc="8.4 Langkah-Langkah Kerja Instalasi Framework Laravel" data-num="8.4"><span class="code">8.4</span> Langkah-Langkah Kerja Instalasi Framework Laravel</h3>
+      <h3 class="sub" id="langkah-laravel" data-toc="7.4 Langkah-Langkah Kerja Instalasi Framework Laravel" data-num="7.4"><span class="code">7.4</span> Langkah-Langkah Kerja Instalasi Framework Laravel</h3>
       <p>Proses instalasi framework Laravel dilaksanakan melalui dua belas langkah kerja berikut.</p>
       <ol class="steps steps--doc">
         <li><div class="work-step">
@@ -2051,6 +2155,53 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
     </div>
   </section>
 
+  <!-- ================= TERIMA KASIH ================= -->
+  <section class="section reveal" id="terima-kasih" data-chapter="8" data-title="Terima Kasih">
+    <div class="card thanks">
+      <span class="thanks__glow thanks__glow--a" aria-hidden="true"></span>
+      <span class="thanks__glow thanks__glow--b" aria-hidden="true"></span>
+      <div class="thanks__inner">
+        <span class="thanks__eyebrow">Penutup</span>
+        <div class="thanks__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 1 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6z"/></svg>
+        </div>
+        <h2 class="thanks__title" data-toc="TERIMA KASIH">Terima Kasih</h2>
+        <p class="thanks__lead">Perjalanan Praktik Kerja Lapangan telah sampai di penghujung cerita. Dengan penuh rasa syukur, halaman ini menjadi penutup dari presentasi profil perusahaan dan dokumentasi kegiatan yang telah disusun.</p>
+        <div class="thanks__divider" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>
+        </div>
+        <blockquote class="thanks__quote">Terima kasih atas waktu, bimbingan, dan kepercayaan yang telah diberikan. Pengalaman selama Praktik Kerja Lapangan di <strong>PT IndoApps Solusindo</strong> menjadi bekal berharga untuk terus belajar, berkarya, dan menghadirkan solusi digital yang bermanfaat.</blockquote>
+        <div class="thanks__meta">
+          <div class="thanks__who">
+            <span class="thanks__label">Disusun oleh</span>
+            <strong>I Putu Gede Septyadi Ramaditya Nugraha</strong>
+            <span>XII RPL 3 &bull; SMK TI Bali Global Denpasar</span>
+          </div>
+          <div class="thanks__who">
+            <span class="thanks__label">Tempat Praktik Kerja Lapangan</span>
+            <strong>PT IndoApps Solusindo</strong>
+            <span>24 Juli &ndash; 15 Desember 2026 &bull; Denpasar, Bali</span>
+          </div>
+        </div>
+        <div class="thanks__chips">
+          <span class="chip">Pembimbing Industri &bull; I Wayan Agus Putra Artha Dana</span>
+          <span class="chip">Guru Pembimbing &bull; I Wayan Sudarsa, S.Kom.</span>
+        </div>
+        <div class="thanks__actions no-print">
+          <a class="thanks__btn thanks__btn--primary" href="#sejarah">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5"/><path d="M5 12l7-7 7 7"/></svg>
+            Kembali ke Halaman Awal
+          </a>
+          <button class="thanks__btn" id="btnThanksPrint" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 17h8v4H8z"/></svg>
+            Cetak / Simpan PDF
+          </button>
+        </div>
+        <p class="thanks__sign">Dipersembahkan dengan bangga &bull; 2026</p>
+      </div>
+    </div>
+  </section>
+
   </main>
 </div><!-- /.main -->
 <!-- ================= SEARCH MODAL ================= -->
@@ -2126,21 +2277,23 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
   </div>
 </div>
 
-<!-- ================= PRESENTATION BAR ================= -->
-<div class="present-hint" id="presentHint">Gunakan tombol panah kiri &amp; kanan untuk berpindah bagian &bull; Tekan Esc untuk keluar</div>
-<div class="present-bar no-print" id="presentBar">
-  <div class="present-bar__info">
-    <div class="present-bar__step" id="presentStep">Bagian 1 / 1</div>
-    <div class="present-bar__title" id="presentTitle">Sejarah Perusahaan</div>
+<!-- ================= PRESENTATION MODE UI ================= -->
+<canvas class="cursor-trail no-print" id="cursorTrail" aria-hidden="true"></canvas>
+<div class="present-progress no-print" id="presentProgress" aria-hidden="true"></div>
+<div class="present-hint" id="presentHint">Gunakan scroll untuk membaca halaman &bull; Tekan panah kiri/kanan untuk pindah halaman &bull; Esc untuk keluar</div>
+<div class="present-hud no-print" id="presentHud" aria-label="Kontrol presentasi">
+  <div class="present-hud__info">
+    <div class="present-hud__step" id="presentStep">Bagian 1 / 1</div>
+    <div class="present-hud__title" id="presentTitle">Sejarah Perusahaan</div>
   </div>
-  <div class="present-bar__nav">
+  <div class="present-hud__nav">
     <button class="pbtn" id="btnPrev" type="button" aria-label="Bagian sebelumnya" title="Sebelumnya (←)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <button class="pbtn" id="btnNext" type="button" aria-label="Bagian berikutnya" title="Berikutnya (→)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </button>
-    <button class="present-bar__exit" id="btnExitPresent" type="button">Keluar (Esc)</button>
+    <button class="present-hud__exit" id="btnExitPresent" type="button" title="Keluar (Esc)">Keluar</button>
   </div>
 </div>
 <script>
@@ -2348,14 +2501,15 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
   function goTo(id) {
     var el = document.getElementById(id);
     if (!el) return;
+    closeDrawer();
+    if (document.body.classList.contains('presenting')) {
+      var i = sections.findIndex(function (s) { return s.id === id; });
+      if (i >= 0) { presentGoTo(i); return; }
+    }
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     history.replaceState(null, '', '#' + id);
-    closeDrawer();
     lastActive = id;
     setActive(id);
-    if (document.body.classList.contains('presenting')) {
-      syncPresent(id);
-    }
   }
 
   document.addEventListener('click', function (e) {
@@ -2409,8 +2563,8 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
     if (ticking) return;
     ticking = true;
     window.requestAnimationFrame(function () {
+      if (document.body.classList.contains('presenting')) { ticking = false; return; }
       refreshActive();
-      if (document.body.classList.contains('presenting')) syncPresent(currentSectionId());
       ticking = false;
     });
   }, { passive: true });
@@ -2549,27 +2703,72 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
   });
 
   /* =======================================================
-     7. MODE PRESENTASI
+     7. MODE PRESENTASI (BOOK / PAGE TURN)
      ======================================================= */
   var presentIndex = 0;
+  var presentHud = $('#presentHud');
+  var presentProgress = $('#presentProgress');
+  var presentIdleTimer = null;
+  var pageTurning = false;
 
+  function isPresenting() { return document.body.classList.contains('presenting'); }
+  function showHud() {
+    if (!presentHud) return;
+    presentHud.classList.remove('is-idle');
+    clearTimeout(presentIdleTimer);
+    if (!isPresenting()) return;
+    presentIdleTimer = setTimeout(function () { if (isPresenting()) presentHud.classList.add('is-idle'); }, 2200);
+  }
+  function updateProgress() {
+    if (!presentProgress) return;
+    var pct = sections.length > 1 ? (presentIndex / (sections.length - 1)) * 100 : 100;
+    presentProgress.style.width = pct + '%';
+  }
+  function clearPageClasses(el) {
+    if (!el) return;
+    el.classList.remove('is-active','page-in-right','page-in-left','page-out-left','page-out-right');
+  }
+  function layoutPresentPages() {
+    sections.forEach(function (s, i) {
+      clearPageClasses(s);
+      if (i === presentIndex) s.classList.add('is-active');
+      s.style.zIndex = i === presentIndex ? 3 : 1;
+    });
+  }
   function enterPresent() {
-    if (document.body.classList.contains('presenting')) return;
-    closeDrawer();
-    closeSearch();
-    closeProfile();
+    if (isPresenting()) return;
+    closeDrawer(); closeSearch(); closeProfile();
+    var id = currentSectionId();
+    var i = sections.findIndex(function (s) { return s.id === id; });
+    presentIndex = i >= 0 ? i : 0;
     document.body.classList.add('presenting');
-    syncPresent(currentSectionId());
-    window.scrollTo({ top: window.scrollY, behavior: 'auto' });
+    document.documentElement.classList.add('presenting');
+    layoutPresentPages();
+    updatePresentBar();
+    updateProgress();
+    showHud();
+    var sec = sections[presentIndex];
+    if (sec) { sec.scrollTop = 0; history.replaceState(null, '', '#' + sec.id); setActive(sec.id); lastActive = sec.id; }
   }
   function exitPresent() {
+    if (!isPresenting()) return;
+    var id = sections[presentIndex] ? sections[presentIndex].id : currentSectionId();
+    pageTurning = false;
+    sections.forEach(function (s) { clearPageClasses(s); s.style.zIndex = ''; s.style.transform = ''; });
     document.body.classList.remove('presenting');
+    document.documentElement.classList.remove('presenting');
+    clearTimeout(presentIdleTimer);
+    if (presentHud) presentHud.classList.remove('is-idle');
+    var el = document.getElementById(id);
+    if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 0);
   }
   function syncPresent(id) {
     var i = sections.findIndex(function (s) { return s.id === id; });
     if (i < 0) i = 0;
     presentIndex = i;
+    layoutPresentPages();
     updatePresentBar();
+    updateProgress();
   }
   function updatePresentBar() {
     var sec = sections[presentIndex];
@@ -2579,21 +2778,320 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
     $('#btnPrev').disabled = presentIndex === 0;
     $('#btnNext').disabled = presentIndex === sections.length - 1;
   }
-  function presentGo(delta) {
-    var i = Math.min(sections.length - 1, Math.max(0, presentIndex + delta));
-    if (i === presentIndex) return;
-    presentIndex = i;
-    updatePresentBar();
-    sections[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
-    history.replaceState(null, '', '#' + sections[i].id);
-    setActive(sections[i].id);
-    lastActive = sections[i].id;
+  function presentGoTo(i) {
+    if (!isPresenting()) return;
+    i = Math.min(sections.length - 1, Math.max(0, i));
+    if (i === presentIndex || pageTurning) return;
+    var from = sections[presentIndex];
+    var to = sections[i];
+    if (!from || !to) return;
+    var forward = i > presentIndex;
+    pageTurning = true;
+    showHud();
+    clearPageClasses(from);
+    clearPageClasses(to);
+    to.style.zIndex = 4;
+    from.style.zIndex = 2;
+    from.classList.add(forward ? 'page-out-left' : 'page-out-right');
+    to.classList.add(forward ? 'page-in-right' : 'page-in-left');
+    to.scrollTop = 0;
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      clearPageClasses(from);
+      clearPageClasses(to);
+      from.style.zIndex = '';
+      to.style.zIndex = '';
+      presentIndex = i;
+      layoutPresentPages();
+      updatePresentBar();
+      updateProgress();
+      history.replaceState(null, '', '#' + to.id);
+      setActive(to.id);
+      lastActive = to.id;
+      pageTurning = false;
+    }
+    to.addEventListener('animationend', function handler(e) {
+      if (e.target !== to) return;
+      to.removeEventListener('animationend', handler);
+      finish();
+    });
+    setTimeout(finish, 900);
   }
+  function presentGo(delta) { presentGoTo(presentIndex + delta); }
 
   $('#btnPresent').addEventListener('click', enterPresent);
   $('#btnExitPresent').addEventListener('click', exitPresent);
   $('#btnPrev').addEventListener('click', function () { presentGo(-1); });
   $('#btnNext').addEventListener('click', function () { presentGo(1); });
+
+  ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(function (evt) {
+    document.addEventListener(evt, function () { if (isPresenting()) showHud(); }, { passive: true });
+  });
+
+  /* =======================================================
+     7b. CURSOR TRAIL (BIRU, HALUS) - KHUSUS MODE PRESENTASI
+     ======================================================= */
+  (function setupCursorTrail() {
+    var canvas = document.getElementById('cursorTrail');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var points = [];
+    var raf = 0;
+    var running = false;
+    var pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    var target = { x: pos.x, y: pos.y };
+    var seen = false;
+    var maxPoints = 68;
+    var smoothAngle = -Math.PI / 4;
+    var smoothLen = 26;
+    var smoothSpeed = 0;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = window.innerWidth, h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function addPoint(x, y) {
+      var last = points[points.length - 1];
+      if (last) {
+        var ddx = x - last.x;
+        var ddy = y - last.y;
+        // ignore tiny jitter (prevents tail folding/glitches)
+        if ((ddx * ddx + ddy * ddy) < 1.0) return;
+      }
+      points.push({ x: x, y: y });
+      if (points.length > maxPoints) points.shift();
+    }
+    function lerpAngle(a, b, t) {
+      var diff = Math.atan2(Math.sin(b - a), Math.cos(b - a));
+      return a + diff * t;
+    }
+    function draw() {
+      raf = 0;
+      if (!running) { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); return; }
+      // head follows cursor instantly; tail follows smoothly for a calm feel
+      var headX = seen ? target.x : pos.x;
+      var headY = seen ? target.y : pos.y;
+      pos.x += (headX - pos.x) * 0.45;
+      pos.y += (headY - pos.y) * 0.45;
+      addPoint(pos.x, pos.y);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      // rocket-style blue exhaust (soft, flexible, stable)
+      var prev = points.length > 5 ? points[points.length - 6] : points[0];
+      var mdx = headX - prev.x;
+      var mdy = headY - prev.y;
+      var rawDist = Math.sqrt(mdx * mdx + mdy * mdy);
+      smoothSpeed += (Math.min(rawDist, 36) - smoothSpeed) * 0.13;
+
+      if (rawDist > 0.5) {
+        var targetAngle = Math.atan2(mdy, mdx);
+        smoothAngle = lerpAngle(smoothAngle, targetAngle, 0.20);
+      }
+
+      // When almost stopped, gently shrink tail and trim history to prevent fold/glitch
+      if (smoothSpeed < 0.18) {
+        smoothLen += (0 - smoothLen) * 0.14;
+        if (points.length > 12) points.splice(0, points.length - 12);
+      } else {
+        var targetLen = 34 + Math.min(smoothSpeed, 30) * 4.2; // longer, softer tail
+        smoothLen += (targetLen - smoothLen) * 0.12;
+      }
+
+      var len = Math.max(0, smoothLen);
+      var speed = smoothSpeed;
+      var baseW = 3.1 + Math.min(speed, 18) * 0.048;
+
+      if (points.length > 3 && len > 2) {
+        // Build a flexible spine that follows movement, but stays stable when slow
+        var spine = [];
+        var steps = 36;
+        var tailPts = Math.min(points.length, 50); // recent path only
+        for (var sIdx = 0; sIdx <= steps; sIdx++) {
+          var tt = sIdx / steps; // 0=head, 1=tail
+          var pIdx = (points.length - 1) - tt * (tailPts - 1);
+          var i0 = Math.max(0, Math.min(points.length - 1, Math.floor(pIdx)));
+          var i1 = Math.max(0, Math.min(points.length - 1, i0 + 1));
+          var f = Math.max(0, Math.min(1, pIdx - Math.floor(pIdx)));
+          var p0 = points[i0];
+          var p1 = points[i1];
+          var ix = p0.x + (p1.x - p0.x) * f;
+          var iy = p0.y + (p1.y - p0.y) * f;
+
+          var backX = headX - Math.cos(smoothAngle) * len * tt;
+          var backY = headY - Math.sin(smoothAngle) * len * tt;
+
+          // More path influence toward tail = flexible bend, but anchored near head.
+          // Extra tail influence makes it feel soft/flowy (not stiff).
+          var moveBlend = Math.max(0, Math.min(1, (speed - 0.18) / 7)) * (0.08 + Math.pow(tt, 0.68) * 0.94);
+          spine.push({
+            x: ix * moveBlend + backX * (1 - moveBlend),
+            y: iy * moveBlend + backY * (1 - moveBlend),
+            t: tt
+          });
+        }
+        spine[0].x = headX;
+        spine[0].y = headY;
+
+        // Smooth spine points to remove jitter/bumps (keeps it calm)
+        for (var passSmooth = 0; passSmooth < 3; passSmooth++) {
+          for (var si = 1; si < spine.length - 1; si++) {
+            spine[si].x = (spine[si - 1].x + spine[si].x * 2 + spine[si + 1].x) / 4;
+            spine[si].y = (spine[si - 1].y + spine[si].y * 2 + spine[si + 1].y) / 4;
+          }
+          spine[0].x = headX; spine[0].y = headY;
+        }
+
+        function widthProfile(t, outer) {
+          var w = outer ? baseW * 1.05 : baseW * 0.54;
+          var nose = Math.min(1, t / 0.10);            // avoid blob right at cursor
+          var body = Math.pow(1 - t, 0.92);             // smooth taper
+          return w * nose * body;
+        }
+
+        // Precompute smoothed local angles for flexible but non-glitchy edges
+        var segAngles = [];
+        for (var ai = 0; ai < spine.length; ai++) {
+          var aPrev = spine[Math.max(0, ai - 1)];
+          var aNext = spine[Math.min(spine.length - 1, ai + 1)];
+          var adx = aNext.x - aPrev.x;
+          var ady = aNext.y - aPrev.y;
+          var ang = (Math.abs(adx) + Math.abs(ady) > 0.001) ? Math.atan2(ady, adx) : smoothAngle;
+          if (ai === 0) segAngles.push(ang);
+          else segAngles.push(lerpAngle(segAngles[ai - 1], ang, 0.82)); // more responsive = less stiff
+        }
+        // light smoothing pass on angles (keep flexibility)
+        for (var aj = 1; aj < segAngles.length - 1; aj++) {
+          segAngles[aj] = lerpAngle(segAngles[aj], lerpAngle(segAngles[aj - 1], segAngles[aj + 1], 0.5), 0.14);
+        }
+
+        for (var pass = 0; pass < 2; pass++) {
+          var left = [];
+          var right = [];
+          for (var i = 0; i < spine.length; i++) {
+            var pt = spine[i];
+            var t = pt.t;
+            var width = widthProfile(t, pass === 0);
+
+            // local normal from smoothed angle => bends naturally (not stiff)
+            var angLocal = segAngles[i];
+            var nx = -Math.sin(angLocal);
+            var ny = Math.cos(angLocal);
+
+            left.push({ x: pt.x + nx * width, y: pt.y + ny * width });
+            right.push({ x: pt.x - nx * width, y: pt.y - ny * width });
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(left[0].x, left[0].y);
+          for (var iL = 1; iL < left.length - 1; iL++) {
+            var mx = (left[iL].x + left[iL + 1].x) / 2;
+            var my = (left[iL].y + left[iL + 1].y) / 2;
+            ctx.quadraticCurveTo(left[iL].x, left[iL].y, mx, my);
+          }
+          ctx.lineTo(left[left.length - 1].x, left[left.length - 1].y);
+          ctx.lineTo(right[right.length - 1].x, right[right.length - 1].y);
+          for (var iR = right.length - 2; iR > 0; iR--) {
+            var mxR = (right[iR].x + right[iR - 1].x) / 2;
+            var myR = (right[iR].y + right[iR - 1].y) / 2;
+            ctx.quadraticCurveTo(right[iR].x, right[iR].y, mxR, myR);
+          }
+          ctx.lineTo(right[0].x, right[0].y);
+          ctx.closePath();
+
+          var grad = ctx.createLinearGradient(headX, headY, headX - Math.cos(smoothAngle) * len, headY - Math.sin(smoothAngle) * len);
+          if (pass === 0) {
+            grad.addColorStop(0, 'rgba(120,210,255,0.22)');
+            grad.addColorStop(0.35, 'rgba(77,168,218,0.11)');
+            grad.addColorStop(1, 'rgba(77,168,218,0)');
+          } else {
+            grad.addColorStop(0, 'rgba(235,249,255,0.92)');
+            grad.addColorStop(0.3, 'rgba(150,215,245,0.44)');
+            grad.addColorStop(1, 'rgba(140,204,242,0)');
+          }
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+
+        // soft puffs along spine (subtle)
+        for (var k = 5; k < spine.length; k += 4) {
+          var sp = spine[k];
+          var tt2 = sp.t;
+          var pr = (1.4 + (1 - tt2) * 1.8) * (0.85 + Math.min(speed, 12) * 0.01);
+          var puff = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, pr * 2.0);
+          puff.addColorStop(0, 'rgba(185,232,255,' + (0.06 * (1 - tt2) + 0.012).toFixed(3) + ')');
+          puff.addColorStop(1, 'rgba(120,204,242,0)');
+          ctx.fillStyle = puff;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, pr * 2.0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // cursor head (instant position, no delay)
+      var halo = ctx.createRadialGradient(headX, headY, 0, headX, headY, 20);
+      halo.addColorStop(0, 'rgba(140,204,242,0.30)');
+      halo.addColorStop(1, 'rgba(140,204,242,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(headX, headY, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(headX, headY, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(221,242,255,0.96)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(77,168,218,0.95)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(headX, headY, 1.6, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(23,59,94,0.72)';
+      ctx.fill();
+
+      if (points.length > maxPoints) points.splice(0, points.length - maxPoints);
+      if (isPresenting()) raf = window.requestAnimationFrame(draw);
+      else { running = false; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+    }
+    function start() {
+      if (reduceMotion || coarse || running) return;
+      running = true;
+      resize();
+      if (!raf) raf = window.requestAnimationFrame(draw);
+    }
+    function stop() {
+      running = false;
+      points.length = 0;
+      if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener('resize', function () { if (running) resize(); });
+    document.addEventListener('mousemove', function (e) {
+      if (!isPresenting()) return;
+      target.x = e.clientX;
+      target.y = e.clientY;
+      if (!seen) { pos.x = target.x; pos.y = target.y; seen = true; }
+      start();
+    }, { passive: true });
+    var observer = new MutationObserver(function () { if (isPresenting()) start(); else stop(); });
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    if (isPresenting()) start();
+  })();
+
+  // Dalam mode presentasi, scroll hanya untuk membaca konten halaman aktif.
+  // Pindah halaman hanya lewat tombol panah/kontrol navigasi.
+  document.addEventListener('wheel', function () { if (isPresenting()) showHud(); }, { passive: true });
+  document.addEventListener('touchstart', function () { if (isPresenting()) showHud(); }, { passive: true });
+  document.addEventListener('touchend', function () { if (isPresenting()) showHud(); }, { passive: true });
 
   /* =======================================================
      8. PRINT
@@ -2606,6 +3104,9 @@ body.presenting .present-hint{display:block;animation:fadeaway 4s var(--ease) fo
       if (wasPresent) setTimeout(enterPresent, 300);
     }, 60);
   });
+
+  var btnThanksPrint = $('#btnThanksPrint');
+  if (btnThanksPrint) btnThanksPrint.addEventListener('click', function () { $('#btnPrint').click(); });
 
   /* =======================================================
      9. KEYBOARD
