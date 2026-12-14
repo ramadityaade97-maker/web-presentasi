@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Presentasi profil PT IndoApps Solusindo - sejarah perusahaan, visi & misi, produk, dan fakta menarik.">
-<title>Profil Perusahaan - PT IndoApps Solusindo</title>
+<title>Profil Perusahaan PT IndoApps Solusindo</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,10 +24,6 @@
   --text:#334155;
   --muted:#64748B;
   --border:#E2EDF5;
-
-  --sidebar-w:260px;
-  --sidebar-collapsed:76px;
-  --topbar-h:64px;
   --radius:12px;
   --radius-sm:10px;
   --ease:cubic-bezier(.4,0,.2,1);
@@ -326,10 +322,6 @@ body.sb-collapsed .sidebar__collapse svg{transform:rotate(180deg)}
 }
 .sec-head h2{font-size:26px;font-weight:800;letter-spacing:-.01em}
 .sec-head h2 .num{color:var(--accent);margin-right:8px}
-.sec-lead{
-  color:var(--muted);font-size:14.5px;margin-top:8px;
-  padding-left:14px;border-left:3px solid var(--primary);
-}
 
 h3.sub{
   font-size:17.5px;font-weight:700;margin:30px 0 12px;
@@ -688,138 +680,8 @@ figcaption b{color:var(--navy);font-weight:600}
 }
 
 /* =========================================================
-   6. SEARCH MODAL
+   6. HALAMAN PROFIL PESERTA
    ========================================================= */
-.search-modal{
-  position:fixed;inset:0;z-index:1300;
-  background:rgba(23,59,94,.4);
-  backdrop-filter:blur(3px);
-  display:none;align-items:flex-start;justify-content:center;
-  padding:9vh 20px 20px;
-}
-.search-modal.is-on{display:flex}
-.search-box{
-  width:100%;max-width:560px;background:var(--surface);
-  border:1px solid var(--border);border-radius:14px;
-  box-shadow:0 20px 50px rgba(23,59,94,.18);
-  overflow:hidden;animation:pop .22s var(--ease);
-}
-@keyframes pop{from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:none} }
-.search-box__head{
-  display:flex;align-items:center;gap:10px;
-  padding:14px 16px;border-bottom:1px solid var(--border);
-}
-.search-box__head svg{width:18px;height:18px;color:var(--accent);flex:0 0 18px}
-.search-box__head input{
-  flex:1;border:0;outline:0;font-size:15px;font-family:inherit;
-  color:var(--navy);background:transparent;
-}
-.search-box__head input::placeholder{color:var(--muted)}
-.kbd{
-  font-size:10.5px;font-weight:700;color:var(--muted);
-  background:var(--bg);border:1px solid var(--border);
-  padding:2px 6px;border-radius:5px;
-}
-.search-results{max-height:52vh;overflow-y:auto;padding:8px}
-.search-results li{list-style:none}
-.search-results a{
-  display:block;padding:10px 12px;border-radius:9px;
-  color:var(--text);font-size:14px;
-}
-.search-results a:hover,.search-results a.is-cursor{background:var(--secondary);text-decoration:none}
-.search-results .r-cap{
-  display:block;font-size:11px;color:var(--accent);
-  font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;
-}
-.search-empty{padding:26px;text-align:center;color:var(--muted);font-size:14px}
-
-/* =========================================================
-   6b. MODAL PROFIL PESERTA PKL
-   ========================================================= */
-.profile-modal{
-  position:fixed;inset:0;z-index:1350;
-  background:rgba(23,59,94,.45);
-  backdrop-filter:blur(3px);
-  display:none;align-items:center;justify-content:center;
-  padding:24px;
-}
-.profile-modal.is-on{display:flex}
-.profile-card{
-  width:100%;max-width:640px;max-height:88vh;overflow-y:auto;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  box-shadow:0 24px 60px rgba(23,59,94,.22);
-  animation:pop .24s var(--ease);
-  scrollbar-width:thin;
-  scrollbar-color:var(--primary) transparent;
-}
-.profile-card__head{
-  display:flex;align-items:center;gap:18px;
-  padding:24px 26px;
-  background:var(--navy);color:#fff;
-  border-radius:16px 16px 0 0;
-  position:relative;
-}
-.profile-pic{
-  position:relative;flex:0 0 78px;width:78px;height:78px;
-  border-radius:50%;overflow:hidden;
-  border:3px solid var(--primary);
-  background:var(--secondary);
-  display:grid;place-items:center;
-}
-.profile-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-.profile-pic svg.fallback{width:36px;height:36px;color:var(--navy)}
-.profile-card__id{min-width:0;flex:1}
-.profile-card__id h3{
-  font-size:19px;font-weight:800;color:#fff;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.profile-card__id p{
-  margin:3px 0 8px;font-size:13px;color:#BFE3F7;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.profile-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(140,204,242,.18);
-  border:1px solid rgba(140,204,242,.5);
-  color:#DDF2FF;
-  padding:3px 10px;border-radius:999px;
-  font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-}
-.profile-close{
-  position:absolute;top:16px;right:16px;
-  width:34px;height:34px;border-radius:9px;
-  border:1px solid rgba(255,255,255,.28);
-  background:rgba(255,255,255,.08);color:#fff;
-  display:grid;place-items:center;
-  transition:background var(--dur) var(--ease);
-}
-.profile-close:hover{background:rgba(255,255,255,.22)}
-.profile-close svg{width:16px;height:16px}
-.profile-card__body{padding:24px 26px 6px}
-.profile-group{margin-bottom:22px}
-.profile-group__title{
-  display:flex;align-items:center;gap:9px;
-  font-family:var(--font-head);font-size:12px;font-weight:700;
-  letter-spacing:.11em;text-transform:uppercase;color:var(--accent);
-  margin-bottom:4px;
-}
-.profile-group__title::after{content:"";flex:1;height:1px;background:var(--border)}
-.profile-card__body .kv{margin-top:8px}
-.profile-card__body .kv th{width:40%;font-size:13.5px}
-.profile-card__body .kv td{font-size:14px;color:var(--text)}
-.profile-card__foot{
-  display:flex;justify-content:space-between;align-items:center;gap:14px;
-  padding:16px 26px 22px;flex-wrap:wrap;
-}
-.profile-note{font-size:12.5px;color:var(--muted);flex:1;min-width:200px}
-
-/* =========================================================
-   6c. HALAMAN PROFIL PESERTA (HANYA MODE PRESENTASI)
-   ========================================================= */
-.section--present-only{display:none}
-body.presenting .section--present-only{display:block}
 
 .profile-slide{padding:0;overflow:hidden;border-radius:18px}
 .profile-slide__hero{
@@ -876,14 +738,8 @@ body.presenting .section--present-only{display:block}
 .profile-slide .kv th{width:44%;background:transparent;font-size:13px;font-weight:600;color:var(--muted)}
 .profile-slide .kv td{font-size:13.5px;color:var(--text);font-weight:500}
 .profile-slide .kv tr:last-child th,.profile-slide .kv tr:last-child td{border-bottom:0}
-.profile-slide__foot{
-  display:flex;justify-content:center;align-items:center;
-  margin:0 clamp(24px,3.6vw,50px);padding:14px 0 20px;
-  border-top:1px solid var(--border);
-  font-size:12px;color:var(--muted);letter-spacing:.04em;text-align:center;
-}
 body.presenting .profile-slide{box-shadow:0 24px 60px rgba(23,59,94,.16)}
-body.presenting .profile-slide .kv th,body.presenting .profile-slide .kv td{font-size:15px;line-height:1.6}
+.profile-slide .kv th,.profile-slide .kv td{font-size:14px;line-height:1.7}
 body.presenting .profile-slide .profile-group__title{font-size:12.5px}
 
 @media (max-width:900px){
@@ -893,71 +749,8 @@ body.presenting .profile-slide .profile-group__title{font-size:12.5px}
 }
 
 /* =========================================================
-   7. PRESENTATION MODE
+   7. (MODE PRESENTASI & SIDEBAR DIHAPUS - 1 HALAMAN)
    ========================================================= */
-.present-hud{
-  position:fixed;right:22px;bottom:22px;z-index:1200;
-  display:none;align-items:center;gap:10px;
-  padding:10px 12px 10px 16px;
-  background:rgba(23,59,94,.88);color:#fff;
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:16px;
-  box-shadow:0 10px 30px rgba(23,59,94,.28);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  transition:opacity 260ms var(--ease), transform 260ms var(--ease);
-}
-.present-hud.is-idle{opacity:.18;transform:translateY(6px)}
-.present-hud:hover,.present-hud:focus-within{opacity:1;transform:none}
-.present-hud__info{min-width:0;max-width:min(42vw,420px)}
-.present-hud__step{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#B9E3F8;line-height:1.2}
-.present-hud__title{font-family:var(--font-head);font-weight:700;font-size:13.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.present-hud__nav{display:flex;gap:6px;align-items:center;margin-left:4px}
-.pbtn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;transition:background var(--dur) var(--ease), transform var(--dur) var(--ease)}
-.pbtn:hover:not(:disabled){background:rgba(255,255,255,.2);transform:translateY(-1px)}
-.pbtn:disabled{opacity:.35;cursor:not-allowed}
-.pbtn svg{width:16px;height:16px}
-.present-hud__exit{border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:10px;height:38px;padding:0 12px;font-size:12px;font-weight:600;white-space:nowrap}
-.present-hud__exit:hover{background:rgba(255,255,255,.12)}
-.present-hint{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:1200;background:rgba(23,59,94,.9);color:#fff;font-size:12.5px;padding:9px 18px;border-radius:999px;box-shadow:var(--shadow-sm);display:none;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-
-/* full-frame presentation layout: book/page mode */
-html.presenting, body.presenting{height:100%;overflow:hidden}
-body.presenting{background:radial-gradient(1200px 700px at 50% -10%, #F8FCFF 0%, #EAF4FB 55%, #D7EAF8 100%)}
-body.presenting .sidebar, body.presenting .topbar{display:none !important}
-body.presenting .main{margin-left:0;height:100vh;overflow:hidden}
-body.presenting .content{max-width:none;width:min(1480px,100%);height:100vh;margin:0 auto;padding:0;position:relative;overflow:hidden;perspective:1800px;perspective-origin:50% 50%}
-body.presenting .section{position:absolute;inset:18px 24px 24px 24px;margin:0;padding:52px clamp(22px,4.8vw,76px) 96px;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#FCFEFF 0%,#F4F9FD 100%);border:1px solid rgba(140,204,242,.28);border-radius:18px;box-shadow:0 18px 50px rgba(23,59,94,.14), 0 2px 0 rgba(255,255,255,.9) inset;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;opacity:0;pointer-events:none;visibility:hidden;transform:translate3d(0,0,0) rotateY(0deg) scale(.985);transition:none;will-change:transform,opacity,filter;display:block;scrollbar-width:thin;scroll-behavior:smooth}
-body.presenting .section::before{content:"";position:absolute;top:0;bottom:0;left:0;width:72px;background:linear-gradient(90deg,rgba(23,59,94,.07),rgba(23,59,94,0));pointer-events:none;border-radius:18px 0 0 18px}
-body.presenting .section::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg, transparent 20%, rgba(255,255,255,.55) 45%, rgba(221,242,255,.25) 52%, transparent 72%);opacity:0;pointer-events:none;transform:translateX(-40%);border-radius:18px}
-body.presenting .section.is-active{opacity:1;pointer-events:auto;visibility:visible;z-index:3;transform:translate3d(0,0,0) rotateY(0deg) scale(1)}
-body.presenting .section.page-out-left{visibility:visible;z-index:2;pointer-events:none;transform-origin:left center;animation:pageOutLeft 820ms cubic-bezier(.22,.84,.24,1) both}
-body.presenting .section.page-out-right{visibility:visible;z-index:2;pointer-events:none;transform-origin:right center;animation:pageOutRight 820ms cubic-bezier(.22,.84,.24,1) both}
-body.presenting .section.page-in-right{visibility:visible;z-index:4;pointer-events:auto;transform-origin:right center;animation:pageInRight 820ms cubic-bezier(.22,.84,.24,1) both}
-body.presenting .section.page-in-left{visibility:visible;z-index:4;pointer-events:auto;transform-origin:left center;animation:pageInLeft 820ms cubic-bezier(.22,.84,.24,1) both}
-body.presenting .section.page-in-right::after,body.presenting .section.page-in-left::after{animation:pageSheen 820ms cubic-bezier(.22,.84,.24,1) both}
-@keyframes pageSheen{0%{opacity:0;transform:translateX(-45%) skewX(-8deg)}20%{opacity:.85}100%{opacity:0;transform:translateX(55%) skewX(-8deg)}}
-@keyframes pageInRight{0%{opacity:.15;transform:translate3d(6%,0,0) rotateY(-28deg) scale(.96);box-shadow:-30px 18px 50px rgba(23,59,94,.18);filter:brightness(.98)}55%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);box-shadow:0 18px 50px rgba(23,59,94,.14);filter:brightness(1)}}
-@keyframes pageOutLeft{0%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);box-shadow:0 18px 50px rgba(23,59,94,.14);filter:brightness(1)}100%{opacity:0;transform:translate3d(-5%,0,0) rotateY(-24deg) scale(.965);box-shadow:35px 16px 55px rgba(23,59,94,.16);filter:brightness(.96)}}
-@keyframes pageInLeft{0%{opacity:.15;transform:translate3d(-6%,0,0) rotateY(28deg) scale(.96);box-shadow:30px 18px 50px rgba(23,59,94,.18);filter:brightness(.98)}55%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);box-shadow:0 18px 50px rgba(23,59,94,.14);filter:brightness(1)}}
-@keyframes pageOutRight{0%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);box-shadow:0 18px 50px rgba(23,59,94,.14);filter:brightness(1)}100%{opacity:0;transform:translate3d(5%,0,0) rotateY(24deg) scale(.965);box-shadow:-35px 16px 55px rgba(23,59,94,.16);filter:brightness(.96)}}
-body.presenting .section:last-of-type{border-bottom:1px solid rgba(140,204,242,.28)}
-body.presenting .section__head{margin-bottom:28px}
-body.presenting .section__num{font-size:52px}
-body.presenting .section__title{font-size:clamp(28px,3.6vw,42px)}
-body.presenting .section__desc{font-size:16px;max-width:860px}
-body.presenting .sub{font-size:clamp(18px,2vw,24px);margin-top:28px}
-body.presenting p,body.presenting li,body.presenting td,body.presenting th{font-size:16.5px;line-height:1.85}
-body.presenting .card,body.presenting .table-wrap,body.presenting .work-step,body.presenting .gallery{box-shadow:0 8px 28px rgba(23,59,94,.07)}
-body.presenting .present-hud{display:none !important}
-body.presenting .present-hint{display:none !important}
-
-/* calm blue cursor trail (presentation only) */
-.cursor-trail{position:fixed;inset:0;width:100%;height:100%;z-index:1155;pointer-events:none;display:none}
-body.presenting .cursor-trail{display:block}
-@media (pointer: coarse), (prefers-reduced-motion: reduce){ body.presenting .cursor-trail{display:none !important} }
-@media (pointer: fine) and (prefers-reduced-motion: no-preference){ body.presenting, body.presenting *{cursor:none !important;} }
-@keyframes fadeaway{0%,72%{opacity:1} 100%{opacity:0;visibility:hidden} }
-
 /* =========================================================
    8. RESPONSIVE
    ========================================================= */
@@ -1199,6 +992,15 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
   .thanks__glow{animation:none}
 }
 
+/* reveal on scroll */
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .45s ease, transform .45s ease}
+.js .reveal.is-in{opacity:1;transform:none}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:1400;background:rgba(15,23,42,.86);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:10px}
+.lightbox.is-on{display:flex}
+.lightbox__img{max-width:min(1100px,96vw);max-height:82vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.35);background:#fff}
+.lightbox__cap{color:#EAF6FF;font-size:13px;text-align:center;max-width:900px}
+.lightbox__close{position:absolute;top:16px;right:20px;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 /* =========================================================
    9. PRINT / EXPORT PDF
    ========================================================= */
@@ -1263,183 +1065,11 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
 </style>
 </head>
 <body>
-<div class="overlay" id="overlay"></div>
-<aside class="sidebar" id="sidebar" aria-label="Daftar isi profil perusahaan">
-  <div class="sidebar__head">
-    <div class="brand">
-      <button class="brand__logo" id="btnProfile" type="button"
-              title="Lihat profil data diri peserta PKL"
-              aria-label="Lihat profil data diri peserta PKL">
-        <span class="brand__avatar">
-          <svg class="fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5.2"/></svg>
-          <img class="brand__mark" src="assets/images/foto-siswa.jpg" alt="Foto I Putu Gede Septyadi Ramaditya Nugraha" onerror="this.remove()">
-        </span>
-        <span class="brand__view" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
-        </span>
-      </button>
-      <div class="brand__text">
-        <div class="brand__title">ADE RAMADITYA</div>
-        <div class="brand__sub">PT INDO APPS SOLUSINDO</div>
-      </div>
-    </div>
-    <button class="sidebar__collapse" id="btnCollapse" type="button" title="Ciutkan sidebar" aria-label="Ciutkan sidebar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-  </div>
-
-  <button class="sidebar__search" id="btnSearch" type="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <span>Cari bagian profil...</span>
-  </button>
-
-  <nav class="sidebar__nav" id="sidebarNav">
-    <div class="nav-label">Profil Perusahaan</div>
-
-    <div class="nav-item" data-group>
-      <a class="nav-link" href="#sejarah" data-target="sejarah">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-        <span class="nav-text">Sejarah Perusahaan</span>
-        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-      <ul class="nav-sub">
-        <li><a href="#sejarah-singkat" data-target="sejarah-singkat">1.1 Sekilas Tentang IndoApps</a></li>
-      </ul>
-    </div>
-
-    <div class="nav-item" data-group>
-      <a class="nav-link" href="#visi-misi" data-target="visi-misi">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
-        <span class="nav-text">Visi &amp; Misi</span>
-        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-      <ul class="nav-sub">
-        <li><a href="#visi" data-target="visi">2.1 Visi Perusahaan</a></li>
-        <li><a href="#misi" data-target="misi">2.2 Misi Perusahaan</a></li>
-      </ul>
-    </div>
-
-    <div class="nav-item" data-group>
-      <a class="nav-link" href="#produk" data-target="produk">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
-        <span class="nav-text">Produk Perusahaan</span>
-        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-      <ul class="nav-sub">
-        <li><a href="#produk-web" data-target="produk-web">3.1 Produk Web Apps</a></li>
-        <li><a href="#produk-mobile" data-target="produk-mobile">3.2 Produk Mobile Apps</a></li>
-        <li><a href="#produk-desktop" data-target="produk-desktop">3.3 Produk Desktop Apps</a></li>
-        <li><a href="#produk-iot" data-target="produk-iot">3.4 Produk IoT &amp; Enterprise</a></li>
-        <li><a href="#produk-marketing" data-target="produk-marketing">3.5 Marketing &amp; Videography</a></li>
-        <li><a href="#produk-support" data-target="produk-support">3.6 SEO, Domain &amp; Hosting</a></li>
-      </ul>
-    </div>
-
-    <div class="nav-label">Sorotan</div>
-
-    <div class="nav-item" data-group>
-      <a class="nav-link" href="#fakta-menarik" data-target="fakta-menarik">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.2 5.5.8-4 3.9.9 5.6L12 16l-4.9 2.5.9-5.6-4-3.9 5.5-.8z"/></svg></span>
-        <span class="nav-text">Fakta Menarik</span>
-        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-      <ul class="nav-sub">
-        <li><a href="#angka-kunci" data-target="angka-kunci">4.1 Angka Kunci</a></li>
-        <li><a href="#keunggulan" data-target="keunggulan">4.2 Mengapa Memilih IndoApps</a></li>
-        <li><a href="#proses-kerja" data-target="proses-kerja">4.3 Proses Kerja Lima Langkah</a></li>
-        <li><a href="#hal-unik" data-target="hal-unik">4.4 Hal Unik yang Menarik</a></li>
-      </ul>
-    </div>
-
-    <div class="nav-item" data-group>
-      <a class="nav-link" href="#tim" data-target="tim">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="3.4"/><path d="M21 21v-2a4 4 0 0 0-3-3.8"/></svg></span>
-        <span class="nav-text">Tim Profesional</span>
-        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-      <ul class="nav-sub">
-        <li><a href="#kenal-tim" data-target="kenal-tim">5.1 Kenal Timnya</a></li>
-        <li><a href="#peran-tim" data-target="peran-tim">5.2 Sebaran Peran</a></li>
-        <li><a href="#galeri-tim" data-target="galeri-tim">5.3 Galeri Tim</a></li>
-        <li><a href="#peran-unik" data-target="peran-unik">5.4 Peran Paling Unik</a></li>
-      </ul>
-    </div>
-
-    <div class="nav-label">Proyek Saya</div>
-
-    <div class="nav-item" data-group>
-      <a class="nav-link" href="#proyek-mandiri" data-target="proyek-mandiri">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg></span>
-        <span class="nav-text">Proyek Mandiri &amp; Solusi</span>
-        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-      <ul class="nav-sub">
-        <li><a href="#proyek-gambaran" data-target="proyek-gambaran">6.1 Gambaran Umum Proyek</a></li>
-        <li><a href="#proyek-masalah" data-target="proyek-masalah">6.2 Masalah &amp; Solusi</a></li>
-        <li><a href="#proyek-proses" data-target="proyek-proses">6.3 Proses Pengerjaan</a></li>
-        <li><a href="#proyek-hasil" data-target="proyek-hasil">6.4 Hasil &amp; Manfaat</a></li>
-      </ul>
-    </div>
-
-    <div class="nav-label">Dokumentasi Instalasi</div>
-
-    <div class="nav-item" data-group>
-      <a class="nav-link" href="#deskripsi-tugas" data-target="deskripsi-tugas">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></span>
-        <span class="nav-text">Deskripsi Tugas</span>
-        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-      <ul class="nav-sub">
-        <li><a href="#tugas-1-xampp" data-target="tugas-1-xampp">7.1 Tugas 1: Instalasi XAMPP</a></li>
-        <li><a href="#langkah-xampp" data-target="langkah-xampp">7.2 Langkah Instalasi XAMPP</a></li>
-        <li><a href="#tugas-2-laravel" data-target="tugas-2-laravel">7.3 Tugas 2: Instalasi Laravel</a></li>
-        <li><a href="#langkah-laravel" data-target="langkah-laravel">7.4 Langkah Instalasi Laravel</a></li>
-      </ul>
-    </div>
-
-    <div class="nav-label">Penutup</div>
-
-    <div class="nav-item">
-      <a class="nav-link" href="#terima-kasih" data-target="terima-kasih">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 1 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6z"/></svg></span>
-        <span class="nav-text">Terima Kasih</span>
-      </a>
-    </div>
-  </nav>
-
-  <div class="sidebar__foot">Tahun Pelajaran [TAHUN PELAJARAN]</div>
-</aside>
 <div class="main" id="main">
-  <header class="topbar no-print">
-    <button class="icon-btn menu-btn" id="btnMenu" type="button" aria-label="Buka menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+  <main class="content" id="content"><main class="content" id="content">
 
-    <div class="breadcrumb">
-      <span class="crumb-hide">Profil Perusahaan</span>
-      <span class="sep crumb-hide">/</span>
-      <strong id="crumbCurrent">Sejarah Perusahaan</strong>
-    </div>
-
-    <div class="topbar__actions">
-      <button class="btn" id="btnSearchTop" type="button" title="Cari bagian">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <span class="btn__label">Cari</span>
-      </button>
-      <button class="btn" id="btnPresent" type="button" title="Mode presentasi (P)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>
-        <span class="btn__label">Presentasi</span>
-      </button>
-      <button class="btn btn--primary" id="btnPrint" type="button" title="Cetak / simpan sebagai PDF">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 17h8v4H8z"/></svg>
-        <span class="btn__label">Cetak / PDF</span>
-      </button>
-    </div>
-  </header>
-  <main class="content" id="content">
-
-    <!-- ================= PROFIL PESERTA (KHUSUS MODE PRESENTASI) ================= -->
-    <section class="section section--present-only" id="profil-peserta" data-title="Profil Peserta">
+    <!-- ================= PROFIL PESERTA ================= -->
+    <section class="section reveal" id="profil-peserta" data-title="Profil Peserta">
       <div class="card profile-slide">
         <div class="profile-slide__hero">
           <div class="profile-slide__photo">
@@ -1461,10 +1091,10 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
               <tr><th>Nama Lengkap</th><td>I Putu Gede Septyadi Ramaditya Nugraha</td></tr>
               <tr><th>NIS</th><td>7501</td></tr>
               <tr><th>NISN</th><td>0097473985</td></tr>
-              <tr><th>Jenis Kelamin</th><td>Laki - Laki</td></tr>
+              <tr><th>Jenis Kelamin</th><td>Laki Laki</td></tr>
               <tr><th>Tempat, Tanggal Lahir</th><td>Denpasar, 9 September 2026</td></tr>
               <tr><th>Alamat</th><td>Jl. Palapa No.9, Denpasar Selatan, Bali</td></tr>
-              <tr><th>Telepon / Email</th><td>+6281916479962 &mdash; ramadityaade97@gmail.com</td></tr>
+              <tr><th>Telepon / Email</th><td>+6281916479962   ramadityaade97@gmail.com</td></tr>
               <tr><th>Kelas</th><td>XII RPL 3</td></tr>
               <tr><th>Kompetensi Keahlian</th><td>Rekayasa Perangkat Lunak</td></tr>
               <tr><th>Nama Sekolah</th><td>SMK TI Bali Global Denpasar</td></tr>
@@ -1477,15 +1107,13 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
               <tr><th>Instansi / Perusahaan</th><td>PT. Indo Apps Solusindo</td></tr>
               <tr><th>Alamat Instansi</th><td>Jl. Ganetri IV</td></tr>
               <tr><th>Bidang Penempatan</th><td>Front End Developer</td></tr>
-              <tr><th>Periode PKL</th><td>24 Juli 2026 &ndash; 15 Desember 2026</td></tr>
+              <tr><th>Periode PKL</th><td>24 Juli 2026   15 Desember 2026</td></tr>
               <tr><th>Tahun Pelajaran</th><td>2026 / 2027</td></tr>
               <tr><th>Pembimbing Industri</th><td>I Wayan Agus Putra Artha Dana</td></tr>
               <tr><th>Guru Pembimbing Sekolah</th><td>I Wayan Sudarsa S.Kom.</td></tr>
             </table>
           </div>
         </div>
-
-        <div class="profile-slide__foot">Halaman profil ini hanya tampil pada mode presentasi.</div>
       </div>
     </section>
 
@@ -1495,12 +1123,11 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <div class="sec-head">
         <span class="badge">Bagian 1</span>
         <h2 data-toc="SEJARAH PERUSAHAAN" data-num="1"><span class="num">1.</span>SEJARAH PERUSAHAAN</h2>
-        <p class="sec-lead">Jejak langkah PT IndoApps Solusindo &mdash; dari tim pengembang web di Denpasar menjadi mitra transformasi digital bagi ratusan bisnis dan institusi di Bali.</p>
       </div>
 
       <h3 class="sub" id="sejarah-singkat" data-toc="1.1 Sekilas Tentang IndoApps" data-num="1.1"><span class="code">1.1</span> Sekilas Tentang IndoApps</h3>
       <p><strong>PT IndoApps Solusindo</strong> adalah perusahaan teknologi informasi yang bergerak di bidang pengembangan aplikasi dan solusi digital, berlokasi di <strong>Jl. Ganetri IV No. 4, Tonja, Denpasar Utara, Bali 80235</strong>. Perusahaan ini berdiri dan dipimpin oleh <strong>Prof.Dr.I Nengah Laba</strong> sebagai Founder yang sekaligus berperan sebagai Lead Consultant bagi para klien.</p>
-      <p>Semboyan yang selalu ditonjolkan IndoApps adalah <strong>&ldquo;Indo Apps Solusindo Bergerak Memberi Solusi&rdquo;</strong>. Berawal dari layanan pembuatan website, kini perusahaan mengembangkan lebih dari 50 kategori layanan digital web, mobile, desktop, IoT, enterprise software, digital marketing, videografi, SEO, hingga domain hosting &mdash; dengan didukung tim berjumlah 22 profesional dari beragam keahlian: konsultan, UI/UX designer, web &amp; apps developer, hingga IT support.</p>
+      <p>Semboyan yang selalu ditonjolkan IndoApps adalah <strong>&ldquo;Indo Apps Solusindo Bergerak Memberi Solusi&rdquo;</strong>. Berawal dari layanan pembuatan website, kini perusahaan mengembangkan lebih dari 50 kategori layanan digital web, mobile, desktop, IoT, enterprise software, digital marketing, videografi, SEO, hingga domain hosting   dengan didukung tim berjumlah 22 profesional dari beragam keahlian: konsultan, UI/UX designer, web &amp; apps developer, hingga IT support.</p>
 
       <figure class="figure figure--logo">
         <div class="fig-box fig-box--logo">
@@ -1528,7 +1155,6 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <div class="sec-head">
         <span class="badge">Bagian 2</span>
         <h2 data-toc="VISI DAN MISI PERUSAHAAN" data-num="2"><span class="num">2.</span>VISI DAN MISI PERUSAHAAN</h2>
-        <p class="sec-lead">Arah, tujuan, dan komitmen yang mendasari setiap solusi digital yang dibangun oleh PT IndoApps Solusindo.</p>
       </div>
 
       <h3 class="sub" id="visi" data-toc="2.1 Visi Perusahaan" data-num="2.1"><span class="code">2.1</span> Visi Perusahaan</h3>
@@ -1565,7 +1191,6 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <div class="sec-head">
         <span class="badge">Bagian 3</span>
         <h2 data-toc="PRODUK PERUSAHAAN" data-num="3"><span class="num">3.</span>PRODUK PERUSAHAAN</h2>
-        <p class="sec-lead">Katalog produk IndoApps: 100+ produk siap pakai yang terbagi dalam 50+ kategori layanan digital &mdash; masing-masing tersedia dalam tiga pilihan paket.</p>
       </div>
 
       <h3 class="sub" id="produk-web" data-toc="3.1 Produk Web Apps" data-num="3.1"><span class="code">3.1</span> Produk Web Apps</h3>
@@ -1585,7 +1210,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         </div>
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-2 9H5z"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></div>
-          <h4>E-Commerce</h4>
+          <h4>E Commerce</h4>
           <p>Toko daring lengkap dengan katalog produk, keranjang belanja, pembayaran online, dan manajemen pesanan.</p>
           <div class="chips"><span class="chip">3 pilihan paket</span></div>
         </div>
@@ -1596,13 +1221,13 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
           <div class="fig-box fig-box--work">
             <img src="assets/images/karya/cafe-fratello.png" alt="Tampilan website Cafe Fratello Kerobokan" loading="lazy" onerror="this.closest('figure').remove()">
           </div>
-          <figcaption>Cafe Fratello Kerobokan &mdash; contoh karya <b>Web Development</b> pada produk Website (company profile restoran).</figcaption>
+          <figcaption>Cafe Fratello Kerobokan   contoh karya <b>Web Development</b> pada produk Website (company profile restoran).</figcaption>
         </figure>
         <figure class="figure figure--work">
           <div class="fig-box fig-box--work">
             <img src="assets/images/karya/indo-tour.png" alt="Tampilan website Indo Tour" loading="lazy" onerror="this.closest('figure').remove()">
           </div>
-          <figcaption>Indo Tour &mdash; contoh karya <b>Web Design</b> pada produk Website (landing page agen perjalanan).</figcaption>
+          <figcaption>Indo Tour   contoh karya <b>Web Design</b> pada produk Website (landing page agen perjalanan).</figcaption>
         </figure>
       </div>
 
@@ -1618,7 +1243,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h11v9"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
           <h4>Delivery App</h4>
-          <p>Sistem pesan-antar dengan pelacakan order, penugasan kurir, dan pemantauan status pengantaran real-time.</p>
+          <p>Sistem pesan antar dengan pelacakan order, penugasan kurir, dan pemantauan status pengantaran real time.</p>
           <div class="chips"><span class="chip">3 pilihan paket</span></div>
         </div>
       </div>
@@ -1627,7 +1252,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="fig-box fig-box--work">
           <img src="assets/images/karya/bumdes-paksebali.png" alt="Tampilan aplikasi mobile BUMDES Desa Paksebali Klungkung" loading="lazy" onerror="this.closest('figure').remove()">
         </div>
-        <figcaption>BUMDES Desa Paksebali Klungkung &mdash; contoh karya <b>Apps Development</b> pada produk Aplikasi Mobile (aplikasi BUMDES desa).</figcaption>
+        <figcaption>BUMDES Desa Paksebali Klungkung   contoh karya <b>Apps Development</b> pada produk Aplikasi Mobile (aplikasi BUMDES desa).</figcaption>
       </figure>
 
       <h3 class="sub" id="produk-desktop" data-toc="3.3 Produk Desktop Apps" data-num="3.3"><span class="code">3.3</span> Produk Desktop Apps</h3>
@@ -1636,7 +1261,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></div>
           <h4>Inventory Management</h4>
-          <p>Pengelolaan stok, barang masuk-keluar, dan laporan persediaan agar rantai persediaan terpantau rapi.</p>
+          <p>Pengelolaan stok, barang masuk keluar, dan laporan persediaan agar rantai persediaan terpantau rapi.</p>
           <div class="chips"><span class="chip">3 pilihan paket</span></div>
         </div>
         <div class="mini-card">
@@ -1651,7 +1276,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="fig-box fig-box--work">
           <img src="assets/images/karya/ecommerce-dev-launching.png" alt="Contoh karya E-Commerce Dev pada produk Desktop Apps" loading="lazy" onerror="this.closest('figure').remove()">
         </div>
-        <figcaption>E-Commerce Dev &mdash; contoh karya <b>Desktop Apps</b> untuk pengembangan aplikasi bisnis dan peluncuran produk digital.</figcaption>
+        <figcaption>E Commerce Dev   contoh karya <b>Desktop Apps</b> untuk pengembangan aplikasi bisnis dan peluncuran produk digital.</figcaption>
       </figure>
 
       <h3 class="sub" id="produk-iot" data-toc="3.4 Produk IoT & Enterprise" data-num="3.4"><span class="code">3.4</span> Produk IoT &amp; Enterprise</h3>
@@ -1660,7 +1285,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
           <h4>Smart Monitoring</h4>
-          <p>Pemantauan perangkat dan lingkungan secara real-time untuk kendali operasional yang lebih cepat.</p>
+          <p>Pemantauan perangkat dan lingkungan secara real time untuk kendali operasional yang lebih cepat.</p>
           <div class="chips"><span class="chip">3 pilihan paket</span></div>
         </div>
         <div class="mini-card">
@@ -1681,7 +1306,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="fig-box fig-box--work">
           <img src="assets/images/karya/network-engineer.png" alt="Materi solusi network engineer: konfigurasi protokol jaringan dan LAN" loading="lazy" onerror="this.closest('figure').remove()">
         </div>
-        <figcaption>Network Engineer &mdash; contoh karya <b>IoT Development</b> pada produk IoT &amp; Enterprise (perancangan &amp; pemeliharaan jaringan).</figcaption>
+        <figcaption>Network Engineer   contoh karya <b>IoT Development</b> pada produk IoT &amp; Enterprise (perancangan &amp; pemeliharaan jaringan).</figcaption>
       </figure>
 
       <h3 class="sub" id="produk-marketing" data-toc="3.5 Produk Digital Marketing & Videography" data-num="3.5"><span class="code">3.5</span> Produk Digital Marketing &amp; Videography</h3>
@@ -1716,7 +1341,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="fig-box fig-box--work">
           <img src="assets/images/karya/photoshoot-bangli.png" alt="Karya videografi Photoshoot Location in Bangli" loading="lazy" onerror="this.closest('figure').remove()">
         </div>
-        <figcaption>Photoshoot Location in Bangli &mdash; contoh karya <b>Videography</b> pada produk Digital Marketing &amp; Videography.</figcaption>
+        <figcaption>Photoshoot Location in Bangli   contoh karya <b>Videography</b> pada produk Digital Marketing &amp; Videography.</figcaption>
       </figure>
 
       <h3 class="sub" id="produk-support" data-toc="3.6 Produk SEO, Domain & Hosting" data-num="3.6"><span class="code">3.6</span> Produk SEO, Domain &amp; Hosting</h3>
@@ -1746,13 +1371,13 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
           <div class="fig-box fig-box--work">
             <img src="assets/images/karya/jaringan-komputer-it-support.png" alt="Contoh layanan jaringan komputer dan IT Support" loading="lazy" onerror="this.closest('figure').remove()">
           </div>
-          <figcaption>Jaringan Komputer &amp; IT Support &mdash; dukungan infrastruktur yang melengkapi layanan <b>SEO, Domain &amp; Hosting</b>.</figcaption>
+          <figcaption>Jaringan Komputer &amp; IT Support   dukungan infrastruktur yang melengkapi layanan <b>SEO, Domain &amp; Hosting</b>.</figcaption>
         </figure>
         <figure class="figure figure--work">
           <div class="fig-box fig-box--work">
             <img src="assets/images/karya/domain-hosting.png" alt="Contoh penawaran paket Domain dan Hosting" loading="lazy" onerror="this.closest('figure').remove()">
           </div>
-          <figcaption>Domain &amp; Hosting &mdash; contoh paket identitas digital dan hosting untuk website bisnis.</figcaption>
+          <figcaption>Domain &amp; Hosting   contoh paket identitas digital dan hosting untuk website bisnis.</figcaption>
         </figure>
       </div>
 
@@ -1766,7 +1391,6 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <div class="sec-head">
         <span class="badge">Bagian 4</span>
         <h2 data-toc="FAKTA MENARIK PERUSAHAAN" data-num="4"><span class="num">4.</span>FAKTA MENARIK PERUSAHAAN</h2>
-        <p class="sec-lead">Sisi menarik IndoApps yang jarang muncul pada profil perusahaan biasa &mdash; angka kunci, keunggulan, cara kerja tim, hingga kisah kolaborasi dengan dunia pendidikan.</p>
       </div>
 
       <h3 class="sub" id="angka-kunci" data-toc="4.1 Angka Kunci IndoApps" data-num="4.1"><span class="code">4.1</span> Angka Kunci IndoApps</h3>
@@ -1776,13 +1400,13 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="stat"><b>100+</b><span>Produk siap pakai</span></div>
         <div class="stat"><b>22</b><span>Tim profesional</span></div>
       </div>
-      <p>Selain angka di atas, IndoApps menyebut telah dipercaya oleh <strong>ratusan klien</strong> &mdash; mulai dari villa, kafe, dan restoran, hingga kampus, sekolah, jurnal ilmiah, BUMDes, bahkan instansi militer.</p>
+      <p>Selain angka di atas, IndoApps menyebut telah dipercaya oleh <strong>ratusan klien</strong>   mulai dari villa, kafe, dan restoran, hingga kampus, sekolah, jurnal ilmiah, BUMDes, bahkan instansi militer.</p>
 
       <h3 class="sub" id="keunggulan" data-toc="4.2 Mengapa Memilih IndoApps?" data-num="4.2"><span class="code">4.2</span> Mengapa Memilih IndoApps?</h3>
       <div class="grid-2">
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
-          <h4>Pengalaman Bertahun-tahun</h4>
+          <h4>Pengalaman Bertahun tahun</h4>
           <p>Telah dipercaya ratusan klien untuk menangani berbagai skala proyek teknologi informasi.</p>
         </div>
         <div class="mini-card">
@@ -1797,7 +1421,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         </div>
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 0-3.5 7.1L21 21z"/><path d="M9 11h6M9 14h4"/></svg></div>
-          <h4>Dukungan After-Sales</h4>
+          <h4>Dukungan After Sales</h4>
           <p>Layanan pemeliharaan dan bantuan teknis prioritas setelah proyek selesai dikerjakan.</p>
         </div>
       </div>
@@ -1809,17 +1433,17 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <li><strong>Desain</strong><br><span style="color:var(--muted);font-size:14px">Pembuatan prototipe antarmuka UI/UX yang modern dan mudah digunakan.</span></li>
         <li><strong>Development</strong><br><span style="color:var(--muted);font-size:14px">Penulisan kode program dengan teknologi terkini sesuai kebutuhan proyek.</span></li>
         <li><strong>Testing</strong><br><span style="color:var(--muted);font-size:14px">Uji coba menyeluruh untuk memastikan kualitas, keamanan, dan kenyamanan pengguna.</span></li>
-        <li><strong>Launch</strong><br><span style="color:var(--muted);font-size:14px">Peluncuran produk digital ke produksi disertai pendampingan pasca-peluncuran.</span></li>
+        <li><strong>Launch</strong><br><span style="color:var(--muted);font-size:14px">Peluncuran produk digital ke produksi disertai pendampingan pasca peluncuran.</span></li>
       </ol>
 
       <h3 class="sub" id="hal-unik" data-toc="4.4 Hal Unik yang Menarik" data-num="4.4"><span class="code">4.4</span> Hal Unik yang Menarik</h3>
       <ul class="points">
         <li><strong>Semboyan yang selalu menemani.</strong> &ldquo;Indo Apps Solusindo Bergerak Memberi Solusi&rdquo; nama perusahaannya sendiri sudah mengandung kata <em>solusi</em>, menegaskan bahwa mereka menjual hasil, bukan sekadar kode program.</li>
-        <li><strong>Founder sekaligus konsultan.</strong> Dr. I Nengah Laba tercatat sebagai Founder sekaligus Lead Consultant &mdash; pimpinan perusahaan langsung terlibat dalam merancang solusi klien.</li>
+        <li><strong>Founder sekaligus konsultan.</strong> Dr. I Nengah Laba tercatat sebagai Founder sekaligus Lead Consultant   pimpinan perusahaan langsung terlibat dalam merancang solusi klien.</li>
         <li><strong>Klien dari sektor yang tidak biasa.</strong> Tidak hanya UMKM dan hospitality, IndoApps juga dipercaya oleh <strong>Oditurat Militer III-13 Denpasar</strong>, kampus, sekolah, jurnal ilmiah, hingga BUMDes bukti kepercayaan lintas sektor.</li>
         <li><strong>Jembatan kampus dan industri.</strong> Menandatangani kerjasama strategis dengan FTI Universitas Undhira Bali pada 2 Juli 2024 yang mencakup magang, rekrutmen lulusan, sampai pengembangan pusat riset bersama (Centre of Excellence).</li>
         <li><strong>Ramah terhadap pelajar.</strong> IndoApps rutin menerima siswa PKL bahkan menggelar pertemuan bersama orang tua/wali siswa PKL pada 11 November 2026, sesuatu yang jarang dilakukan perusahaan teknologi.</li>
-        <li><strong>Konsisten berbagi ilmu.</strong> Blog IndoApps memuat ratusan artikel wawasan teknologi: AI, big data, cybersecurity, low-code, hingga strategi karier digital.</li>
+        <li><strong>Konsisten berbagi ilmu.</strong> Blog IndoApps memuat ratusan artikel wawasan teknologi: AI, big data, cybersecurity, low code, hingga strategi karier digital.</li>
       </ul>
 
     </div>
@@ -1831,11 +1455,10 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <div class="sec-head">
         <span class="badge">Bagian 5</span>
         <h2 data-toc="TIM PROFESIONAL" data-num="5"><span class="num">5.</span>TIM PROFESIONAL</h2>
-        <p class="sec-lead">22 orang di balik layar yang mengubah ide klien menjadi aplikasi nyata &mdash; dari konsultan, desainer, developer, hingga dukungan teknis.</p>
       </div>
 
       <h3 class="sub" id="kenal-tim" data-toc="5.1 Kenal Timnya" data-num="5.1"><span class="code">5.1</span> Kenal Timnya</h3>
-      <p>Berbeda dari perusahaan besar yang menyembunyikan wajah di balik merek, IndoApps menampilkan seluruh timnya secara terbuka pada laman <b>Our Team</b>. Di sana tercatat <strong>22 profil</strong> dengan <strong>8 jenis peran</strong> berbeda &mdash; membuktikan bahwa proyek digital dikerjakan oleh banyak tangan yang saling melengkapi, bukan oleh satu programmer saja.</p>
+      <p>Berbeda dari perusahaan besar yang menyembunyikan wajah di balik merek, IndoApps menampilkan seluruh timnya secara terbuka pada laman <b>Our Team</b>. Di sana tercatat <strong>22 profil</strong> dengan <strong>8 jenis peran</strong> berbeda   membuktikan bahwa proyek digital dikerjakan oleh banyak tangan yang saling melengkapi, bukan oleh satu programmer saja.</p>
       <div class="stats">
         <div class="stat"><b>22</b><span>Anggota tim tercatat</span></div>
         <div class="stat"><b>8</b><span>Jenis peran berbeda</span></div>
@@ -1903,17 +1526,17 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.2 5.5.8-4 3.9.9 5.6L12 16l-4.9 2.5.9-5.6-4-3.9 5.5-.8z"/></svg></div>
           <h4>Lead Consultant</h4>
-          <p>Jabatan yang dipegang langsung oleh Founder &mdash; klien berdiskusi dengan orang nomor satu, bukan perantara.</p>
+          <p>Jabatan yang dipegang langsung oleh Founder   klien berdiskusi dengan orang nomor satu, bukan perantara.</p>
         </div>
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="3.4"/></svg></div>
           <h4>IT Polymath</h4>
-          <p>Istilah langka: satu orang yang paham banyak bidang teknis sekaligus &mdash; bahasa yang jarang dipakai di perusahaan lain.</p>
+          <p>Istilah langka: satu orang yang paham banyak bidang teknis sekaligus   bahasa yang jarang dipakai di perusahaan lain.</p>
         </div>
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></div>
           <h4>UI Expert</h4>
-          <p>Penjaga kualitas tampilan &mdash; memastikan setiap layar yang dibuat tetap rapi dan konsisten.</p>
+          <p>Penjaga kualitas tampilan   memastikan setiap layar yang dibuat tetap rapi dan konsisten.</p>
         </div>
       </div>
     </div>
@@ -1925,19 +1548,18 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <div class="sec-head">
         <span class="badge">Bagian 6</span>
         <h2 data-toc="PROYEK MANDIRI &amp; SOLUSI" data-num="6"><span class="num">6.</span>PROYEK MANDIRI &amp; SOLUSI</h2>
-        <p class="sec-lead">Karya yang saya bangun secara mandiri di luar penugasan perusahaan &mdash; mulai dari masalah yang ditemukan, solusi yang dirancang, proses pengerjaan, hingga manfaat yang dihasilkan.</p>
       </div>
 
       <h3 class="sub" id="proyek-gambaran" data-toc="6.1 Gambaran Umum Proyek" data-num="6.1"><span class="code">6.1</span> Gambaran Umum Proyek</h3>
-      <p><strong>Denpasar Institute</strong> adalah situs profil lembaga pusat kajian publik yang saya bangun secara mandiri dengan <strong>Laravel</strong>. Situs ini menyelesaikan masalah <strong>informasi program pelatihan yang tersebar dan sulit dihubungi calon peserta</strong> &mdash; kini delapan program, ketentuan teknis, hingga formulir kerjasama terdapat dalam satu situs yang rapi dan mudah ditemukan.</p>
+      <p><strong>Denpasar Institute</strong> adalah situs profil lembaga pusat kajian publik yang saya bangun secara mandiri dengan <strong>Laravel</strong>. Situs ini menyelesaikan masalah <strong>informasi program pelatihan yang tersebar dan sulit dihubungi calon peserta</strong>   kini delapan program, ketentuan teknis, hingga formulir kerjasama terdapat dalam satu situs yang rapi dan mudah ditemukan.</p>
       <table class="kv">
-        <tr><th>Nama Proyek</th><td>Denpasar Institute &mdash; Pusat Kajian Publik</td></tr>
+        <tr><th>Nama Proyek</th><td>Denpasar Institute   Pusat Kajian Publik</td></tr>
         <tr><th>Jenis Proyek</th><td>Web Apps</td></tr>
         <tr><th>Peran Saya</th><td>Front End Developer</td></tr>
         <tr><th>Teknologi</th><td>Laravel (PHP), SQLite, Blade</td></tr>
-        <tr><th>Periode</th><td>Juli 2026 &ndash; Desember 2026</td></tr>
-        <tr><th>Status</th><td>Selesai &mdash; online di GitHub Pages</td></tr>
-        <tr><th>Link Website</th><td><a href="https://ramadityaade97-maker.github.io/pengembangan-sdm/?v=3" target="_blank" rel="noopener" title="Buka website Laravelstudy (Denpasar Institute)">ramadityaade97-maker.github.io/pengembangan-sdm &#8599;</a></td></tr>
+        <tr><th>Periode</th><td>Juli 2026   Desember 2026</td></tr>
+        <tr><th>Status</th><td>Selesai   online di GitHub Pages</td></tr>
+        <tr><th>Link Website</th><td><a href="https://ramadityaade97-maker.github.io/pengembangan-sdm/?v=3" target="_blank" rel="noopener" title="Buka website Laravelstudy (Denpasar Institute)">ramadityaade97-maker.github.io/pengembangan sdm &#8599;</a></td></tr>
       </table>
 
       <p style="margin-top:18px">
@@ -1952,25 +1574,25 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
           <div class="fig-box fig-box--work">
             <img src="assets/images/karya/laravelstudy-beranda.png" alt="Tampilan halaman berada Denpasar Institute" loading="lazy" onerror="this.closest('figure').remove()">
           </div>
-          <figcaption>Halaman beranda <b>Denpasar Institute</b> &mdash; ringkasan delapan program unggulan dan navigasi utama situs.</figcaption>
+          <figcaption>Halaman beranda <b>Denpasar Institute</b>   ringkasan delapan program unggulan dan navigasi utama situs.</figcaption>
         </figure>
         <figure class="figure figure--work">
           <div class="fig-box fig-box--work">
             <img src="assets/images/karya/laravelstudy-tentang.png" alt="Tampilan section Tentang Kami Denpasar Institute" loading="lazy" onerror="this.closest('figure').remove()">
           </div>
-          <figcaption>Section <b>Tentang Kami</b> &mdash; profil singkat lembaga beserta visi, misi, dan bidang yang dikerjakan.</figcaption>
+          <figcaption>Section <b>Tentang Kami</b>   profil singkat lembaga beserta visi, misi, dan bidang yang dikerjakan.</figcaption>
         </figure>
         <figure class="figure figure--work">
           <div class="fig-box fig-box--work">
             <img src="assets/images/karya/laravelstudy-program.png" alt="Tampilan halaman program SOP Denpasar Institute" loading="lazy" onerror="this.closest('figure').remove()">
           </div>
-          <figcaption>Halaman <b>Program &mdash; SOP</b> &mdash; detail satu program lengkap dengan acuan peraturan dan isi dokumen.</figcaption>
+          <figcaption>Halaman <b>Program   SOP</b>   detail satu program lengkap dengan acuan peraturan dan isi dokumen.</figcaption>
         </figure>
         <figure class="figure figure--work">
           <div class="fig-box fig-box--work">
             <img src="assets/images/karya/laravelstudy-kolaborasi.png" alt="Tampilan formulir pengajuan kolaborasi Denpasar Institute" loading="lazy" onerror="this.closest('figure').remove()">
           </div>
-          <figcaption>Formulir <b>Ajukan Kolaborasi</b> &mdash; formulir kontak tervalidasi yang terhubung ke inbox pengajuan.</figcaption>
+          <figcaption>Formulir <b>Ajukan Kolaborasi</b>   formulir kontak tervalidasi yang terhubung ke inbox pengajuan.</figcaption>
         </figure>
       </div>
 
@@ -1978,7 +1600,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="fig-box fig-box--work">
           <img src="assets/images/karya/laravelstudy-berita.png" alt="Tampilan section Berita Terkini Denpasar Institute" loading="lazy" onerror="this.closest('figure').remove()">
         </div>
-        <figcaption>Section <b>Berita Terkini</b> &mdash; daftar artikel perkembangan SDM dunia yang dapat disaring per kategori.</figcaption>
+        <figcaption>Section <b>Berita Terkini</b>   daftar artikel perkembangan SDM dunia yang dapat disaring per kategori.</figcaption>
       </figure>
 
       <h3 class="sub" id="proyek-masalah" data-toc="6.2 Masalah &amp; Solusi" data-num="6.2"><span class="code">6.2</span> Masalah &amp; Solusi</h3>
@@ -2012,7 +1634,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
           <h4>Sesudah Ada Proyek</h4>
-          <p>Program dapat dibaca mandiri kapan saja, dan pengajuan masuk beserta ringkasannya &mdash; tim cukup membalas, bukan menanyakan ulang dari awal.</p>
+          <p>Program dapat dibaca mandiri kapan saja, dan pengajuan masuk beserta ringkasannya   tim cukup membalas, bukan menanyakan ulang dari awal.</p>
         </div>
       </div>
 
@@ -2035,7 +1657,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       </div>
       <ul class="points">
         <li><strong>Manfaat utama.</strong> Calon peserta dapat memahami seluruh program lembaga tanpa perlu bertanya satu per satu, sehingga pertanyaan awal berkurang dan diskusi lebih fokus pada kebutuhan nyata.</li>
-        <li><strong>Nilai tambah.</strong> Setiap pengajuan sudah terlampir ringkasan kebutuhan dan tersimpan rapi pada inbox yang hanya bisa dibuka oleh pengguna terautentikasi &mdash; data peserta tetap terjaga.</li>
+        <li><strong>Nilai tambah.</strong> Setiap pengajuan sudah terlampir ringkasan kebutuhan dan tersimpan rapi pada inbox yang hanya bisa dibuka oleh pengguna terautentikasi   data peserta tetap terjaga.</li>
         <li><strong>Pelajaran yang saya peroleh.</strong> Praktik langsung membangun rute, kontroler, dan tampilan Blade; menangani validasi serta pembatasan pengiriman; dan mengelola basis data SQLite beserta migrasinya.</li>
       </ul>
 
@@ -2048,11 +1670,9 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <div class="sec-head">
         <span class="badge">Bagian 7</span>
         <h2 data-toc="DESKRIPSI TUGAS" data-num="7"><span class="num">7.</span>DESKRIPSI TUGAS</h2>
-        <p class="sec-lead">Dokumentasi pelaksanaan dua kegiatan praktik instalasi perangkat lunak pendukung pengembangan aplikasi web, yaitu instalasi XAMPP dan instalasi framework Laravel.</p>
       </div>
 
-
-      <h3 class="sub" id="tugas-1-xampp" data-toc="7.1 Tugas 1: Instalasi XAMPP" data-num="7.1"><span class="code">7.1</span> Tugas 1 &mdash; Instalasi XAMPP</h3>
+      <h3 class="sub" id="tugas-1-xampp" data-toc="7.1 Tugas 1: Instalasi XAMPP" data-num="7.1"><span class="code">7.1</span> Tugas 1   Instalasi XAMPP</h3>
       <div class="task-card">
         <span class="task-card__eyebrow">Tugas 1</span>
         <h4>Instalasi XAMPP sebagai Lingkungan Pengembangan Web Lokal</h4>
@@ -2066,7 +1686,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         </table>
       </div>
 
-      <h3 class="sub" id="langkah-xampp" data-toc="7.2 Langkah-Langkah Kerja Instalasi XAMPP" data-num="7.2"><span class="code">7.2</span> Langkah-Langkah Kerja Instalasi XAMPP</h3>
+      <h3 class="sub" id="langkah-xampp" data-toc="7.2 Langkah-Langkah Kerja Instalasi XAMPP" data-num="7.2"><span class="code">7.2</span> Langkah Langkah Kerja Instalasi XAMPP</h3>
       <p>Proses instalasi XAMPP dilaksanakan melalui delapan langkah kerja berikut.</p>
       <ol class="steps steps--doc">
         <li><div class="work-step">
@@ -2135,12 +1755,12 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         </div></li>
       </ol>
 
-      <h3 class="sub" id="tugas-2-laravel" data-toc="7.3 Tugas 2: Instalasi Framework Laravel" data-num="7.3"><span class="code">7.3</span> Tugas 2 &mdash; Instalasi Framework Laravel</h3>
+      <h3 class="sub" id="tugas-2-laravel" data-toc="7.3 Tugas 2: Instalasi Framework Laravel" data-num="7.3"><span class="code">7.3</span> Tugas 2   Instalasi Framework Laravel</h3>
       <div class="task-card">
         <span class="task-card__eyebrow">Tugas 2</span>
         <h4>Instalasi Framework Laravel untuk Pengembangan Aplikasi Web</h4>
-        <p><strong>Pengertian.</strong> Laravel adalah framework aplikasi web berbasis PHP yang menyediakan struktur kerja dan komponen siap pakai bagi pengembang. Framework ini menganut pola <em>Model-View-Controller</em> sehingga bagian logika, tampilan, dan data dapat dikelola secara terpisah dan teratur.</p>
-        <p><strong>Fungsi.</strong> Laravel membantu proses pembangunan aplikasi web melalui fitur routing, controller, mesin template Blade, ORM Eloquent, migrasi basis data, validasi, dan pengelolaan autentikasi. Dengan fitur-fitur tersebut, pengembangan menjadi lebih cepat, konsisten, dan mudah dipelihara.</p>
+        <p><strong>Pengertian.</strong> Laravel adalah framework aplikasi web berbasis PHP yang menyediakan struktur kerja dan komponen siap pakai bagi pengembang. Framework ini menganut pola <em>Model View Controller</em> sehingga bagian logika, tampilan, dan data dapat dikelola secara terpisah dan teratur.</p>
+        <p><strong>Fungsi.</strong> Laravel membantu proses pembangunan aplikasi web melalui fitur routing, controller, mesin template Blade, ORM Eloquent, migrasi basis data, validasi, dan pengelolaan autentikasi. Dengan fitur fitur tersebut, pengembangan menjadi lebih cepat, konsisten, dan mudah dipelihara.</p>
         <p><strong>Tujuan.</strong> Instalasi Laravel dilakukan untuk menyiapkan kerangka kerja aplikasi di komputer lokal, sehingga proses pembuatan halaman, pengelolaan data, dan pengujian aplikasi dapat dilakukan sebelum aplikasi dipublikasikan.</p>
         <p><strong>Hubungan dengan PHP, Composer, dan XAMPP.</strong> Laravel ditulis menggunakan PHP sehingga memerlukan interpreter PHP yang tersedia melalui XAMPP. Composer berperan sebagai pengelola dependensi yang mengunduh Laravel beserta pustaka pendukungnya; Composer sendiri dijalankan memakai PHP dari XAMPP. Setelah project terbentuk, aplikasi Laravel dijalankan dengan perintah <code>php artisan serve</code> melalui PHP yang sama. Dengan demikian, urutan ketergantungannya adalah XAMPP menyediakan PHP, PHP menjalankan Composer, Composer memasang Laravel, dan Laravel dijalankan kembali oleh PHP.</p>
         <table class="kv">
@@ -2152,7 +1772,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         </table>
       </div>
 
-      <h3 class="sub" id="langkah-laravel" data-toc="7.4 Langkah-Langkah Kerja Instalasi Framework Laravel" data-num="7.4"><span class="code">7.4</span> Langkah-Langkah Kerja Instalasi Framework Laravel</h3>
+      <h3 class="sub" id="langkah-laravel" data-toc="7.4 Langkah-Langkah Kerja Instalasi Framework Laravel" data-num="7.4"><span class="code">7.4</span> Langkah Langkah Kerja Instalasi Framework Laravel</h3>
       <p>Proses instalasi framework Laravel dilaksanakan melalui dua belas langkah kerja berikut.</p>
       <ol class="steps steps--doc">
         <li><div class="work-step">
@@ -2181,7 +1801,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         </div></li>
         <li><div class="work-step">
           <strong class="work-step__title">Menjalankan Installer dan Memilih Lokasi PHP</strong>
-          <p class="work-step__text">Berkas <code>Composer-Setup.exe</code> dijalankan, kemudian ikuti wizard instalasi. Pada tahap pemilihan <em>command-line PHP</em>, arahkan ke lokasi PHP milik XAMPP, misalnya <code>C:\xampp\php\php.exe</code>, lalu lanjutkan proses instalasi. Pemilihan PHP yang tepat memastikan Composer menggunakan PHP yang sama dengan lingkungan XAMPP.</p>
+          <p class="work-step__text">Berkas <code>Composer-Setup.exe</code> dijalankan, kemudian ikuti wizard instalasi. Pada tahap pemilihan <em>command line PHP</em>, arahkan ke lokasi PHP milik XAMPP, misalnya <code>C:\xampp\php\php.exe</code>, lalu lanjutkan proses instalasi. Pemilihan PHP yang tepat memastikan Composer menggunakan PHP yang sama dengan lingkungan XAMPP.</p>
           <figure class="figure figure--doc" data-fig-num="3.12">
             <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/composer-awal-install.png" alt="Foto asli tampilan awal proses instalasi Composer" loading="lazy"></div>
             <figcaption>Tampilan Awal Instalasi Composer. (Foto asli proses instalasi)</figcaption>
@@ -2301,7 +1921,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
           <div class="thanks__who">
             <span class="thanks__label">Tempat Praktik Kerja Lapangan</span>
             <strong>PT IndoApps Solusindo</strong>
-            <span>24 Juli &ndash; 15 Desember 2026 &bull; Denpasar, Bali</span>
+            <span>24 Juli   15 Desember 2026 &bull; Denpasar, Bali</span>
           </div>
         </div>
         <div class="thanks__chips">
@@ -2313,10 +1933,6 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5"/><path d="M5 12l7-7 7 7"/></svg>
             Kembali ke Halaman Awal
           </a>
-          <button class="thanks__btn" id="btnThanksPrint" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 17h8v4H8z"/></svg>
-            Cetak / Simpan PDF
-          </button>
         </div>
         <p class="thanks__sign">Dipersembahkan dengan bangga &bull; 2026</p>
       </div>
@@ -2325,172 +1941,22 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
 
   </main>
 </div><!-- /.main -->
-<!-- ================= SEARCH MODAL ================= -->
-<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Pencarian bagian">
-  <div class="search-box">
-    <div class="search-box__head">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input type="text" id="searchInput" placeholder="Cari judul bagian atau subbagian..." autocomplete="off">
-      <span class="kbd">ESC</span>
-    </div>
-    <ul class="search-results" id="searchResults"></ul>
-  </div>
-</div>
-
-<!-- ================= MODAL PROFIL PESERTA ================= -->
-<div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName">
-  <div class="profile-card">
-    <div class="profile-card__head">
-      <div class="profile-pic">
-        <svg class="fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c0-4 3.2-6.6 7.2-6.6s7.2 2.6 7.2 6.6"/></svg>
-        <img src="assets/images/foto-siswa.jpg" alt="Foto I Putu Gede Septyadi Ramaditya Nugraha" onerror="this.remove()">
-      </div>
-      <div class="profile-card__id">
-        <h3 id="profileName">I Putu Gede Septyadi Ramaditya Nugraha</h3>
-        <p>Rekayasa Perangkat Lunak &bull; SMK TI Bali Global Denpasar</p>
-        <span class="profile-tag">Peserta Praktik Kerja Lapangan</span>
-      </div>
-      <button class="profile-close" id="btnCloseProfile" type="button" aria-label="Tutup profil" title="Tutup (Esc)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-
-    <div class="profile-card__body">
-      <div class="profile-group">
-        <div class="profile-group__title">Data Diri Peserta</div>
-        <table class="kv">
-          <tr><th>Nama Lengkap</th><td>I Putu Gede Septyadi Ramaditya Nugraha</td></tr>
-          <tr><th>NIS</th><td>7501</td></tr>
-          <tr><th>NISN</th><td>0097473985</td></tr>
-          <tr><th>Jenis Kelamin</th><td>Laki - Laki</td></tr>
-          <tr><th>Tempat, Tanggal Lahir</th><td>Denpasar, 9 September 2026 </td></tr>
-          <tr><th>Alamat</th><td>Jl. Palapa No.9, Denpasar Selatan, Bali</td></tr>
-          <tr><th>Telepon / Email</th><td>+6281916479962 &mdash; ramadityaade97@gmail.com</td></tr>
-          <tr><th>Kelas</th><td>XII RPL 3</td></tr>
-          <tr><th>Kompetensi Keahlian</th><td>Rekayasa Perangkat Lunak</td></tr>
-          <tr><th>Nama Sekolah</th><td>SMK TI Bali Global Denpasar</td></tr>
-        </table>
-      </div>
-
-      <div class="profile-group">
-        <div class="profile-group__title">Penempatan Praktik Kerja Lapangan</div>
-        <table class="kv">
-          <tr><th>Instansi / Perusahaan</th><td>PT. Indo Apps Solusindo</td></tr>
-          <tr><th>Alamat Instansi</th><td>Jl. Ganetri IV</td></tr>
-          <tr><th>Bidang Penempatan</th><td>Front End Developer</td></tr>
-          <tr><th>Periode PKL</th><td>24 Juli 2026 &ndash; 15 Desember 2026</td></tr>
-          <tr><th>Tahun Pelajaran</th><td>2026 / 2027</td></tr>
-          <tr><th>Pembimbing Industri</th><td>I Wayan Agus Putra Artha Dana</td></tr>
-          <tr><th>Guru Pembimbing Sekolah</th><td>I Wayan Sudarsa S.Kom.</td></tr>
-        </table>
-      </div>
-
-      <div class="quote">
-        <strong>Petunjuk Pengisian</strong>
-        Foto profil sudah dipasang dari berkas <code>public/assets/images/foto-siswa.jpg</code>. Untuk mengganti dengan foto lain, timpa berkas tersebut; versi potret penuh tersimpan di <code>public/assets/images/foto-siswa-portrait.jpg</code> bila diperlukan untuk keperluan cetak. Lengkapi pula kolom pada tabel di atas yang masih berupa placeholder.
-      </div>
-    </div>
-
-    <div class="profile-card__foot">
-      <span class="profile-note">Profil ini ditampilkan untuk keperluan identifikasi dokumen laporan PKL.</span>
-      <button class="btn btn--primary" id="btnCloseProfileBottom" type="button">Tutup Profil</button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= PRESENTATION MODE UI ================= -->
-<canvas class="cursor-trail no-print" id="cursorTrail" aria-hidden="true"></canvas>
-<div class="present-hint" id="presentHint">Gunakan scroll untuk membaca halaman &bull; Tekan panah kiri/kanan untuk pindah halaman &bull; Esc untuk keluar</div>
-<div class="present-hud no-print" id="presentHud" aria-label="Kontrol presentasi">
-  <div class="present-hud__info">
-    <div class="present-hud__step" id="presentStep">Bagian 1 / 1</div>
-    <div class="present-hud__title" id="presentTitle">Sejarah Perusahaan</div>
-  </div>
-  <div class="present-hud__nav">
-    <button class="pbtn" id="btnPrev" type="button" aria-label="Bagian sebelumnya" title="Sebelumnya (←)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <button class="pbtn" id="btnNext" type="button" aria-label="Bagian berikutnya" title="Berikutnya (→)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-    <button class="present-hud__exit" id="btnExitPresent" type="button" title="Keluar (Esc)">Keluar</button>
-  </div>
-</div>
 <script>
 (function () {
   'use strict';
-
   document.documentElement.classList.add('js');
-
   var $  = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  var sidebar   = $('#sidebar');
-  var overlay   = $('#overlay');
-  var main      = $('#main');
-  var crumb     = $('#crumbCurrent');
-
-  var sections  = $$('.section');
-  var navLinks  = $$('.nav-link[data-target], .nav-sub a[data-target]');
-
-  /* =======================================================
-     1. DAFTAR ISI OTOMATIS
-     ======================================================= */
-  /* Daftar isi manual tidak diperlukan lagi: halaman kini hanya memuat
-     4 bagian profil perusahaan (sejarah, visi & misi, produk, fakta menarik). */
-  var manualToc = [];
-
-  function buildToc() {
-    var toc = $('#tocMain');
-    if (!toc) return;
-
-    manualToc.forEach(function (m) {
-      if (!document.getElementById(m.id)) return;
-      toc.appendChild(makeTocItem(m.id, m.num, m.text, 1));
+  var revealObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); revealObs.unobserve(e.target); }
     });
+  }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(function (el) { revealObs.observe(el); });
 
-    sections.forEach(function (sec) {
-      $$('h2[data-toc], h3[data-toc]', sec).forEach(function (h) {
-        if (!h.id) h.id = 'h-' + Math.random().toString(36).slice(2, 8);
-        var level = h.tagName === 'H2' ? 1 : 2;
-        toc.appendChild(makeTocItem(h.id, h.dataset.num || '', h.dataset.toc, level));
-      });
-    });
-  }
-
-  function makeTocItem(id, num, text, level) {
-    var li = document.createElement('li');
-    li.className = level === 1 ? 'lvl-1' : 'lvl-2';
-
-    var a = document.createElement('a');
-    a.href = '#' + id;
-
-    var n = document.createElement('span');
-    n.className = 'toc-num';
-    n.textContent = num || (level === 1 ? '' : '');
-
-    var t = document.createElement('span');
-    t.className = 'toc-txt';
-    t.textContent = text;
-
-    var d = document.createElement('span');
-    d.className = 'toc-dots';
-
-    var p = document.createElement('span');
-    p.className = 'toc-page';
-    p.textContent = '\u2192';
-
-    a.appendChild(n); a.appendChild(t); a.appendChild(d); a.appendChild(p);
-    li.appendChild(a);
-    return li;
-  }
-
-  /* =======================================================
-     2. NOMOR GAMBAR, TABEL & DAFTAR LAMPIRAN
-     ======================================================= */
-  function buildFiguresAndTables() {
+  (function numberFigures() {
     var counters = {};
-
     $$('figure.figure').forEach(function (fig) {
       var cap = fig.querySelector('figcaption');
       if (!cap) return;
@@ -2499,792 +1965,48 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       var key = ch || '_';
       var manual = fig.getAttribute('data-fig-num');
       var n;
-      if (manual) {
-        /* Nomor gambar laporan dapat ditentukan eksplisit, misalnya 3.1. */
-        n = manual;
-      } else {
-        counters[key] = (counters[key] || 0) + 1;
-        n = (ch ? ch + '.' : '') + counters[key];
-      }
-
-      /* Awalan berbeda mencegah id ganda dengan nomor gambar Bab 3 lainnya. */
+      if (manual) { n = manual; }
+      else { counters[key] = (counters[key] || 0) + 1; n = (ch ? ch + '.' : '') + counters[key]; }
       fig.id = (manual ? 'gambar-deskripsi-' : 'gambar-') + n.replace('.', '-');
-      cap.insertAdjacentHTML('afterbegin', '<b>Gambar ' + n + ' &mdash; </b>');
+      if (!cap.querySelector('b')) cap.insertAdjacentHTML('afterbegin', '<b>Gambar ' + n + ' </b>');
     });
-
     var tCounters = {};
     $$('table.data').forEach(function (tbl) {
       var cap = tbl.querySelector('caption');
-      if (!cap) return;
+      if (!cap || /^Tabel\s/.test(cap.textContent.trim())) return;
       var sec = tbl.closest('.section');
       var ch = (sec && sec.dataset.chapter) ? sec.dataset.chapter : '';
       var key = ch || '_';
       tCounters[key] = (tCounters[key] || 0) + 1;
       var n = (ch ? ch + '.' : '') + tCounters[key];
-
       var wrap = tbl.closest('.table-wrap') || tbl;
       wrap.id = 'tabel-' + n.replace('.', '-');
-      cap.textContent = 'Tabel ' + n + ' \u2014 ' + cap.textContent;
+      cap.textContent = 'Tabel ' + n + ' ' + cap.textContent;
     });
-  }
-
-  function buildMiniList(target, items, prefix) {
-    var box = $(target);
-    if (!box) return;
-    box.innerHTML = '';
-    if (!items.length) {
-      var em = document.createElement('li');
-      em.innerHTML = '<span style="color:var(--muted)">Belum ada data.</span>';
-      box.appendChild(em);
-      return;
-    }
-    items.forEach(function (it, i) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = '#' + it.id;
-      a.innerHTML = '<span class="n">' + prefix + (i + 1) + '.</span><span>' + it.text + '</span>';
-      li.appendChild(a);
-      box.appendChild(li);
-    });
-  }
-
-  function buildListIndexes() {
-    var figs = $$('figure.figure').map(function (f) {
-      var c = f.querySelector('figcaption');
-      return { id: f.id, text: c ? c.textContent.trim() : '' };
-    }).filter(function (x) { return x.id && x.text; });
-
-    var tbls = $$('table.data').map(function (t) {
-      var c = t.querySelector('caption');
-      var w = t.closest('.table-wrap') || t;
-      return { id: w.id, text: c ? c.textContent.trim() : '' };
-    }).filter(function (x) { return x.id && x.text; });
-
-    var atts = $$('#lampiran h3.sub').map(function (h) {
-      return { id: h.id, text: h.textContent.replace(/\s+/g, ' ').trim() };
-    });
-
-    buildMiniList('#tocFigures', figs, 'Gambar ');
-    buildMiniList('#tocTables', tbls, 'Tabel ');
-    buildMiniList('#tocAttachments', atts, 'Lampiran ');
-  }
-
-  /* =======================================================
-     3. NAVIGASI: AKTIF, SUBMENU, SMOOTH SCROLL
-     ======================================================= */
-  function setActive(id) {
-    navLinks.forEach(function (a) {
-      var on = a.dataset.target === id;
-      a.classList.toggle('is-active', on);
-      if (on) {
-        var group = a.closest('[data-group]');
-        if (group && a.closest('.nav-sub')) {
-          group.classList.add('is-open');
-        }
-      }
-    });
-
-    var el = document.getElementById(id);
-    var sec = el && (el.classList.contains('section') ? el : (el.closest ? el.closest('.section') : null));
-    if (sec && crumb) crumb.textContent = sec.dataset.title || 'Laporan PKL';
-  }
-
-  function currentSectionId() {
-    var y = window.scrollY + 140;
-    var active = null;
-    sections.forEach(function (s) {
-      /* Bagian khusus mode presentasi disembunyikan di mode baca biasa. */
-      if (s.offsetParent === null) return;
-      if (!active) active = s;
-      if (s.offsetTop <= y) active = s;
-    });
-    if (!active) active = sections[0];
-    return active ? active.id : sections[0].id;
-  }
-
-  function currentSubId() {
-    var y = window.scrollY + 150;
-    var active = null;
-    $$('h3.sub[id]').forEach(function (h) {
-      if (h.closest('.section') && h.offsetTop <= y) active = h;
-    });
-    var secId = currentSectionId();
-    if (active && active.closest('.section') && active.closest('.section').id === secId) return active.id;
-    return secId;
-  }
-
-  var lastActive = '';
-  function refreshActive() {
-    var id = currentSubId();
-    if (id !== lastActive) {
-      lastActive = id;
-      setActive(id);
-    }
-  }
-
-  function goTo(id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    closeDrawer();
-    if (document.body.classList.contains('presenting')) {
-      var i = sections.findIndex(function (s) { return s.id === id; });
-      if (i >= 0) { presentGoTo(i); return; }
-    }
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    history.replaceState(null, '', '#' + id);
-    lastActive = id;
-    setActive(id);
-  }
-
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    var id = a.getAttribute('href').slice(1);
-    if (!id) return;
-    var el = document.getElementById(id);
-    if (!el) return;
-    e.preventDefault();
-    goTo(id);
-  });
-
-  /* accordion submenu */
-  $$('.nav-item[data-group] > .nav-link').forEach(function (link) {
-    link.addEventListener('click', function () {
-      var item = link.parentElement;
-      item.classList.toggle('is-open');
-    });
-  });
-
-  /* =======================================================
-     4. SIDEBAR (COLLAPSE + DRAWER)
-     ======================================================= */
-  function openDrawer() {
-    sidebar.classList.add('is-open');
-    overlay.classList.add('is-on');
-  }
-  function closeDrawer() {
-    sidebar.classList.remove('is-open');
-    overlay.classList.remove('is-on');
-  }
-  function isMobile() { return window.innerWidth <= 900; }
-
-  $('#btnCollapse').addEventListener('click', function () {
-    if (isMobile()) { closeDrawer(); return; }
-    document.body.classList.toggle('sb-collapsed');
-  });
-  $('#btnMenu').addEventListener('click', openDrawer);
-  overlay.addEventListener('click', closeDrawer);
-  window.addEventListener('resize', function () {
-    if (!isMobile()) closeDrawer();
-  });
-
-  /* =======================================================
-     5. SCROLLSPY + REVEAL
-     ======================================================= */
-
-  var ticking = false;
-  window.addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function () {
-      if (document.body.classList.contains('presenting')) { ticking = false; return; }
-      refreshActive();
-      ticking = false;
-    });
-  }, { passive: true });
-
-  function setupReveal() {
-    if (!('IntersectionObserver' in window)) {
-      $$('.section.reveal').forEach(function (s) { s.classList.add('is-in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-in');
-          io.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-
-    $$('.section.reveal').forEach(function (s) { io.observe(s); });
-  }
-
-  /* =======================================================
-     6. PENCARIAN
-     ======================================================= */
-  var searchModal = $('#searchModal');
-  var searchInput = $('#searchInput');
-  var searchResults = $('#searchResults');
-  var searchIndex = [];
-  var cursor = 0;
-
-  function buildSearchIndex() {
-    manualToc.forEach(function (m) {
-      if (document.getElementById(m.id)) {
-        searchIndex.push({ id: m.id, text: m.text, cap: 'Halaman Awal' });
-      }
-    });
-    sections.forEach(function (sec) {
-      $$('h2[data-toc], h3[data-toc]', sec).forEach(function (h) {
-        searchIndex.push({
-          id: h.id,
-          text: h.dataset.toc,
-          cap: h.tagName === 'H2' ? 'Bagian' : 'Subbagian'
-        });
-      });
-    });
-  }
-
-  function renderResults(q) {
-    searchResults.innerHTML = '';
-    cursor = 0;
-    var list = searchIndex;
-
-    if (q) {
-      var needle = q.toLowerCase();
-      list = searchIndex.filter(function (it) {
-        return it.text.toLowerCase().indexOf(needle) > -1 ||
-               it.cap.toLowerCase().indexOf(needle) > -1;
-      });
-    }
-
-    if (!list.length) {
-      searchResults.innerHTML = '<li><div class="search-empty">Tidak ada bagian yang cocok dengan pencarian.</div></li>';
-      return;
-    }
-
-    list.slice(0, 30).forEach(function (it, i) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = '#' + it.id;
-      a.innerHTML = '<span class="r-cap">' + it.cap + '</span>' + escapeHtml(it.text);
-      if (i === 0) a.classList.add('is-cursor');
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        closeSearch();
-        goTo(it.id);
-      });
-      li.appendChild(a);
-      searchResults.appendChild(li);
-    });
-  }
-
-  function escapeHtml(s) {
-    return s.replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-    });
-  }
-
-  function openSearch() {
-    searchModal.classList.add('is-on');
-    searchInput.value = '';
-    renderResults('');
-    setTimeout(function () { searchInput.focus(); }, 30);
-  }
-  function closeSearch() { searchModal.classList.remove('is-on'); }
-  function moveCursor(step) {
-    var items = $$('a', searchResults);
-    if (!items.length) return;
-    items.forEach(function (a) { a.classList.remove('is-cursor'); });
-    cursor = (cursor + step + items.length) % items.length;
-    items[cursor].classList.add('is-cursor');
-    items[cursor].scrollIntoView({ block: 'nearest' });
-  }
-
-  $('#btnSearch').addEventListener('click', openSearch);
-  $('#btnSearchTop').addEventListener('click', openSearch);
-  searchModal.addEventListener('click', function (e) { if (e.target === searchModal) closeSearch(); });
-  searchInput.addEventListener('input', function () { renderResults(searchInput.value.trim()); });
-  searchInput.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowDown') { e.preventDefault(); moveCursor(1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); moveCursor(-1); }
-    else if (e.key === 'Enter') {
-      e.preventDefault();
-      var items = $$('a', searchResults);
-      if (items[cursor]) items[cursor].click();
-    }
-  });
-
-  /* =======================================================
-     6b. MODAL PROFIL PESERTA
-     ======================================================= */
-  var profileModal = $('#profileModal');
-
-  function openProfile() {
-    closeSearch();
-    profileModal.classList.add('is-on');
-  }
-  function closeProfile() {
-    profileModal.classList.remove('is-on');
-  }
-
-  $('#btnProfile').addEventListener('click', openProfile);
-  $('#btnCloseProfile').addEventListener('click', closeProfile);
-  $('#btnCloseProfileBottom').addEventListener('click', closeProfile);
-  profileModal.addEventListener('click', function (e) {
-    if (e.target === profileModal) closeProfile();
-  });
-
-  /* =======================================================
-     7. MODE PRESENTASI (BOOK / PAGE TURN)
-     ======================================================= */
-  var presentIndex = 0;
-  var presentHud = $('#presentHud');
-  var presentIdleTimer = null;
-  var pageTurning = false;
-
-  function isPresenting() { return document.body.classList.contains('presenting'); }
-  function showHud() {
-    if (!presentHud) return;
-    presentHud.classList.remove('is-idle');
-    clearTimeout(presentIdleTimer);
-    if (!isPresenting()) return;
-    presentIdleTimer = setTimeout(function () { if (isPresenting()) presentHud.classList.add('is-idle'); }, 2200);
-  }
-  function clearPageClasses(el) {
-    if (!el) return;
-    el.classList.remove('is-active','page-in-right','page-in-left','page-out-left','page-out-right');
-  }
-  function layoutPresentPages() {
-    sections.forEach(function (s, i) {
-      clearPageClasses(s);
-      if (i === presentIndex) s.classList.add('is-active');
-      s.style.zIndex = i === presentIndex ? 3 : 1;
-    });
-  }
-  function enterPresent() {
-    if (isPresenting()) return;
-    closeDrawer(); closeSearch(); closeProfile();
-    var id = currentSectionId();
-    var i = sections.findIndex(function (s) { return s.id === id; });
-    presentIndex = i >= 0 ? i : 0;
-    /* Saat mulai presentasi dari paling atas, awali dengan halaman profil peserta. */
-    if (window.scrollY <= 8 && sections[0] && sections[0].classList.contains('section--present-only')) {
-      presentIndex = 0;
-    }
-    document.body.classList.add('presenting');
-    document.documentElement.classList.add('presenting');
-    layoutPresentPages();
-    updatePresentBar();
-    showHud();
-    var sec = sections[presentIndex];
-    if (sec) { sec.scrollTop = 0; history.replaceState(null, '', '#' + sec.id); setActive(sec.id); lastActive = sec.id; }
-  }
-  function exitPresent() {
-    if (!isPresenting()) return;
-    var id = sections[presentIndex] ? sections[presentIndex].id : currentSectionId();
-    pageTurning = false;
-    sections.forEach(function (s) { clearPageClasses(s); s.style.zIndex = ''; s.style.transform = ''; });
-    document.body.classList.remove('presenting');
-    document.documentElement.classList.remove('presenting');
-    clearTimeout(presentIdleTimer);
-    if (presentHud) presentHud.classList.remove('is-idle');
-    refreshActive();
-    var el = document.getElementById(id);
-    /* Jika keluar saat berada di halaman khusus presentasi, biarkan posisi baca
-       tetap seperti sebelum masuk presentasi (bagian itu tidak ada di mode baca). */
-    if (el && el.offsetParent !== null) {
-      setTimeout(function () { el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 0);
-    }
-  }
-  function syncPresent(id) {
-    var i = sections.findIndex(function (s) { return s.id === id; });
-    if (i < 0) i = 0;
-    presentIndex = i;
-    layoutPresentPages();
-    updatePresentBar();
-  }
-  function updatePresentBar() {
-    var sec = sections[presentIndex];
-    if (!sec) return;
-    $('#presentStep').textContent = 'Bagian ' + (presentIndex + 1) + ' / ' + sections.length;
-    $('#presentTitle').textContent = sec.dataset.title || 'Laporan PKL';
-    $('#btnPrev').disabled = presentIndex === 0;
-    $('#btnNext').disabled = presentIndex === sections.length - 1;
-  }
-  function presentGoTo(i) {
-    if (!isPresenting()) return;
-    i = Math.min(sections.length - 1, Math.max(0, i));
-    if (i === presentIndex || pageTurning) return;
-    var from = sections[presentIndex];
-    var to = sections[i];
-    if (!from || !to) return;
-    var forward = i > presentIndex;
-    pageTurning = true;
-    showHud();
-    clearPageClasses(from);
-    clearPageClasses(to);
-    to.style.zIndex = 4;
-    from.style.zIndex = 2;
-    from.classList.add(forward ? 'page-out-left' : 'page-out-right');
-    to.classList.add(forward ? 'page-in-right' : 'page-in-left');
-    to.scrollTop = 0;
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      clearPageClasses(from);
-      clearPageClasses(to);
-      from.style.zIndex = '';
-      to.style.zIndex = '';
-      presentIndex = i;
-      layoutPresentPages();
-      updatePresentBar();
-        history.replaceState(null, '', '#' + to.id);
-      setActive(to.id);
-      lastActive = to.id;
-      pageTurning = false;
-    }
-    to.addEventListener('animationend', function handler(e) {
-      if (e.target !== to) return;
-      to.removeEventListener('animationend', handler);
-      finish();
-    });
-    setTimeout(finish, 900);
-  }
-  function presentGo(delta) { presentGoTo(presentIndex + delta); }
-
-  $('#btnPresent').addEventListener('click', enterPresent);
-  $('#btnExitPresent').addEventListener('click', exitPresent);
-  $('#btnPrev').addEventListener('click', function () { presentGo(-1); });
-  $('#btnNext').addEventListener('click', function () { presentGo(1); });
-
-  ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(function (evt) {
-    document.addEventListener(evt, function () { if (isPresenting()) showHud(); }, { passive: true });
-  });
-
-  /* =======================================================
-     7b. CURSOR TRAIL (BIRU, HALUS) - KHUSUS MODE PRESENTASI
-     ======================================================= */
-  (function setupCursorTrail() {
-    var canvas = document.getElementById('cursorTrail');
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var points = [];
-    var raf = 0;
-    var running = false;
-    var pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    var target = { x: pos.x, y: pos.y };
-    var seen = false;
-    var maxPoints = 68;
-    var smoothAngle = -Math.PI / 4;
-    var smoothLen = 26;
-    var smoothSpeed = 0;
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = window.innerWidth, h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function addPoint(x, y) {
-      var last = points[points.length - 1];
-      if (last) {
-        var ddx = x - last.x;
-        var ddy = y - last.y;
-        // ignore tiny jitter (prevents tail folding/glitches)
-        if ((ddx * ddx + ddy * ddy) < 1.0) return;
-      }
-      points.push({ x: x, y: y });
-      if (points.length > maxPoints) points.shift();
-    }
-    function lerpAngle(a, b, t) {
-      var diff = Math.atan2(Math.sin(b - a), Math.cos(b - a));
-      return a + diff * t;
-    }
-    function draw() {
-      raf = 0;
-      if (!running) { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); return; }
-      // head follows cursor instantly; tail follows smoothly for a calm feel
-      var headX = seen ? target.x : pos.x;
-      var headY = seen ? target.y : pos.y;
-      pos.x += (headX - pos.x) * 0.45;
-      pos.y += (headY - pos.y) * 0.45;
-      addPoint(pos.x, pos.y);
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-      // rocket-style blue exhaust (soft, flexible, stable)
-      var prev = points.length > 5 ? points[points.length - 6] : points[0];
-      var mdx = headX - prev.x;
-      var mdy = headY - prev.y;
-      var rawDist = Math.sqrt(mdx * mdx + mdy * mdy);
-      smoothSpeed += (Math.min(rawDist, 36) - smoothSpeed) * 0.13;
-
-      if (rawDist > 0.5) {
-        var targetAngle = Math.atan2(mdy, mdx);
-        smoothAngle = lerpAngle(smoothAngle, targetAngle, 0.20);
-      }
-
-      // When almost stopped, gently shrink tail and trim history to prevent fold/glitch
-      if (smoothSpeed < 0.18) {
-        smoothLen += (0 - smoothLen) * 0.14;
-        if (points.length > 12) points.splice(0, points.length - 12);
-      } else {
-        var targetLen = 34 + Math.min(smoothSpeed, 30) * 4.2; // longer, softer tail
-        smoothLen += (targetLen - smoothLen) * 0.12;
-      }
-
-      var len = Math.max(0, smoothLen);
-      var speed = smoothSpeed;
-      var baseW = 3.1 + Math.min(speed, 18) * 0.048;
-
-      if (points.length > 3 && len > 2) {
-        // Build a flexible spine that follows movement, but stays stable when slow
-        var spine = [];
-        var steps = 36;
-        var tailPts = Math.min(points.length, 50); // recent path only
-        for (var sIdx = 0; sIdx <= steps; sIdx++) {
-          var tt = sIdx / steps; // 0=head, 1=tail
-          var pIdx = (points.length - 1) - tt * (tailPts - 1);
-          var i0 = Math.max(0, Math.min(points.length - 1, Math.floor(pIdx)));
-          var i1 = Math.max(0, Math.min(points.length - 1, i0 + 1));
-          var f = Math.max(0, Math.min(1, pIdx - Math.floor(pIdx)));
-          var p0 = points[i0];
-          var p1 = points[i1];
-          var ix = p0.x + (p1.x - p0.x) * f;
-          var iy = p0.y + (p1.y - p0.y) * f;
-
-          var backX = headX - Math.cos(smoothAngle) * len * tt;
-          var backY = headY - Math.sin(smoothAngle) * len * tt;
-
-          // More path influence toward tail = flexible bend, but anchored near head.
-          // Extra tail influence makes it feel soft/flowy (not stiff).
-          var moveBlend = Math.max(0, Math.min(1, (speed - 0.18) / 7)) * (0.08 + Math.pow(tt, 0.68) * 0.94);
-          spine.push({
-            x: ix * moveBlend + backX * (1 - moveBlend),
-            y: iy * moveBlend + backY * (1 - moveBlend),
-            t: tt
-          });
-        }
-        spine[0].x = headX;
-        spine[0].y = headY;
-
-        // Smooth spine points to remove jitter/bumps (keeps it calm)
-        for (var passSmooth = 0; passSmooth < 3; passSmooth++) {
-          for (var si = 1; si < spine.length - 1; si++) {
-            spine[si].x = (spine[si - 1].x + spine[si].x * 2 + spine[si + 1].x) / 4;
-            spine[si].y = (spine[si - 1].y + spine[si].y * 2 + spine[si + 1].y) / 4;
-          }
-          spine[0].x = headX; spine[0].y = headY;
-        }
-
-        function widthProfile(t, outer) {
-          var w = outer ? baseW * 1.05 : baseW * 0.54;
-          var nose = Math.min(1, t / 0.10);            // avoid blob right at cursor
-          var body = Math.pow(1 - t, 0.92);             // smooth taper
-          return w * nose * body;
-        }
-
-        // Precompute smoothed local angles for flexible but non-glitchy edges
-        var segAngles = [];
-        for (var ai = 0; ai < spine.length; ai++) {
-          var aPrev = spine[Math.max(0, ai - 1)];
-          var aNext = spine[Math.min(spine.length - 1, ai + 1)];
-          var adx = aNext.x - aPrev.x;
-          var ady = aNext.y - aPrev.y;
-          var ang = (Math.abs(adx) + Math.abs(ady) > 0.001) ? Math.atan2(ady, adx) : smoothAngle;
-          if (ai === 0) segAngles.push(ang);
-          else segAngles.push(lerpAngle(segAngles[ai - 1], ang, 0.82)); // more responsive = less stiff
-        }
-        // light smoothing pass on angles (keep flexibility)
-        for (var aj = 1; aj < segAngles.length - 1; aj++) {
-          segAngles[aj] = lerpAngle(segAngles[aj], lerpAngle(segAngles[aj - 1], segAngles[aj + 1], 0.5), 0.14);
-        }
-
-        for (var pass = 0; pass < 2; pass++) {
-          var left = [];
-          var right = [];
-          for (var i = 0; i < spine.length; i++) {
-            var pt = spine[i];
-            var t = pt.t;
-            var width = widthProfile(t, pass === 0);
-
-            // local normal from smoothed angle => bends naturally (not stiff)
-            var angLocal = segAngles[i];
-            var nx = -Math.sin(angLocal);
-            var ny = Math.cos(angLocal);
-
-            left.push({ x: pt.x + nx * width, y: pt.y + ny * width });
-            right.push({ x: pt.x - nx * width, y: pt.y - ny * width });
-          }
-
-          ctx.beginPath();
-          ctx.moveTo(left[0].x, left[0].y);
-          for (var iL = 1; iL < left.length - 1; iL++) {
-            var mx = (left[iL].x + left[iL + 1].x) / 2;
-            var my = (left[iL].y + left[iL + 1].y) / 2;
-            ctx.quadraticCurveTo(left[iL].x, left[iL].y, mx, my);
-          }
-          ctx.lineTo(left[left.length - 1].x, left[left.length - 1].y);
-          ctx.lineTo(right[right.length - 1].x, right[right.length - 1].y);
-          for (var iR = right.length - 2; iR > 0; iR--) {
-            var mxR = (right[iR].x + right[iR - 1].x) / 2;
-            var myR = (right[iR].y + right[iR - 1].y) / 2;
-            ctx.quadraticCurveTo(right[iR].x, right[iR].y, mxR, myR);
-          }
-          ctx.lineTo(right[0].x, right[0].y);
-          ctx.closePath();
-
-          var grad = ctx.createLinearGradient(headX, headY, headX - Math.cos(smoothAngle) * len, headY - Math.sin(smoothAngle) * len);
-          if (pass === 0) {
-            grad.addColorStop(0, 'rgba(120,210,255,0.22)');
-            grad.addColorStop(0.35, 'rgba(77,168,218,0.11)');
-            grad.addColorStop(1, 'rgba(77,168,218,0)');
-          } else {
-            grad.addColorStop(0, 'rgba(235,249,255,0.92)');
-            grad.addColorStop(0.3, 'rgba(150,215,245,0.44)');
-            grad.addColorStop(1, 'rgba(140,204,242,0)');
-          }
-          ctx.fillStyle = grad;
-          ctx.fill();
-        }
-
-        // soft puffs along spine (subtle)
-        for (var k = 5; k < spine.length; k += 4) {
-          var sp = spine[k];
-          var tt2 = sp.t;
-          var pr = (1.4 + (1 - tt2) * 1.8) * (0.85 + Math.min(speed, 12) * 0.01);
-          var puff = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, pr * 2.0);
-          puff.addColorStop(0, 'rgba(185,232,255,' + (0.06 * (1 - tt2) + 0.012).toFixed(3) + ')');
-          puff.addColorStop(1, 'rgba(120,204,242,0)');
-          ctx.fillStyle = puff;
-          ctx.beginPath();
-          ctx.arc(sp.x, sp.y, pr * 2.0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // cursor head (instant position, no delay)
-      var halo = ctx.createRadialGradient(headX, headY, 0, headX, headY, 20);
-      halo.addColorStop(0, 'rgba(140,204,242,0.30)');
-      halo.addColorStop(1, 'rgba(140,204,242,0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(headX, headY, 20, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(headX, headY, 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(221,242,255,0.96)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(77,168,218,0.95)';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(headX, headY, 1.6, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(23,59,94,0.72)';
-      ctx.fill();
-
-      if (points.length > maxPoints) points.splice(0, points.length - maxPoints);
-      if (isPresenting()) raf = window.requestAnimationFrame(draw);
-      else { running = false; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
-    }
-    function start() {
-      if (reduceMotion || coarse || running) return;
-      running = true;
-      resize();
-      if (!raf) raf = window.requestAnimationFrame(draw);
-    }
-    function stop() {
-      running = false;
-      points.length = 0;
-      if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    }
-    window.addEventListener('resize', function () { if (running) resize(); });
-    document.addEventListener('mousemove', function (e) {
-      if (!isPresenting()) return;
-      target.x = e.clientX;
-      target.y = e.clientY;
-      if (!seen) { pos.x = target.x; pos.y = target.y; seen = true; }
-      start();
-    }, { passive: true });
-    var observer = new MutationObserver(function () { if (isPresenting()) start(); else stop(); });
-    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    if (isPresenting()) start();
   })();
 
-  // Dalam mode presentasi, scroll hanya untuk membaca konten halaman aktif.
-  // Pindah halaman hanya lewat tombol panah/kontrol navigasi.
-  document.addEventListener('wheel', function () { if (isPresenting()) showHud(); }, { passive: true });
-  document.addEventListener('touchstart', function () { if (isPresenting()) showHud(); }, { passive: true });
-  document.addEventListener('touchend', function () { if (isPresenting()) showHud(); }, { passive: true });
-
-  /* =======================================================
-     8. PRINT
-     ======================================================= */
-  $('#btnPrint').addEventListener('click', function () {
-    var wasPresent = document.body.classList.contains('presenting');
-    if (wasPresent) exitPresent();
-    setTimeout(function () {
-      window.print();
-      if (wasPresent) setTimeout(enterPresent, 300);
-    }, 60);
-  });
-
-  var btnThanksPrint = $('#btnThanksPrint');
-  if (btnThanksPrint) btnThanksPrint.addEventListener('click', function () { $('#btnPrint').click(); });
-
-  /* =======================================================
-     9. KEYBOARD
-     ======================================================= */
-  document.addEventListener('keydown', function (e) {
-    var typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
-
-    if (e.key === 'Escape') {
-      if (profileModal.classList.contains('is-on')) { closeProfile(); return; }
-      if (searchModal.classList.contains('is-on')) { closeSearch(); return; }
-      if (document.body.classList.contains('presenting')) { exitPresent(); return; }
-      closeDrawer();
-      return;
-    }
-
-    if (typing) return;
-
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      openSearch();
-      return;
-    }
-
-    if (e.key === '/' ) { e.preventDefault(); openSearch(); return; }
-
-    if (e.key.toLowerCase() === 'p' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      e.preventDefault();
-      document.body.classList.contains('presenting') ? exitPresent() : enterPresent();
-      return;
-    }
-
-    if (document.body.classList.contains('presenting')) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); presentGo(1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); presentGo(-1); }
-      else if (e.key === 'Home') { e.preventDefault(); presentGo(-sections.length); }
-      else if (e.key === 'End') { e.preventDefault(); presentGo(sections.length); }
-    }
-  });
-
-  /* =======================================================
-     10. INISIALISASI
-     ======================================================= */
-  buildToc();
-  buildFiguresAndTables();
-  buildListIndexes();
-  buildSearchIndex();
-  setupReveal();
-  refreshActive();
-  updatePresentBar();
-
-  if (location.hash) {
-    var target = document.getElementById(location.hash.slice(1));
-    if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 60);
-  }
+  (function () {
+    var lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.innerHTML = '<button class="lightbox__close" type="button" aria-label="Tutup">&times;</button><img class="lightbox__img" alt=""><div class="lightbox__cap"></div>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('.lightbox__img');
+    var lbCap = lb.querySelector('.lightbox__cap');
+    function closeLb(){ lb.classList.remove('is-on'); lbImg.src=''; }
+    lb.addEventListener('click', function(e){ if(e.target===lb || e.target.closest('.lightbox__close')) closeLb(); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
+    $$('.figure .fig-box img, .gallery img').forEach(function(img){
+      img.style.cursor='zoom-in';
+      img.addEventListener('click', function(){
+        lbImg.src = img.getAttribute('src');
+        lbImg.alt = img.alt || '';
+        var fig = img.closest('figure');
+        var cap = fig ? fig.querySelector('figcaption') : null;
+        lbCap.textContent = cap ? cap.textContent.trim() : (img.alt||'');
+        lb.classList.add('is-on');
+      });
+    });
+  })();
 })();
 </script>
 </body>
