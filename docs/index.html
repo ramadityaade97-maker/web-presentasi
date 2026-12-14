@@ -816,14 +816,85 @@ figcaption b{color:var(--navy);font-weight:600}
 .profile-note{font-size:12.5px;color:var(--muted);flex:1;min-width:200px}
 
 /* =========================================================
+   6c. HALAMAN PROFIL PESERTA (HANYA MODE PRESENTASI)
+   ========================================================= */
+.section--present-only{display:none}
+body.presenting .section--present-only{display:block}
+
+.profile-slide{padding:0;overflow:hidden;border-radius:18px}
+.profile-slide__hero{
+  position:relative;isolation:isolate;
+  display:flex;align-items:center;gap:clamp(20px,2.4vw,34px);flex-wrap:wrap;
+  padding:clamp(26px,3.2vw,42px) clamp(24px,3.6vw,50px);
+  background:linear-gradient(125deg,#12324F 0%,#1B4870 48%,#2E6FA3 100%);
+  color:#fff;overflow:hidden;
+}
+.profile-slide__hero::before{
+  content:"";position:absolute;right:-90px;top:-140px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(140,204,242,.4),rgba(140,204,242,0) 68%);
+  z-index:-1;
+}
+.profile-slide__hero::after{
+  content:"";position:absolute;left:-70px;bottom:-170px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(77,168,218,.28),rgba(77,168,218,0) 70%);
+  z-index:-1;
+}
+.profile-slide__photo{
+  position:relative;flex:0 0 clamp(104px,10vw,132px);
+  width:clamp(104px,10vw,132px);height:clamp(104px,10vw,132px);
+  border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  background:var(--secondary);
+  border:4px solid rgba(255,255,255,.42);
+  box-shadow:0 14px 34px rgba(7,24,41,.4);
+}
+.profile-slide__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.profile-slide__photo svg.fallback{width:56%;height:56%;color:var(--navy)}
+.profile-slide__intro{min-width:0;flex:1}
+.profile-slide__eyebrow{
+  display:inline-block;margin-bottom:8px;
+  font-family:var(--font-head);font-size:11px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:#8CCCF2;
+}
+.profile-slide__name{font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1.2;color:#fff;letter-spacing:-.01em}
+.profile-slide__school{margin:8px 0 12px;color:#CFE7F7;font-size:clamp(13px,1.1vw,15.5px)}
+.profile-slide__hero .profile-tag{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(140,204,242,.55);color:#EAF7FF;
+}
+.profile-slide__body{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,26px);
+  padding:clamp(24px,3vw,36px) clamp(24px,3.6vw,50px) clamp(8px,1vw,14px);
+}
+.profile-slide__group{
+  background:linear-gradient(180deg,#FBFDFF,#F4FAFE);
+  border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px 8px;
+}
+.profile-slide .profile-group__title{font-size:11.5px;margin-bottom:2px}
+.profile-slide .kv{margin:10px 0 0;font-size:14px}
+.profile-slide .kv th,.profile-slide .kv td{padding:9px 10px 9px 0;border-bottom:1px dashed var(--border);vertical-align:top}
+.profile-slide .kv th{width:44%;background:transparent;font-size:13px;font-weight:600;color:var(--muted)}
+.profile-slide .kv td{font-size:13.5px;color:var(--text);font-weight:500}
+.profile-slide .kv tr:last-child th,.profile-slide .kv tr:last-child td{border-bottom:0}
+.profile-slide__foot{
+  display:flex;justify-content:center;align-items:center;
+  margin:0 clamp(24px,3.6vw,50px);padding:14px 0 20px;
+  border-top:1px solid var(--border);
+  font-size:12px;color:var(--muted);letter-spacing:.04em;text-align:center;
+}
+body.presenting .profile-slide{box-shadow:0 24px 60px rgba(23,59,94,.16)}
+body.presenting .profile-slide .kv th,body.presenting .profile-slide .kv td{font-size:15px;line-height:1.6}
+body.presenting .profile-slide .profile-group__title{font-size:12.5px}
+
+@media (max-width:900px){
+  .profile-slide__body{grid-template-columns:1fr}
+  .profile-slide__hero{justify-content:center;text-align:center}
+  .profile-slide__intro{flex-basis:100%;text-align:center}
+}
+
+/* =========================================================
    7. PRESENTATION MODE
    ========================================================= */
-.present-progress{
-  position:fixed;top:0;left:0;height:4px;width:0;
-  background:linear-gradient(90deg,var(--primary),var(--accent));
-  z-index:1300;transition:width 320ms var(--ease);
-  opacity:0;pointer-events:none;
-}
 .present-hud{
   position:fixed;right:22px;bottom:22px;z-index:1200;
   display:none;align-items:center;gap:10px;
@@ -877,7 +948,6 @@ body.presenting .section__desc{font-size:16px;max-width:860px}
 body.presenting .sub{font-size:clamp(18px,2vw,24px);margin-top:28px}
 body.presenting p,body.presenting li,body.presenting td,body.presenting th{font-size:16.5px;line-height:1.85}
 body.presenting .card,body.presenting .table-wrap,body.presenting .work-step,body.presenting .gallery{box-shadow:0 8px 28px rgba(23,59,94,.07)}
-body.presenting .present-progress{opacity:1}
 body.presenting .present-hud{display:none !important}
 body.presenting .present-hint{display:none !important}
 
@@ -1139,7 +1209,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
     background:#fff;color:#000;font-size:11.5pt;line-height:1.6;
   }
   .sidebar,.topbar,.overlay,.search-modal,.profile-modal,
-  .present-hud,.present-progress,.present-hint,.cursor-trail,.sidebar__search,.no-print{display:none !important}
+  .present-hud,.present-hint,.cursor-trail,.sidebar__search,.no-print{display:none !important}
   .main{margin-left:0 !important}
   .content{max-width:100% !important;padding:0 !important;margin:0 !important}
   .section{margin-bottom:14pt;opacity:1 !important;transform:none !important;page-break-inside:auto}
@@ -1368,6 +1438,57 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
   </header>
   <main class="content" id="content">
 
+    <!-- ================= PROFIL PESERTA (KHUSUS MODE PRESENTASI) ================= -->
+    <section class="section section--present-only" id="profil-peserta" data-title="Profil Peserta">
+      <div class="card profile-slide">
+        <div class="profile-slide__hero">
+          <div class="profile-slide__photo">
+            <svg class="fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c0-4 3.2-6.6 7.2-6.6s7.2 2.6 7.2 6.6"/></svg>
+            <img src="assets/images/foto-siswa.jpg" alt="Foto I Putu Gede Septyadi Ramaditya Nugraha" onerror="this.remove()">
+          </div>
+          <div class="profile-slide__intro">
+            <span class="profile-slide__eyebrow">Perkenalan</span>
+            <h2 class="profile-slide__name">I Putu Gede Septyadi Ramaditya Nugraha</h2>
+            <p class="profile-slide__school">Rekayasa Perangkat Lunak &bull; SMK TI Bali Global Denpasar</p>
+            <span class="profile-tag">Peserta Praktik Kerja Lapangan</span>
+          </div>
+        </div>
+
+        <div class="profile-slide__body">
+          <div class="profile-slide__group">
+            <div class="profile-group__title">Data Diri Peserta</div>
+            <table class="kv">
+              <tr><th>Nama Lengkap</th><td>I Putu Gede Septyadi Ramaditya Nugraha</td></tr>
+              <tr><th>NIS</th><td>7501</td></tr>
+              <tr><th>NISN</th><td>0097473985</td></tr>
+              <tr><th>Jenis Kelamin</th><td>Laki - Laki</td></tr>
+              <tr><th>Tempat, Tanggal Lahir</th><td>Denpasar, 9 September 2026</td></tr>
+              <tr><th>Alamat</th><td>Jl. Palapa No.9, Denpasar Selatan, Bali</td></tr>
+              <tr><th>Telepon / Email</th><td>+6281916479962 &mdash; ramadityaade97@gmail.com</td></tr>
+              <tr><th>Kelas</th><td>XII RPL 3</td></tr>
+              <tr><th>Kompetensi Keahlian</th><td>Rekayasa Perangkat Lunak</td></tr>
+              <tr><th>Nama Sekolah</th><td>SMK TI Bali Global Denpasar</td></tr>
+            </table>
+          </div>
+
+          <div class="profile-slide__group">
+            <div class="profile-group__title">Penempatan Praktik Kerja Lapangan</div>
+            <table class="kv">
+              <tr><th>Instansi / Perusahaan</th><td>PT. Indo Apps Solusindo</td></tr>
+              <tr><th>Alamat Instansi</th><td>Jl. Ganetri IV</td></tr>
+              <tr><th>Bidang Penempatan</th><td>Front End Developer</td></tr>
+              <tr><th>Periode PKL</th><td>24 Juli 2026 &ndash; 15 Desember 2026</td></tr>
+              <tr><th>Tahun Pelajaran</th><td>2026 / 2027</td></tr>
+              <tr><th>Pembimbing Industri</th><td>I Wayan Agus Putra Artha Dana</td></tr>
+              <tr><th>Guru Pembimbing Sekolah</th><td>I Wayan Sudarsa S.Kom.</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="profile-slide__foot">Halaman profil ini hanya tampil pada mode presentasi.</div>
+      </div>
+    </section>
+
     <!-- ================= SEJARAH PERUSAHAAN ================= -->
   <section class="section reveal" id="sejarah" data-chapter="1" data-title="Sejarah Perusahaan">
     <div class="card">
@@ -1378,8 +1499,8 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       </div>
 
       <h3 class="sub" id="sejarah-singkat" data-toc="1.1 Sekilas Tentang IndoApps" data-num="1.1"><span class="code">1.1</span> Sekilas Tentang IndoApps</h3>
-      <p><strong>PT IndoApps Solusindo</strong> adalah perusahaan teknologi informasi yang bergerak di bidang pengembangan aplikasi dan solusi digital, berlokasi di <strong>Jl. Ganetri IV No. 4, Tonja, Denpasar Utara, Bali 80235</strong>. Perusahaan ini berdiri dan dipimpin oleh <strong>Prof.Dr.I Nengah Laba</strong> sebagai Founder &amp; CEO yang sekaligus berperan sebagai Lead Consultant bagi para klien.</p>
-      <p>Semboyan yang selalu ditonjolkan IndoApps adalah <strong>&ldquo;Indo Apps Solusindo Bergerak Memberi Solusi&rdquo;</strong>. Berawal dari layanan pembuatan website, kini perusahaan mengembangkan sembilan kategori layanan digital web, mobile, desktop, IoT, enterprise software, digital marketing, videografi, SEO, hingga domain hosting &mdash; dengan didukung tim berjumlah 22 profesional dari beragam keahlian: konsultan, UI/UX designer, web &amp; apps developer, hingga IT support.</p>
+      <p><strong>PT IndoApps Solusindo</strong> adalah perusahaan teknologi informasi yang bergerak di bidang pengembangan aplikasi dan solusi digital, berlokasi di <strong>Jl. Ganetri IV No. 4, Tonja, Denpasar Utara, Bali 80235</strong>. Perusahaan ini berdiri dan dipimpin oleh <strong>Prof.Dr.I Nengah Laba</strong> sebagai Founder yang sekaligus berperan sebagai Lead Consultant bagi para klien.</p>
+      <p>Semboyan yang selalu ditonjolkan IndoApps adalah <strong>&ldquo;Indo Apps Solusindo Bergerak Memberi Solusi&rdquo;</strong>. Berawal dari layanan pembuatan website, kini perusahaan mengembangkan lebih dari 50 kategori layanan digital web, mobile, desktop, IoT, enterprise software, digital marketing, videografi, SEO, hingga domain hosting &mdash; dengan didukung tim berjumlah 22 profesional dari beragam keahlian: konsultan, UI/UX designer, web &amp; apps developer, hingga IT support.</p>
 
       <figure class="figure figure--logo">
         <div class="fig-box fig-box--logo">
@@ -1390,7 +1511,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
 
       <table class="kv">
         <tr><th>Nama Perusahaan</th><td>PT. IndoApps Solusindo</td></tr>
-        <tr><th>Pendiri / CEO</th><td>Prof. Dr. I Nengah Laba</td></tr>
+        <tr><th>Founder</th><td>Prof. Dr. I Nengah Laba</td></tr>
         <tr><th>Alamat Kantor</th><td>Jl. Ganetri IV No. 4, Tonja, Denpasar Utara, Bali 80235</td></tr>
         <tr><th>Telepon</th><td>+62 821-8189-896</td></tr>
         <tr><th>Email</th><td>partners@indoapps.id</td></tr>
@@ -1444,7 +1565,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <div class="sec-head">
         <span class="badge">Bagian 3</span>
         <h2 data-toc="PRODUK PERUSAHAAN" data-num="3"><span class="num">3.</span>PRODUK PERUSAHAAN</h2>
-        <p class="sec-lead">Katalog produk IndoApps: 16 produk siap pakai yang terbagi dalam 9 kategori layanan digital &mdash; masing-masing tersedia dalam tiga pilihan paket.</p>
+        <p class="sec-lead">Katalog produk IndoApps: 100+ produk siap pakai yang terbagi dalam 50+ kategori layanan digital &mdash; masing-masing tersedia dalam tiga pilihan paket.</p>
       </div>
 
       <h3 class="sub" id="produk-web" data-toc="3.1 Produk Web Apps" data-num="3.1"><span class="code">3.1</span> Produk Web Apps</h3>
@@ -1651,8 +1772,8 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <h3 class="sub" id="angka-kunci" data-toc="4.1 Angka Kunci IndoApps" data-num="4.1"><span class="code">4.1</span> Angka Kunci IndoApps</h3>
       <div class="stats">
         <div class="stat"><b>2017</b><span>Jejak digital perusahaan</span></div>
-        <div class="stat"><b>9</b><span>Kategori layanan digital</span></div>
-        <div class="stat"><b>16</b><span>Produk siap pakai</span></div>
+        <div class="stat"><b>50+</b><span>Kategori layanan digital</span></div>
+        <div class="stat"><b>100+</b><span>Produk siap pakai</span></div>
         <div class="stat"><b>22</b><span>Tim profesional</span></div>
       </div>
       <p>Selain angka di atas, IndoApps menyebut telah dipercaya oleh <strong>ratusan klien</strong> &mdash; mulai dari villa, kafe, dan restoran, hingga kampus, sekolah, jurnal ilmiah, BUMDes, bahkan instansi militer.</p>
@@ -1694,7 +1815,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <h3 class="sub" id="hal-unik" data-toc="4.4 Hal Unik yang Menarik" data-num="4.4"><span class="code">4.4</span> Hal Unik yang Menarik</h3>
       <ul class="points">
         <li><strong>Semboyan yang selalu menemani.</strong> &ldquo;Indo Apps Solusindo Bergerak Memberi Solusi&rdquo; nama perusahaannya sendiri sudah mengandung kata <em>solusi</em>, menegaskan bahwa mereka menjual hasil, bukan sekadar kode program.</li>
-        <li><strong>CEO sekaligus konsultan.</strong> Dr. I Nengah Laba tercatat sebagai Founder &amp; CEO sekaligus Lead Consultant pimpinan perusahaan langsung terlibat dalam merancang solusi klien.</li>
+        <li><strong>Founder sekaligus konsultan.</strong> Dr. I Nengah Laba tercatat sebagai Founder sekaligus Lead Consultant &mdash; pimpinan perusahaan langsung terlibat dalam merancang solusi klien.</li>
         <li><strong>Klien dari sektor yang tidak biasa.</strong> Tidak hanya UMKM dan hospitality, IndoApps juga dipercaya oleh <strong>Oditurat Militer III-13 Denpasar</strong>, kampus, sekolah, jurnal ilmiah, hingga BUMDes bukti kepercayaan lintas sektor.</li>
         <li><strong>Jembatan kampus dan industri.</strong> Menandatangani kerjasama strategis dengan FTI Universitas Undhira Bali pada 2 Juli 2024 yang mencakup magang, rekrutmen lulusan, sampai pengembangan pusat riset bersama (Centre of Excellence).</li>
         <li><strong>Ramah terhadap pelajar.</strong> IndoApps rutin menerima siswa PKL bahkan menggelar pertemuan bersama orang tua/wali siswa PKL pada 11 November 2026, sesuatu yang jarang dilakukan perusahaan teknologi.</li>
@@ -1743,7 +1864,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
               <tr><td class="center">5</td><td>Apps Developer</td><td class="center">1</td><td>Mengembangkan aplikasi mobile Android dan iOS.</td></tr>
               <tr><td class="center">6</td><td>IT Support</td><td class="center">1</td><td>Menangani infrastruktur, hosting, dan bantuan teknis klien.</td></tr>
               <tr><td class="center">7</td><td>IT Polymath</td><td class="center">1</td><td>Satu orang yang menangani banyak peran teknis lintas bidang.</td></tr>
-              <tr><td class="center">8</td><td>Lead Consultant</td><td class="center">1</td><td>Founder &amp; CEO yang langsung merancang solusi bersama klien.</td></tr>
+              <tr><td class="center">8</td><td>Lead Consultant</td><td class="center">1</td><td>Founder yang langsung merancang solusi bersama klien.</td></tr>
               <tr><td class="center"><strong>&Sigma;</strong></td><td><strong>Total</strong></td><td class="center"><strong>22</strong></td><td>Seluruh anggota tim pada laman Our Team www.indoapps.id</td></tr>
             </tbody>
           </table>
@@ -1753,7 +1874,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       <h3 class="sub" id="galeri-tim" data-toc="5.3 Galeri Tim" data-num="5.3"><span class="code">5.3</span> Galeri Tim</h3>
       <p>Berikut 22 orang yang tercatat sebagai tim IndoApps:</p>
       <div class="team">
-        <div class="team-card team-card--lead"><div class="team-ava">NL</div><div class="team-card__body"><h4>I Nengah Laba</h4><p>Lead Consultant &middot; Founder &amp; CEO</p></div></div>
+        <div class="team-card team-card--lead"><div class="team-ava">NL</div><div class="team-card__body"><h4>I Nengah Laba</h4><p>Lead Consultant &middot; Founder</p></div></div>
         <div class="team-card"><div class="team-ava">GR</div><div class="team-card__body"><h4>I Gede Rendra Pratama</h4><p>UI / UX Designer</p></div></div>
         <div class="team-card"><div class="team-ava">PB</div><div class="team-card__body"><h4>I Putu Bagoes Natha Negara</h4><p>IT Support</p></div></div>
         <div class="team-card"><div class="team-ava">AP</div><div class="team-card__body"><h4>I Putu Andika Putra Pratama</h4><p>Web Designer</p></div></div>
@@ -1782,7 +1903,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.2 5.5.8-4 3.9.9 5.6L12 16l-4.9 2.5.9-5.6-4-3.9 5.5-.8z"/></svg></div>
           <h4>Lead Consultant</h4>
-          <p>Jabatan yang dipegang langsung oleh Founder &amp; CEO &mdash; klien berdiskusi dengan orang nomor satu, bukan perantara.</p>
+          <p>Jabatan yang dipegang langsung oleh Founder &mdash; klien berdiskusi dengan orang nomor satu, bukan perantara.</p>
         </div>
         <div class="mini-card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="3.4"/></svg></div>
@@ -2279,7 +2400,6 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
 
 <!-- ================= PRESENTATION MODE UI ================= -->
 <canvas class="cursor-trail no-print" id="cursorTrail" aria-hidden="true"></canvas>
-<div class="present-progress no-print" id="presentProgress" aria-hidden="true"></div>
 <div class="present-hint" id="presentHint">Gunakan scroll untuk membaca halaman &bull; Tekan panah kiri/kanan untuk pindah halaman &bull; Esc untuk keluar</div>
 <div class="present-hud no-print" id="presentHud" aria-label="Kontrol presentasi">
   <div class="present-hud__info">
@@ -2471,10 +2591,14 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
 
   function currentSectionId() {
     var y = window.scrollY + 140;
-    var active = sections[0];
+    var active = null;
     sections.forEach(function (s) {
+      /* Bagian khusus mode presentasi disembunyikan di mode baca biasa. */
+      if (s.offsetParent === null) return;
+      if (!active) active = s;
       if (s.offsetTop <= y) active = s;
     });
+    if (!active) active = sections[0];
     return active ? active.id : sections[0].id;
   }
 
@@ -2707,7 +2831,6 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
      ======================================================= */
   var presentIndex = 0;
   var presentHud = $('#presentHud');
-  var presentProgress = $('#presentProgress');
   var presentIdleTimer = null;
   var pageTurning = false;
 
@@ -2718,11 +2841,6 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
     clearTimeout(presentIdleTimer);
     if (!isPresenting()) return;
     presentIdleTimer = setTimeout(function () { if (isPresenting()) presentHud.classList.add('is-idle'); }, 2200);
-  }
-  function updateProgress() {
-    if (!presentProgress) return;
-    var pct = sections.length > 1 ? (presentIndex / (sections.length - 1)) * 100 : 100;
-    presentProgress.style.width = pct + '%';
   }
   function clearPageClasses(el) {
     if (!el) return;
@@ -2741,11 +2859,14 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
     var id = currentSectionId();
     var i = sections.findIndex(function (s) { return s.id === id; });
     presentIndex = i >= 0 ? i : 0;
+    /* Saat mulai presentasi dari paling atas, awali dengan halaman profil peserta. */
+    if (window.scrollY <= 8 && sections[0] && sections[0].classList.contains('section--present-only')) {
+      presentIndex = 0;
+    }
     document.body.classList.add('presenting');
     document.documentElement.classList.add('presenting');
     layoutPresentPages();
     updatePresentBar();
-    updateProgress();
     showHud();
     var sec = sections[presentIndex];
     if (sec) { sec.scrollTop = 0; history.replaceState(null, '', '#' + sec.id); setActive(sec.id); lastActive = sec.id; }
@@ -2759,8 +2880,13 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
     document.documentElement.classList.remove('presenting');
     clearTimeout(presentIdleTimer);
     if (presentHud) presentHud.classList.remove('is-idle');
+    refreshActive();
     var el = document.getElementById(id);
-    if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 0);
+    /* Jika keluar saat berada di halaman khusus presentasi, biarkan posisi baca
+       tetap seperti sebelum masuk presentasi (bagian itu tidak ada di mode baca). */
+    if (el && el.offsetParent !== null) {
+      setTimeout(function () { el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 0);
+    }
   }
   function syncPresent(id) {
     var i = sections.findIndex(function (s) { return s.id === id; });
@@ -2768,7 +2894,6 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
     presentIndex = i;
     layoutPresentPages();
     updatePresentBar();
-    updateProgress();
   }
   function updatePresentBar() {
     var sec = sections[presentIndex];
@@ -2806,8 +2931,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       presentIndex = i;
       layoutPresentPages();
       updatePresentBar();
-      updateProgress();
-      history.replaceState(null, '', '#' + to.id);
+        history.replaceState(null, '', '#' + to.id);
       setActive(to.id);
       lastActive = to.id;
       pageTurning = false;
