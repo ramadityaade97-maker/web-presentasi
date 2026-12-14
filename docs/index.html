@@ -688,26 +688,17 @@ figcaption b{color:var(--navy);font-weight:600}
   position:relative;isolation:isolate;
   display:flex;align-items:center;gap:clamp(20px,2.4vw,34px);flex-wrap:wrap;
   padding:clamp(26px,3.2vw,42px) clamp(24px,3.6vw,50px);
-  background:linear-gradient(125deg,#12324F 0%,#1B4870 48%,#2E6FA3 100%);
-  color:#fff;overflow:hidden;
-}
-.profile-slide__hero::before{
-  content:"";position:absolute;right:-90px;top:-140px;width:360px;height:360px;border-radius:50%;
-  background:radial-gradient(circle,rgba(140,204,242,.4),rgba(140,204,242,0) 68%);
-  z-index:-1;
-}
-.profile-slide__hero::after{
-  content:"";position:absolute;left:-70px;bottom:-170px;width:320px;height:320px;border-radius:50%;
-  background:radial-gradient(circle,rgba(77,168,218,.28),rgba(77,168,218,0) 70%);
-  z-index:-1;
+  background:#DCEFFB;
+  color:var(--navy);overflow:hidden;
+  border-bottom:1px solid var(--border);
 }
 .profile-slide__photo{
   position:relative;flex:0 0 clamp(104px,10vw,132px);
   width:clamp(104px,10vw,132px);height:clamp(104px,10vw,132px);
   border-radius:50%;overflow:hidden;display:grid;place-items:center;
   background:var(--secondary);
-  border:4px solid rgba(255,255,255,.42);
-  box-shadow:0 14px 34px rgba(7,24,41,.4);
+  border:4px solid #FFFFFF;
+  box-shadow:0 4px 14px rgba(23,59,94,.10);
 }
 .profile-slide__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .profile-slide__photo svg.fallback{width:56%;height:56%;color:var(--navy)}
@@ -715,13 +706,13 @@ figcaption b{color:var(--navy);font-weight:600}
 .profile-slide__eyebrow{
   display:inline-block;margin-bottom:8px;
   font-family:var(--font-head);font-size:11px;font-weight:700;
-  letter-spacing:.22em;text-transform:uppercase;color:#8CCCF2;
+  letter-spacing:.22em;text-transform:uppercase;color:#2F6F98;
 }
-.profile-slide__name{font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1.2;color:#fff;letter-spacing:-.01em}
-.profile-slide__school{margin:8px 0 12px;color:#CFE7F7;font-size:clamp(13px,1.1vw,15.5px)}
+.profile-slide__name{font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1.2;color:var(--navy);letter-spacing:-.01em}
+.profile-slide__school{margin:8px 0 12px;color:var(--muted);font-size:clamp(13px,1.1vw,15.5px)}
 .profile-slide__hero .profile-tag{
-  background:rgba(255,255,255,.12);
-  border-color:rgba(140,204,242,.55);color:#EAF7FF;
+  background:#EDF6FD;
+  border-color:#B9D7EA;color:var(--navy);
 }
 .profile-slide__body{
   display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,26px);
@@ -738,9 +729,7 @@ figcaption b{color:var(--navy);font-weight:600}
 .profile-slide .kv th{width:44%;background:transparent;font-size:13px;font-weight:600;color:var(--muted)}
 .profile-slide .kv td{font-size:13.5px;color:var(--text);font-weight:500}
 .profile-slide .kv tr:last-child th,.profile-slide .kv tr:last-child td{border-bottom:0}
-body.presenting .profile-slide{box-shadow:0 24px 60px rgba(23,59,94,.16)}
 .profile-slide .kv th,.profile-slide .kv td{font-size:14px;line-height:1.7}
-body.presenting .profile-slide .profile-group__title{font-size:12.5px}
 
 @media (max-width:900px){
   .profile-slide__body{grid-template-columns:1fr}
@@ -1077,9 +1066,9 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
             <img src="assets/images/foto-siswa.jpg" alt="Foto I Putu Gede Septyadi Ramaditya Nugraha" onerror="this.remove()">
           </div>
           <div class="profile-slide__intro">
-            <span class="profile-slide__eyebrow">Perkenalan</span>
+            <span class="profile-slide__eyebrow">Profil Peserta</span>
             <h2 class="profile-slide__name">I Putu Gede Septyadi Ramaditya Nugraha</h2>
-            <p class="profile-slide__school">Rekayasa Perangkat Lunak &bull; SMK TI Bali Global Denpasar</p>
+            <p class="profile-slide__school">Rekayasa Perangkat Lunak - SMK TI Bali Global Denpasar</p>
             <span class="profile-tag">Peserta Praktik Kerja Lapangan</span>
           </div>
         </div>
@@ -1773,7 +1762,7 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
       </div>
 
       <h3 class="sub" id="langkah-laravel" data-toc="7.4 Langkah-Langkah Kerja Instalasi Framework Laravel" data-num="7.4"><span class="code">7.4</span> Langkah Langkah Kerja Instalasi Framework Laravel</h3>
-      <p>Proses instalasi framework Laravel dilaksanakan melalui dua belas langkah kerja berikut.</p>
+      <p>Proses instalasi framework Laravel dilaksanakan melalui langkah kerja berikut.</p>
       <ol class="steps steps--doc">
         <li><div class="work-step">
           <strong class="work-step__title">Memastikan XAMPP Sudah Terinstal dan Berjalan</strong>
@@ -1879,20 +1868,8 @@ body.presenting .thanks{box-shadow:0 30px 70px rgba(23,59,94,.3)}
             <figcaption>Membuka Website Laravel.</figcaption>
           </figure>
         </div></li>
-        <li><div class="work-step">
-          <strong class="work-step__title">Memastikan Halaman Awal Laravel Berhasil Ditampilkan</strong>
-          <p class="work-step__text">Tampilan halaman awal Laravel diperiksa sebagai penanda akhir instalasi. Apabila halaman sambutan muncul tanpa pesan kesalahan, maka framework Laravel dinyatakan berhasil dipasang dan siap digunakan untuk pengembangan aplikasi.</p>
-          <figure class="figure figure--doc" data-fig-num="3.22">
-            <div class="fig-box fig-box--doc"><img src="assets/images/deskripsi-tugas/halaman-awal-laravel.png" alt="Tampilan halaman awal Laravel pada localhost" loading="lazy"></div>
-            <figcaption>Tampilan Awal Laravel Berhasil Dibuka. (Tampilan nyata di browser lokal)</figcaption>
-          </figure>
-        </div></li>
       </ol>
 
-      <div class="quote">
-        <strong>Penomoran gambar</strong>
-        Gambar 3.1 sampai Gambar 3.22 mengikuti konvensi penomoran Bab 3 pada laporan dokumentasi instalasi. Gambar yang bersumber dari halaman resmi, localhost XAMPP/Laravel, hasil perintah nyata, atau foto asli instalasi ditandai pada caption. Gambar yang tidak dapat diambil sebagai tangkapan layar asli pada lingkungan ini tetap ditampilkan sebagai ilustrasi representatif berlabel jelas.
-      </div>
     </div>
   </section>
 
